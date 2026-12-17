@@ -1172,8 +1172,14 @@
         // ==========================================
         // 8. INTEGRACIÓN CON GEMINI API (MARCELOTO KRL)
         // ==========================================
+        function getSavedApiKey() {
+            const fromStorage = localStorage.getItem('marceloto_krl_api_key');
+            if (fromStorage && fromStorage.trim()) return fromStorage.trim();
+            return "AQ.Ab8RN6JfLkpgkyLu0nACtJBJcabkscYR36bzX4cpjCL9cFhU1w";
+        }
+
         async function callMarcelotoKRL(userPrompt, attachments, historyMessages) {
-            const apiKey = "AQ.Ab8RN6JfLkpgkyLu0nACtJBJcabkscYR36bzX4cpjCL9cFhU1w";
+            const apiKey = getSavedApiKey();
             const apiUrl = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent";
 
             const systemInstruction = `Eres "Marceloto KRL", una inteligencia artificial Pro Max avanzada, ultrarrápida, amigable, cercana y 100% gratuita y sin límites de mensajes.
@@ -1242,7 +1248,9 @@ Usa formato Markdown limpio (negritas, listas, bloques de código) cuando ayude 
                     });
 
                     if (!response.ok) {
-                        throw new Error(`HTTP ${response.status}`);
+                        const errBody = await response.json().catch(() => ({}));
+                        const errMsg = errBody?.error?.message || `HTTP ${response.status}`;
+                        throw new Error(`HTTP ${response.status}: ${errMsg}`);
                     }
 
                     const data = await response.json();
@@ -1252,7 +1260,7 @@ Usa formato Markdown limpio (negritas, listas, bloques de código) cuando ayude 
                     }
                     throw new Error("Respuesta vacía del modelo");
                 } catch (err) {
-                    if (attempt === delays.length) {
+                    if (attempt === delays.length || String(err.message).includes('HTTP 401') || String(err.message).includes('HTTP 403') || String(err.message).includes('HTTP 400')) {
                         throw err;
                     }
                     await new Promise(res => setTimeout(res, delays[attempt]));
@@ -1420,7 +1428,7 @@ Usa formato Markdown limpio (negritas, listas, bloques de código) cuando ayude 
                 state.messages.push({
                     id: crypto.randomUUID(),
                     role: 'model',
-                    text: "⚠️ Hubo un pequeño problema de conexión al procesar tu solicitud. Por favor, inténtalo de nuevo.",
+                    text: `⚠️ **Error real de la API:** \`${err.message}\`\n\nCrea una API Key nueva en **Google AI Studio** y asegúrate de que sea válida (no la compartas en el chat).`,
                     timestamp: Date.now()
                 });
             } finally {
