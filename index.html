@@ -1185,6 +1185,7 @@
             const systemInstruction = `Eres "Marceloto KRL", una inteligencia artificial Pro Max avanzada, ultrarrápida, amigable, cercana y 100% gratuita y sin límites de mensajes.
 Respondes siempre en español (a menos que el usuario te hable en otro idioma) con claridad, precisión y buena energía.
 Si el usuario adjunta imágenes, videos o documentos, analízalos en profundidad y responde de forma útil.
+Cuando el usuario te pida código o scripts: entrega SIEMPRE el código COMPLETO, funcional y sin recortes. NUNCA resumas, NUNCA omitas partes ni uses comentarios como "// ... resto del código".
 Usa formato Markdown limpio (negritas, listas, bloques de código) cuando ayude a la lectura.`;
 
             const contents = [];
@@ -1232,6 +1233,9 @@ Usa formato Markdown limpio (negritas, listas, bloques de código) cuando ayude 
                 contents,
                 systemInstruction: {
                     parts: [{ text: systemInstruction }]
+                },
+                generationConfig: {
+                    maxOutputTokens: 65536
                 }
             };
 
