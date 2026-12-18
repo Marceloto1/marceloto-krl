@@ -461,6 +461,7 @@
             messages: [],
             attachments: [],
             isGenerating: false,
+            editingMsgId: null,
             unsubscribeChats: null
         };
 
@@ -1294,8 +1295,20 @@ Usa formato Markdown limpio (negritas, listas, bloques de código) cuando ayude 
             dom.welcomeScreen.classList.add('hidden');
             dom.messagesList.classList.remove('hidden');
 
-            dom.messagesList.innerHTML = state.messages.map(msg => {
+            // Encontrar el índice del último mensaje del usuario
+            let lastUserMsgIndex = -1;
+            for (let i = state.messages.length - 1; i >= 0; i--) {
+                if (state.messages[i].role === 'user') {
+                    lastUserMsgIndex = i;
+                    break;
+                }
+            }
+
+            dom.messagesList.innerHTML = state.messages.map((msg, idx) => {
                 if (msg.role === 'user') {
+                    const isLastUserMsg = idx === lastUserMsgIndex;
+                    const isEditing = state.editingMsgId === msg.id;
+
                     const attsHtml = (msg.attachments && msg.attachments.length > 0)
                         ? `<div class="flex flex-wrap gap-2 mb-2 justify-end">
                             ${msg.attachments.map(a => {
@@ -1310,12 +1323,39 @@ Usa formato Markdown limpio (negritas, listas, bloques de código) cuando ayude 
                            </div>`
                         : '';
 
+                    if (isEditing) {
+                        return `
+                            <div class="flex flex-col items-end animate-fade-in w-full">
+                                ${attsHtml}
+                                <div class="w-full max-w-[90%] sm:max-w-[80%] p-3 rounded-3xl bg-zinc-900 border border-indigo-500/60 shadow-lg">
+                                    <textarea id="edit-msg-textarea" rows="3" class="w-full bg-transparent text-zinc-100 text-sm sm:text-base resize-none focus:outline-none leading-relaxed">${escapeHtml(msg.text || '')}</textarea>
+                                    <div class="flex items-center justify-end gap-2 mt-2.5 pt-2 border-t border-zinc-800/80">
+                                        <button type="button" id="cancel-edit-btn" class="px-3 py-1.5 rounded-xl text-xs font-medium text-zinc-300 hover:text-white hover:bg-zinc-800 transition-colors">
+                                            Cancelar
+                                        </button>
+                                        <button type="button" id="save-edit-btn" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white transition-colors">
+                                            Guardar y enviar
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    }
+
                     return `
-                        <div class="flex flex-col items-end animate-fade-in">
+                        <div class="flex flex-col items-end animate-fade-in group">
                             ${attsHtml}
                             ${msg.text ? `
                                 <div class="max-w-[85%] sm:max-w-[75%] px-4 py-3 rounded-3xl rounded-tr-md bg-zinc-800 text-zinc-100 text-sm sm:text-base leading-relaxed whitespace-pre-wrap shadow-sm">
                                     ${escapeHtml(msg.text)}
+                                </div>
+                            ` : ''}
+                            ${isLastUserMsg && !state.isGenerating ? `
+                                <div class="mt-1.5 flex items-center gap-1">
+                                    <button type="button" data-edit-msg="${msg.id}" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] text-zinc-400 hover:text-white hover:bg-zinc-800/80 transition-colors" title="Editar último mensaje">
+                                        <i data-lucide="pencil" class="w-3 h-3"></i>
+                                        <span>Editar</span>
+                                    </button>
                                 </div>
                             ` : ''}
                         </div>
@@ -1374,7 +1414,88 @@ Usa formato Markdown limpio (negritas, listas, bloques de código) cuando ayude 
                 });
             });
 
+            // Eventos para editar el último mensaje del usuario
+            dom.messagesList.querySelectorAll('[data-edit-msg]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    state.editingMsgId = btn.dataset.editMsg;
+                    renderMessages();
+                    const ta = document.getElementById('edit-msg-textarea');
+                    if (ta) {
+                        ta.focus();
+                        ta.setSelectionRange(ta.value.length, ta.value.length);
+                    }
+                });
+            });
+
+            const cancelEditBtn = document.getElementById('cancel-edit-btn');
+            if (cancelEditBtn) {
+                cancelEditBtn.addEventListener('click', () => {
+                    state.editingMsgId = null;
+                    renderMessages();
+                });
+            }
+
+            const saveEditBtn = document.getElementById('save-edit-btn');
+            if (saveEditBtn) {
+                saveEditBtn.addEventListener('click', () => handleSaveEditedMessage());
+            }
+
             dom.messagesViewport.scrollTop = dom.messagesViewport.scrollHeight;
+        }
+
+        async function handleSaveEditedMessage() {
+            const ta = document.getElementById('edit-msg-textarea');
+            if (!ta || !state.editingMsgId || state.isGenerating) return;
+
+            const newText = ta.value.trim();
+            const msgIndex = state.messages.findIndex(m => m.id === state.editingMsgId);
+            if (msgIndex === -1) {
+                state.editingMsgId = null;
+                renderMessages();
+                return;
+            }
+
+            const targetMsg = state.messages[msgIndex];
+            const attachmentsToSend = targetMsg.attachments || [];
+
+            if (!newText && attachmentsToSend.length === 0) {
+                showToast("El mensaje no puede quedar vacío.", "warning");
+                return;
+            }
+
+            // Actualizar el mensaje y recortar cualquier respuesta posterior para regenerarla
+            targetMsg.text = newText;
+            targetMsg.timestamp = Date.now();
+            const previousHistory = state.messages.slice(0, msgIndex);
+            state.messages = state.messages.slice(0, msgIndex + 1);
+            state.editingMsgId = null;
+
+            state.isGenerating = true;
+            updateSendButtonState();
+            renderMessages();
+
+            try {
+                const aiResponseText = await callMarcelotoKRL(newText, attachmentsToSend, previousHistory);
+                state.messages.push({
+                    id: crypto.randomUUID(),
+                    role: 'model',
+                    text: aiResponseText,
+                    timestamp: Date.now()
+                });
+            } catch (err) {
+                console.error("Error regenerando respuesta:", err);
+                state.messages.push({
+                    id: crypto.randomUUID(),
+                    role: 'model',
+                    text: `⚠️ **Error real de la API:** \`${err.message}\`\n\nCrea una API Key nueva en **Google AI Studio** y asegúrate de que sea válida (no la compartas en el chat).`,
+                    timestamp: Date.now()
+                });
+            } finally {
+                state.isGenerating = false;
+                updateSendButtonState();
+                renderMessages();
+                await saveCurrentChatToFirestore();
+            }
         }
 
         function copyTextToClipboard(text) {
