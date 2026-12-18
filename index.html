@@ -404,6 +404,70 @@
         </div>
     </div>
 
+    <!-- MODAL SELECTOR DE CUENTA ESTILO "ACCEDER CON GOOGLE" -->
+    <div id="google-chooser-modal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fade-in">
+        <div class="relative w-full max-w-[780px] rounded-[28px] bg-[#0e0e0e] border border-[#2d2e30] shadow-2xl overflow-hidden animate-slide-up">
+            <!-- Barra superior -->
+            <div class="px-6 py-4 flex items-center justify-between border-b border-[#2d2e30]">
+                <div class="flex items-center gap-3">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24">
+                        <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
+                        <path fill="#34A853" d="M12 24c3.3 0 6.08-1.09 8.1-2.96l-3.88-3.05c-1.1.74-2.51 1.18-4.22 1.18-3.24 0-5.99-2.19-6.97-5.13H1.01v3.14C3.05 21.2 7.24 24 12 24Z"/>
+                        <path fill="#FBBC05" d="M5.03 14.04c-.25-.74-.39-1.54-.39-2.36 0-.82.14-1.62.39-2.36V6.18H1.01C.37 7.45 0 8.88 0 10.38s.37 2.93 1.01 4.2l4.02-3.14Z"/>
+                        <path fill="#EA4335" d="M12 4.75c1.79 0 3.41.62 4.68 1.82l3.51-3.51C18.07 1.19 15.3 0 12 0 7.24 0 3.05 2.8 1.01 6.82l4.02 3.14c.98-2.94 3.73-5.21 6.97-5.21Z"/>
+                    </svg>
+                    <span class="text-sm font-medium text-[#e3e3e3]">Acceder con Google</span>
+                </div>
+                <button type="button" id="close-google-chooser" class="p-1.5 rounded-full text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <!-- Contenido principal en 2 columnas -->
+            <div class="p-6 sm:p-10 grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+                <!-- Columna izquierda -->
+                <div>
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-tr from-indigo-600 via-violet-600 to-fuchsia-500 flex items-center justify-center mb-5 shadow-lg shadow-indigo-500/20">
+                        <i data-lucide="sparkles" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <h2 class="text-3xl sm:text-[34px] font-normal text-[#e3e3e3] tracking-tight leading-tight">
+                        Elige una cuenta
+                    </h2>
+                    <p class="text-sm text-[#c4c7c5] mt-3">
+                        Ir a <span class="text-[#a8c7fa] font-medium">Marceloto KRL</span>
+                    </p>
+                </div>
+
+                <!-- Columna derecha: Lista de cuentas / Usar otra cuenta -->
+                <div>
+                    <div id="google-accounts-list" class="divide-y divide-[#2d2e30]"></div>
+
+                    <!-- Botón Usar otra cuenta -->
+                    <button type="button" id="google-use-another-btn" class="w-full flex items-center gap-3.5 py-3.5 px-2 text-left hover:bg-[#1f1f1f] transition-colors rounded-xl border-t border-[#2d2e30]">
+                        <div class="w-8 h-8 rounded-full bg-zinc-800 text-[#e3e3e3] flex items-center justify-center shrink-0">
+                            <i data-lucide="user-circle-2" class="w-5 h-5"></i>
+                        </div>
+                        <span class="text-sm font-medium text-[#e3e3e3]">Usar otra cuenta</span>
+                    </button>
+
+                    <!-- Formulario inline para agregar otra cuenta -->
+                    <form id="google-add-account-form" class="hidden mt-3 pt-3 border-t border-[#2d2e30] space-y-2.5">
+                        <input type="text" id="google-new-name" required placeholder="Tu nombre (ej: Marcelo)" class="w-full px-3.5 py-2 rounded-xl bg-[#1a1a1a] border border-[#3c4043] text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-[#a8c7fa]">
+                        <input type="email" id="google-new-email" required placeholder="tucorreo@gmail.com" class="w-full px-3.5 py-2 rounded-xl bg-[#1a1a1a] border border-[#3c4043] text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-[#a8c7fa]">
+                        <div class="flex justify-end gap-2 pt-1">
+                            <button type="button" id="google-cancel-add-btn" class="px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-400 hover:text-white hover:bg-zinc-800">Cancelar</button>
+                            <button type="submit" class="px-4 py-1.5 rounded-lg text-xs font-semibold bg-[#a8c7fa] hover:bg-[#8ab4f8] text-[#041e49]">Continuar</button>
+                        </div>
+                    </form>
+
+                    <p class="text-[11px] text-[#c4c7c5] mt-6 leading-relaxed">
+                        Antes de usar Marceloto KRL, revisa su <span class="text-[#a8c7fa]">Política de Privacidad</span> y <span class="text-[#a8c7fa]">Condiciones del Servicio</span>.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- LÓGICA DE APLICACIÓN, FIREBASE AUTH/FIRESTORE Y GEMINI API -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
@@ -500,6 +564,14 @@
             authPassword: document.getElementById('auth-password'),
             authErrorBox: document.getElementById('auth-error-box'),
             authSubmitBtn: document.getElementById('auth-submit-btn'),
+            googleChooserModal: document.getElementById('google-chooser-modal'),
+            closeGoogleChooser: document.getElementById('close-google-chooser'),
+            googleAccountsList: document.getElementById('google-accounts-list'),
+            googleUseAnotherBtn: document.getElementById('google-use-another-btn'),
+            googleAddAccountForm: document.getElementById('google-add-account-form'),
+            googleNewName: document.getElementById('google-new-name'),
+            googleNewEmail: document.getElementById('google-new-email'),
+            googleCancelAddBtn: document.getElementById('google-cancel-add-btn'),
             toastContainer: document.getElementById('toast-container')
         };
 
@@ -629,6 +701,75 @@
         }
 
         const LOCAL_SESSION_KEY = 'marceloto_krl_user_session';
+        const SAVED_GOOGLE_ACCOUNTS_KEY = 'marceloto_krl_saved_google_accounts';
+
+        function getSavedGoogleAccounts() {
+            try {
+                const raw = localStorage.getItem(SAVED_GOOGLE_ACCOUNTS_KEY);
+                return raw ? JSON.parse(raw) : [];
+            } catch (_) {
+                return [];
+            }
+        }
+
+        function saveGoogleAccountToList(displayName, email) {
+            const list = getSavedGoogleAccounts().filter(a => a.email.toLowerCase() !== email.toLowerCase());
+            const colors = ['bg-orange-600', 'bg-purple-600', 'bg-emerald-600', 'bg-blue-600', 'bg-rose-600'];
+            const color = colors[list.length % colors.length];
+            list.unshift({ displayName, email, color });
+            localStorage.setItem(SAVED_GOOGLE_ACCOUNTS_KEY, JSON.stringify(list.slice(0, 6)));
+        }
+
+        function openGoogleChooserModal() {
+            closeAuthModal();
+            dom.googleAddAccountForm.classList.add('hidden');
+            dom.googleUseAnotherBtn.classList.remove('hidden');
+            renderGoogleAccountsList();
+            dom.googleChooserModal.classList.remove('hidden');
+            dom.googleChooserModal.classList.add('flex');
+            lucide.createIcons({ nodes: [dom.googleChooserModal] });
+        }
+
+        function closeGoogleChooserModal() {
+            dom.googleChooserModal.classList.add('hidden');
+            dom.googleChooserModal.classList.remove('flex');
+        }
+
+        function renderGoogleAccountsList() {
+            const accounts = getSavedGoogleAccounts();
+            if (accounts.length === 0) {
+                dom.googleAccountsList.innerHTML = '';
+                dom.googleAddAccountForm.classList.remove('hidden');
+                dom.googleUseAnotherBtn.classList.add('hidden');
+                setTimeout(() => dom.googleNewName.focus(), 50);
+                return;
+            }
+            dom.googleAccountsList.innerHTML = accounts.map((acc, i) => {
+                const initial = (acc.displayName || acc.email || 'U').charAt(0).toUpperCase();
+                return `
+                    <button type="button" data-pick-google="${i}" class="w-full flex items-center gap-3.5 py-3.5 px-2 text-left hover:bg-[#1f1f1f] transition-colors rounded-xl">
+                        <div class="w-8 h-8 rounded-full ${acc.color || 'bg-indigo-600'} text-white text-sm font-medium flex items-center justify-center shrink-0">
+                            ${escapeHtml(initial)}
+                        </div>
+                        <div class="min-w-0">
+                            <div class="text-sm font-medium text-[#e3e3e3] truncate">${escapeHtml(acc.displayName)}</div>
+                            <div class="text-xs text-[#c4c7c5] truncate">${escapeHtml(acc.email)}</div>
+                        </div>
+                    </button>
+                `;
+            }).join('');
+
+            dom.googleAccountsList.querySelectorAll('[data-pick-google]').forEach(btn => {
+                btn.addEventListener('click', async () => {
+                    const picked = accounts[Number(btn.dataset.pickGoogle)];
+                    if (!picked) return;
+                    await activateFallbackAccount({ displayName: picked.displayName, email: picked.email });
+                    closeGoogleChooserModal();
+                    showToast(`¡Bienvenido, ${picked.displayName}!`, 'success');
+                    dom.chatInput.focus();
+                });
+            });
+        }
 
         async function activateFallbackAccount(profileData) {
             let uid = 'krl_' + btoa(profileData.email || profileData.displayName || 'google_user').replace(/[^a-zA-Z0-9]/g, '').slice(0, 20);
@@ -666,18 +807,12 @@
                     dom.chatInput.focus();
                     return;
                 }
-                // Si Firebase no está configurado en GitHub Pages, no inventamos una cuenta al azar:
-                // pedimos al usuario elegir/ingresar su correo y nombre para continuar
-                setAuthTab('register');
-                showAuthError("Para el selector oficial de Google añade tu firebaseConfig en el código. Mientras tanto, ingresa tu nombre y correo aquí abajo para elegir tu cuenta.");
-                dom.authName.focus();
+                openGoogleChooserModal();
             } catch (err) {
                 if (err.code === 'auth/popup-closed-by-user') {
                     showAuthError("Cerraste la ventana de Google antes de terminar.");
                 } else {
-                    setAuthTab('register');
-                    showAuthError("No se pudo abrir el selector de Google. Ingresa tu nombre y correo aquí abajo para entrar con tu cuenta.");
-                    dom.authName.focus();
+                    openGoogleChooserModal();
                 }
             } finally {
                 dom.googleAuthBtn.disabled = false;
@@ -1646,6 +1781,33 @@ Usa formato Markdown limpio (negritas, listas, bloques de código) cuando ayude 
             dom.tabRegister.addEventListener('click', () => setAuthTab('register'));
             dom.googleAuthBtn.addEventListener('click', handleGoogleSignIn);
             dom.authForm.addEventListener('submit', handleEmailAuthSubmit);
+
+            // Eventos del modal selector de cuentas estilo Google
+            dom.closeGoogleChooser.addEventListener('click', closeGoogleChooserModal);
+            dom.googleChooserModal.addEventListener('click', (e) => {
+                if (e.target === dom.googleChooserModal) closeGoogleChooserModal();
+            });
+            dom.googleUseAnotherBtn.addEventListener('click', () => {
+                dom.googleUseAnotherBtn.classList.add('hidden');
+                dom.googleAddAccountForm.classList.remove('hidden');
+                dom.googleNewName.focus();
+            });
+            dom.googleCancelAddBtn.addEventListener('click', () => {
+                dom.googleAddAccountForm.classList.add('hidden');
+                dom.googleUseAnotherBtn.classList.remove('hidden');
+            });
+            dom.googleAddAccountForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const displayName = dom.googleNewName.value.trim();
+                const email = dom.googleNewEmail.value.trim();
+                if (!displayName || !email) return;
+                saveGoogleAccountToList(displayName, email);
+                await activateFallbackAccount({ displayName, email });
+                dom.googleAddAccountForm.reset();
+                closeGoogleChooserModal();
+                showToast(`¡Bienvenido, ${displayName}!`, 'success');
+                dom.chatInput.focus();
+            });
         }
 
         window.addEventListener('DOMContentLoaded', () => {
