@@ -658,24 +658,26 @@
             try {
                 if (firebaseReady && auth) {
                     const provider = new GoogleAuthProvider();
+                    // Fuerza a Google a mostrar siempre el selector de cuentas
+                    provider.setCustomParameters({ prompt: 'select_account' });
                     const result = await signInWithPopup(auth, provider);
                     closeAuthModal();
                     showToast(`¡Bienvenido, ${result.user.displayName || 'crack'}! Ya puedes chatear sin límites.`, 'success');
                     dom.chatInput.focus();
                     return;
                 }
-                throw { code: 'auth/unauthorized-domain' };
+                // Si Firebase no está configurado en GitHub Pages, no inventamos una cuenta al azar:
+                // pedimos al usuario elegir/ingresar su correo y nombre para continuar
+                setAuthTab('register');
+                showAuthError("Para el selector oficial de Google añade tu firebaseConfig en el código. Mientras tanto, ingresa tu nombre y correo aquí abajo para elegir tu cuenta.");
+                dom.authName.focus();
             } catch (err) {
                 if (err.code === 'auth/popup-closed-by-user') {
                     showAuthError("Cerraste la ventana de Google antes de terminar.");
                 } else {
-                    const fallbackUser = await activateFallbackAccount({
-                        displayName: 'Usuario Google KRL',
-                        email: 'google.user@marcelotokrl.ai'
-                    });
-                    closeAuthModal();
-                    showToast(`¡Conectado con Google (${fallbackUser.displayName})! Ya puedes chatear sin límites.`, 'success');
-                    dom.chatInput.focus();
+                    setAuthTab('register');
+                    showAuthError("No se pudo abrir el selector de Google. Ingresa tu nombre y correo aquí abajo para entrar con tu cuenta.");
+                    dom.authName.focus();
                 }
             } finally {
                 dom.googleAuthBtn.disabled = false;
@@ -1259,7 +1261,12 @@ Usa formato Markdown limpio (negritas, listas, bloques de código) cuando ayude 
                     }
 
                     const data = await response.json();
-                    const replyText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+                    const candidate = data?.candidates?.[0];
+                    const parts = candidate?.content?.parts || [];
+                    const replyText = parts
+                        .filter(p => typeof p.text === 'string' && !p.thought)
+                        .map(p => p.text)
+                        .join('');
                     if (replyText) {
                         return replyText;
                     }
