@@ -498,7 +498,14 @@
         const appId = typeof __app_id !== 'undefined' ? __app_id : 'marceloto-krl-app';
         const firebaseConfig = typeof __firebase_config !== 'undefined' 
             ? JSON.parse(__firebase_config) 
-            : { apiKey: "", authDomain: "", projectId: "" };
+            : {
+                apiKey: "AIzaSyBVVjDovHmHgIEV2hwGO9CkjBszVwwgbbI",
+                authDomain: "marceloto-krl.firebaseapp.com",
+                projectId: "marceloto-krl",
+                storageBucket: "marceloto-krl.firebasestorage.app",
+                messagingSenderId: "701140122262",
+                appId: "1:701140122262:web:d3cc080e66d1f9c46060b7"
+            };
 
         let app, auth, db;
         let firebaseReady = false;
@@ -1323,7 +1330,9 @@
             const systemInstruction = `Eres "Marceloto KRL", una inteligencia artificial Pro Max avanzada, ultrarrápida, amigable, cercana y 100% gratuita y sin límites de mensajes.
 Respondes siempre en español (a menos que el usuario te hable en otro idioma) con claridad, precisión y buena energía.
 Si el usuario adjunta imágenes, videos o documentos, analízalos en profundidad y responde de forma útil.
-Cuando el usuario te pida código o scripts: entrega SIEMPRE el código COMPLETO, funcional y sin recortes. NUNCA resumas, NUNCA omitas partes ni uses comentarios como "// ... resto del código".
+REGLA CRÍTICA DE PROGRAMACIÓN:
+- Si el usuario te pide un script nuevo o un archivo corto/mediano (menos de ~300-400 líneas), entrega SIEMPRE el código COMPLETO, funcional y sin recortes. NUNCA uses comentarios como "// ... resto del código".
+- Si el usuario te pasa un script MUY LARGO (por ejemplo de 1,000 a 10,000 líneas) y te pide modificarlo o agregar un sistema: NO intentes reescribir todo el archivo ni entregues una versión resumida de 600 líneas porque perdería el resto de su código. En su lugar, entrega ÚNICAMENTE las secciones nuevas o modificadas (100% completas y sin recortes), indicando claramente en qué función, clase o después de qué línea exacta debe pegarlas o reemplazarlas.
 Usa formato Markdown limpio (negritas, listas, bloques de código) cuando ayude a la lectura.`;
 
             const contents = [];
