@@ -1145,19 +1145,27 @@
             const chatsCol = collection(db, 'artifacts', appId, 'users', userId, 'chats');
 
             state.unsubscribeChats = onSnapshot(chatsCol, (snapshot) => {
-                const loaded = [];
+                const cloudChats = [];
                 snapshot.forEach(docSnap => {
-                    loaded.push({ id: docSnap.id, ...docSnap.data() });
+                    cloudChats.push({ id: docSnap.id, ...docSnap.data() });
                 });
-                loaded.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+                // Fusiona los chats de la nube (Firestore) con los locales sin perder ninguno
+                const mergedMap = new Map();
+                for (const c of getLocalChats(userId)) {
+                    mergedMap.set(c.id, c);
+                }
+                for (const c of cloudChats) {
+                    const prev = mergedMap.get(c.id);
+                    if (!prev || (c.updatedAt || 0) >= (prev.updatedAt || 0)) {
+                        mergedMap.set(c.id, c);
+                    }
+                }
+                const loaded = Array.from(mergedMap.values()).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
                 state.chats = loaded;
                 saveLocalChats(userId, loaded);
                 renderChatHistorySidebar();
-            }, () => {
-                if (state.unsubscribeChats) {
-                    state.unsubscribeChats();
-                    state.unsubscribeChats = null;
-                }
+            }, (err) => {
+                console.warn("Error sincronizando chats desde Firestore:", err);
                 state.chats = getLocalChats(userId);
                 renderChatHistorySidebar();
             });
@@ -1336,7 +1344,8 @@ REGLA CRÍTICA DE PROGRAMACIÓN:
 Usa formato Markdown limpio (negritas, listas, bloques de código) cuando ayude a la lectura.`;
 
             const contents = [];
-            const recentHistory = historyMessages.slice(-10);
+            // Envía hasta los últimos 30 mensajes para que la IA mantenga la memoria completa de la charla
+            const recentHistory = historyMessages.slice(-30);
 
             for (const msg of recentHistory) {
                 const parts = [];
