@@ -1353,15 +1353,13 @@ Usa formato Markdown limpio (negritas, listas, bloques de código) cuando ayude 
                 const delays = [1000, 2000, 4000];
                 for (let attempt = 0; attempt <= delays.length; attempt++) {
                     try {
-                        const response = await fetch(apiUrl, {
-                            method: 'POST',
-                            headers: { 
-                                'Content-Type': 'application/json',
-                                'x-goog-api-key': apiKey
-                            },
-                            body: JSON.stringify(reqPayload)
-                        });
-
+                       const response = await fetch(`${apiUrl}?key=${encodeURIComponent(apiKey)}`, {
+    method: 'POST',
+    headers: { 
+        'Content-Type': 'application/json'
+    },
+    body: JSON.stringify(reqPayload)
+});
                         if (!response.ok) {
                             const errBody = await response.json().catch(() => ({}));
                             const errMsg = errBody?.error?.message || `HTTP ${response.status}`;
