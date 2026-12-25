@@ -1279,53 +1279,59 @@
         // ==========================================
         // 8. INTEGRACIÓN CON GEMINI API (MARCELOTO KRL)
         // ==========================================
-                               async function callMarcelotoKRL(userPrompt, attachments, historyMessages) {
-            const apiKey = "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";
+                         async function callMarcelotoKRL(userPrompt, attachments, historyMessages) {
+    const apiKey = "AQ.Ab8RN6JSVuETiiNUyvFgCvht2COY6Q6g_D-oxwYljIG7fPyhWQ";
+    const apiUrl =
+        "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent";
 
-            const messages = [
-                {
-                    role: "system",
-                    content: "Eres Marceloto KRL, una inteligencia artificial Pro Max avanzada, ultrarrápida, amigable, cercana y 100% gratuita y sin límites de mensajes. Respondes siempre en español con claridad, precisión y buena energía usando Markdown limpio."
-                }
-            ];
+    const contents = [];
 
-            for (const msg of historyMessages.slice(-20)) {
-                if (msg.text) {
-                    messages.push({
-                        role: msg.role === "user" ? "user" : "assistant",
-                        content: msg.text
-                    });
-                }
-            }
+    for (const msg of historyMessages.slice(-20)) {
+        if (!msg.text) continue;
 
-            let finalPrompt = userPrompt || "Analiza los archivos adjuntos.";
-            if (attachments && attachments.length > 0) {
-                const names = attachments.map(a => `${a.name} (${a.category})`).join(", ");
-                finalPrompt += `\n[Archivos adjuntos: ${names}]`;
-            }
-            messages.push({ role: "user", content: finalPrompt });
+        contents.push({
+            role: msg.role === "user" ? "user" : "model",
+            parts: [{ text: msg.text }]
+        });
+    }
 
-            const response = await fetch("https://groq.com", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                    "Authorization": `Bearer ${apiKey}`
-                },
-                body: JSON.stringify({
-                    model: "llama-3.3-70b-versatile",
-                    messages: messages,
-                    max_tokens: 8192
-                })
-            });
+    let prompt = userPrompt || "Analiza los archivos adjuntos.";
+    if (attachments?.length) {
+        prompt += "\nArchivos adjuntos: " +
+            attachments.map(a => `${a.name} (${a.category})`).join(", ");
+    }
 
-            if (!response.ok) {
-                const errData = await response.json().catch(() => ({}));
-                throw new Error(errData?.error?.message || `HTTP ${response.status}`);
-            }
+    contents.push({
+        role: "user",
+        parts: [{ text: prompt }]
+    });
 
-            const data = await response.json();
-            return data.choices?.[0]?.message?.content || "No recibí respuesta.";
-        }
+    const response = await fetch(apiUrl, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "x-goog-api-key": apiKey
+        },
+        body: JSON.stringify({
+            systemInstruction: {
+                parts: [{
+                    text: "Eres Marceloto KRL. Responde en español con claridad y usa Markdown cuando ayude."
+                }]
+            },
+            contents
+        })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+        throw new Error(data?.error?.message || `HTTP ${response.status}`);
+    }
+
+    return data.candidates?.[0]?.content?.parts
+        ?.map(part => part.text || "")
+        .join("") || "Gemini no devolvió texto.";
+}
         // ==========================================
         // 9. ENVÍO Y RENDERIZADO DE MENSAJES
         // ==========================================
