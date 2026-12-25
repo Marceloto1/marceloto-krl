@@ -471,56 +471,9 @@
 
     <!-- LÓGICA DE APLICACIÓN, FIREBASE AUTH/FIRESTORE Y GEMINI API -->
     <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { 
-            getAuth, 
-            onAuthStateChanged, 
-            signInWithEmailAndPassword, 
-            createUserWithEmailAndPassword, 
-            updateProfile,
-            GoogleAuthProvider, 
-            signInWithPopup,
-            signInAnonymously,
-            signOut 
-        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { 
-            getFirestore, 
-            collection, 
-            doc, 
-            setDoc, 
-            getDoc,
-            onSnapshot, 
-            deleteDoc 
-        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
-        // ==========================================
-        // 1. CONFIGURACIÓN DE FIREBASE Y ENTORNO
-        // ==========================================
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'marceloto-krl-app';
-        const firebaseConfig = typeof __firebase_config !== 'undefined' 
-            ? JSON.parse(__firebase_config) 
-            : {
-                apiKey: "AIzaSyBVVjDovHmHgIEV2hwGO9CkjBszVwwgbbI",
-                authDomain: "marceloto-krl.firebaseapp.com",
-                projectId: "marceloto-krl",
-                storageBucket: "marceloto-krl.firebasestorage.app",
-                messagingSenderId: "701140122262",
-                appId: "1:701140122262:web:d3cc080e66d1f9c46060b7"
-            };
-
-        let app, auth, db;
+                let app, auth, db;
         let firebaseReady = false;
 
-        try {
-            if (firebaseConfig && firebaseConfig.apiKey) {
-                app = initializeApp(firebaseConfig);
-                auth = getAuth(app);
-                db = getFirestore(app);
-                firebaseReady = true;
-            }
-        } catch (err) {
-            console.warn("Firebase inicializando en modo respaldo:", err);
-        }
 
         // ==========================================
         // 2. ESTADO GLOBAL DE MARCELOTO KRL
