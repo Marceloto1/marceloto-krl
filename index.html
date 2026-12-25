@@ -1,10 +1,13 @@
-<!DOCTYPE html>
+html_content = r'''<!DOCTYPE html>
 <html lang="es" class="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Marceloto KRL • IA Pro Max Ilimitada</title>
     
+    <!-- Favicon inline para evitar error 404 en consola -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✨</text></svg>">
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     
@@ -1333,18 +1336,13 @@
         }
 
         // ==========================================
-        // 8. INTEGRACIÓN CON GEMINI API (MARCELOTO KRL)
+        // 8. INTEGRACIÓN CON GEMINI API (VIA PROXY)
         // ==========================================
-        const DEFAULT_API_KEY = "AQ.Ab8RN6JtuTDP9m5vKejdCMDQs55rxKgoE1N9hUoyt73DsRzHHg";
-
-        function getSavedApiKey() {
-            return DEFAULT_API_KEY;
-        }
+        // La clave de Gemini se guarda como Secreto (GEMINI_API_KEY) en tu Worker de Cloudflare.
+        // No se expone ni se envía desde el navegador.
+        const WORKER_PROXY_URL = "https://marceloto-proxy.marceloto093.workers.dev";
 
         async function callMarcelotoKRL(userPrompt, attachments, historyMessages) {
-            const apiKey = getSavedApiKey();
-            const apiUrl = "https://marceloto-proxy.marceloto093.workers.dev/";
-
             const systemInstruction = `Eres "Marceloto KRL", una inteligencia artificial Pro Max avanzada, ultrarrápida, amigable, cercana y 100% gratuita y sin límites de mensajes.
 Respondes siempre en español (a menos que el usuario te hable en otro idioma) con claridad, precisión y buena energía.
 Si el usuario adjunta imágenes, videos o documentos, analízalos en profundidad y responde de forma útil.
@@ -1408,11 +1406,11 @@ Usa formato Markdown limpio (negritas, listas, bloques de código) cuando ayude 
                 const delays = [1000, 2000, 4000];
                 for (let attempt = 0; attempt <= delays.length; attempt++) {
                     try {
-                        const response = await fetch(apiUrl, {
+                        const response = await fetch(WORKER_PROXY_URL, {
                             method: 'POST',
-                           headers: { 
-    'Content-Type': 'application/json'
-},
+                            headers: {
+                                'Content-Type': 'application/json'
+                            },
                             body: JSON.stringify(reqPayload)
                         });
 
@@ -1685,7 +1683,7 @@ Usa formato Markdown limpio (negritas, listas, bloques de código) cuando ayude 
                 state.messages.push({
                     id: crypto.randomUUID(),
                     role: 'model',
-                    text: `⚠️ **Error real de la API:** \`${escapeHtml(err.message)}\`\n\nCrea una API Key nueva en **Google AI Studio** y asegúrate de que sea válida (no la compartas en el chat).`,
+                    text: `⚠️ **Error al conectar con el Worker/API:** \`${escapeHtml(err.message)}\`\n\nRevisa que tu secreto \`GEMINI_API_KEY\` esté bien guardado en Cloudflare (\`marceloto-proxy\`).`,
                     timestamp: Date.now()
                 });
             } finally {
@@ -1750,7 +1748,7 @@ Usa formato Markdown limpio (negritas, listas, bloques de código) cuando ayude 
                 state.messages.push({
                     id: crypto.randomUUID(),
                     role: 'model',
-                    text: `⚠️ **Error real de la API:** \`${escapeHtml(err.message)}\`\n\nCrea una API Key nueva en **Google AI Studio** y asegúrate de que sea válida (no la compartas en el chat).`,
+                    text: `⚠️ **Error al conectar con el Worker/API:** \`${escapeHtml(err.message)}\`\n\nRevisa que tu secreto \`GEMINI_API_KEY\` esté bien guardado en Cloudflare (\`marceloto-proxy\`).`,
                     timestamp: Date.now()
                 });
             } finally {
@@ -1899,4 +1897,9 @@ Usa formato Markdown limpio (negritas, listas, bloques de código) cuando ayude 
         });
     </script>
 </body>
-</html>
+</html>'''
+
+with open("index.html", "w", encoding="utf-8") as f:
+    f.write(html_content)
+
+print("index.html creado correctamente:", len(html_content), "bytes")
