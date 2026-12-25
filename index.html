@@ -1282,7 +1282,7 @@
                         async function callMarcelotoKRL(userPrompt, attachments, historyMessages) {
     const savedKey = localStorage.getItem("marceloto_krl_gemini_key")?.trim();
     const apiKey = savedKey || ""; // Solo para pruebas locales; no subas keys reales a GitHub Pages
-    const model = "gemini-2.5-flash";
+    const model = "gemini-3.5-flash-lite";
     const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
 
     if (!apiKey) {
