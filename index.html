@@ -1279,10 +1279,9 @@
         // ==========================================
         // 8. INTEGRACIÓN CON GEMINI API (MARCELOTO KRL)
         // ==========================================
+               localStorage.removeItem('marceloto_krl_api_key');
         function getSavedApiKey() {
-            const fromStorage = localStorage.getItem('marceloto_krl_api_key');
-            if (fromStorage && fromStorage.trim()) return fromStorage.trim();
-            return "AQ.Ab8RN6JfLkpgkyLu0nACtJBJcabkscYR36bzX4cpjCL9cFhU1w";
+            return "AQ.Ab8RN6KILzcRcdQYgYEQUWbnyK-lJTEis3rZbJM3eneJIzJRFQ";
         }
 
         async function callMarcelotoKRL(userPrompt, attachments, historyMessages) {
