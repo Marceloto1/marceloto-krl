@@ -165,7 +165,6 @@
 
     <!-- BARRA LATERAL (Historial de Chats) -->
     <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 z-40 w-72 bg-brand-900 border-r border-zinc-800/80 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-out">
-        <!-- Header Sidebar -->
         <div class="p-4 flex items-center justify-between border-b border-zinc-800/60">
             <div class="flex items-center gap-2.5">
                 <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-indigo-600 via-violet-600 to-fuchsia-500 flex items-center justify-center shadow-lg shadow-indigo-500/20">
@@ -181,7 +180,6 @@
             </button>
         </div>
 
-        <!-- Botón Nuevo Chat -->
         <div class="p-3">
             <button id="new-chat-btn" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-zinc-800/70 hover:bg-zinc-800 border border-zinc-700/60 text-sm font-medium text-white transition-all group">
                 <span class="flex items-center gap-2.5">
@@ -192,7 +190,6 @@
             </button>
         </div>
 
-        <!-- Lista de Conversaciones -->
         <div class="flex-1 overflow-y-auto px-3 py-1 space-y-1" id="chat-history-list">
             <div class="text-xs font-semibold text-zinc-500 uppercase tracking-wider px-2 py-2">Tus conversaciones</div>
             <div id="empty-history-msg" class="px-3 py-6 text-center text-xs text-zinc-500">
@@ -200,7 +197,6 @@
             </div>
         </div>
 
-        <!-- Footer Sidebar: Estado Ilimitado -->
         <div class="p-3 border-t border-zinc-800/70">
             <div class="p-3 rounded-xl bg-gradient-to-r from-indigo-500/10 via-purple-500/10 to-emerald-500/10 border border-indigo-500/20">
                 <div class="flex items-center gap-2 text-xs font-semibold text-zinc-200">
@@ -217,7 +213,6 @@
     <!-- ÁREA PRINCIPAL -->
     <main class="flex-1 flex flex-col h-full relative min-w-0 bg-brand-950">
         
-        <!-- Header Superior -->
         <header class="h-14 px-4 sm:px-6 flex items-center justify-between border-b border-zinc-800/50 bg-brand-950/80 backdrop-blur-md z-20 shrink-0">
             <div class="flex items-center gap-3">
                 <button id="open-sidebar-btn" class="lg:hidden p-2 -ml-2 rounded-xl text-zinc-400 hover:text-white hover:bg-zinc-800/80 transition-colors" aria-label="Abrir menú">
@@ -233,7 +228,6 @@
                 </div>
             </div>
 
-            <!-- Estado de Usuario / Botón Auth -->
             <div id="header-user-area" class="flex items-center gap-2">
                 <button id="header-login-btn" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-white text-zinc-950 hover:bg-zinc-200 transition-all shadow-sm">
                     Iniciar sesión
@@ -241,10 +235,7 @@
             </div>
         </header>
 
-        <!-- CONTENEDOR CENTRAL DE CHAT / PANTALLA DE BIENVENIDA -->
         <div id="messages-viewport" class="flex-1 overflow-y-auto px-4 sm:px-6 scroll-smooth flex flex-col">
-            
-            <!-- Pantalla de Inicio Limpia y Centrada -->
             <div id="welcome-screen" class="my-auto max-w-2xl w-full mx-auto text-center py-8 px-2 animate-fade-in">
                 <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 text-xs font-medium text-zinc-300 mb-6 shadow-inner">
                     <span class="w-2 h-2 rounded-full bg-indigo-500"></span>
@@ -259,7 +250,6 @@
                     Pregúntame lo que quieras sin límites de mensajes. Sube hasta 10 fotos, 10 videos (máx. 10 min) o cualquier documento para analizarlo juntos.
                 </p>
 
-                <!-- Sugerencias rápidas -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-w-xl mx-auto text-left">
                     <button type="button" class="suggestion-chip p-3.5 rounded-2xl bg-brand-900/90 hover:bg-zinc-800/80 border border-zinc-800/80 hover:border-zinc-700 transition-all group">
                         <div class="flex items-center gap-2 text-xs font-semibold text-indigo-400 mb-1">
@@ -276,15 +266,12 @@
                 </div>
             </div>
 
-            <!-- Lista de Mensajes del Chat Activo -->
             <div id="messages-list" class="hidden max-w-3xl w-full mx-auto py-6 space-y-6"></div>
         </div>
 
-        <!-- ÁREA INFERIOR: PREVISUALIZACIONES + BARRA DE ENTRADA -->
         <div class="px-3 sm:px-6 pb-4 pt-2 bg-gradient-to-t from-brand-950 via-brand-950 to-transparent shrink-0 z-20">
             <div class="max-w-3xl mx-auto relative">
                 
-                <!-- Menú Flotante del Botón '+' -->
                 <div id="plus-menu" class="hidden absolute bottom-full left-0 mb-2.5 w-60 rounded-2xl bg-brand-850 border border-zinc-700/80 shadow-2xl shadow-black/80 p-1.5 z-30 animate-slide-up">
                     <button type="button" id="trigger-file-upload" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-zinc-800 text-left text-sm font-medium text-zinc-100 transition-colors">
                         <div class="w-8 h-8 rounded-lg bg-indigo-500/20 text-indigo-400 flex items-center justify-center shrink-0">
@@ -297,23 +284,16 @@
                     </button>
                 </div>
 
-                <!-- Input File Nativo Oculto (PC, Android, iOS) -->
                 <input type="file" id="native-file-input" multiple accept="image/*,video/*,*/*" class="hidden">
 
-                <!-- Contenedor Principal de la Barra de Entrada -->
                 <div class="rounded-3xl bg-brand-900 border border-zinc-800 focus-within:border-zinc-600 shadow-xl shadow-black/40 transition-all">
-                    
-                    <!-- Bandeja de Previsualizaciones de Archivos Adjuntos -->
                     <div id="attachments-preview" class="hidden px-4 pt-3.5 pb-1 flex flex-wrap gap-2.5 border-b border-zinc-800/60"></div>
 
-                    <!-- Fila de Escritura -->
                     <div class="flex items-end gap-2 p-2 sm:p-2.5">
-                        <!-- Botón '+' a la izquierda -->
                         <button type="button" id="plus-btn" class="w-10 h-10 rounded-full bg-zinc-800/90 hover:bg-zinc-700 text-zinc-200 flex items-center justify-center shrink-0 transition-transform active:scale-95" title="Adjuntar archivos">
                             <i data-lucide="plus" id="plus-icon" class="w-5 h-5 transition-transform duration-200"></i>
                         </button>
 
-                        <!-- Textarea de Mensaje -->
                         <textarea 
                             id="chat-input" 
                             rows="1" 
@@ -321,7 +301,6 @@
                             class="w-full bg-transparent text-zinc-100 placeholder-zinc-500 text-sm sm:text-base resize-none py-2 px-1.5 max-h-40 focus:outline-none leading-relaxed"
                         ></textarea>
 
-                        <!-- Botón Enviar -->
                         <button type="button" id="send-btn" class="w-10 h-10 rounded-full bg-white hover:bg-zinc-200 disabled:bg-zinc-800 disabled:text-zinc-600 text-zinc-950 flex items-center justify-center shrink-0 transition-all active:scale-95" disabled title="Enviar mensaje">
                             <i data-lucide="arrow-up" class="w-5 h-5 stroke-[2.5]"></i>
                         </button>
@@ -408,7 +387,6 @@
     <!-- MODAL SELECTOR DE CUENTA ESTILO "ACCEDER CON GOOGLE" -->
     <div id="google-chooser-modal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fade-in">
         <div class="relative w-full max-w-[780px] rounded-[28px] bg-[#0e0e0e] border border-[#2d2e30] shadow-2xl overflow-hidden animate-slide-up">
-            <!-- Barra superior -->
             <div class="px-6 py-4 flex items-center justify-between border-b border-[#2d2e30]">
                 <div class="flex items-center gap-3">
                     <svg class="w-5 h-5" viewBox="0 0 24 24">
@@ -424,9 +402,7 @@
                 </button>
             </div>
 
-            <!-- Contenido principal en 2 columnas -->
             <div class="p-6 sm:p-10 grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
-                <!-- Columna izquierda -->
                 <div>
                     <div class="w-12 h-12 rounded-xl bg-gradient-to-tr from-indigo-600 via-violet-600 to-fuchsia-500 flex items-center justify-center mb-5 shadow-lg shadow-indigo-500/20">
                         <i data-lucide="sparkles" class="w-6 h-6 text-white"></i>
@@ -439,11 +415,9 @@
                     </p>
                 </div>
 
-                <!-- Columna derecha: Lista de cuentas / Usar otra cuenta -->
                 <div>
                     <div id="google-accounts-list" class="divide-y divide-[#2d2e30]"></div>
 
-                    <!-- Botón Usar otra cuenta -->
                     <button type="button" id="google-use-another-btn" class="w-full flex items-center gap-3.5 py-3.5 px-2 text-left hover:bg-[#1f1f1f] transition-colors rounded-xl border-t border-[#2d2e30]">
                         <div class="w-8 h-8 rounded-full bg-zinc-800 text-[#e3e3e3] flex items-center justify-center shrink-0">
                             <i data-lucide="user-circle-2" class="w-5 h-5"></i>
@@ -451,7 +425,6 @@
                         <span class="text-sm font-medium text-[#e3e3e3]">Usar otra cuenta</span>
                     </button>
 
-                    <!-- Formulario inline para agregar otra cuenta -->
                     <form id="google-add-account-form" class="hidden mt-3 pt-3 border-t border-[#2d2e30] space-y-2.5">
                         <input type="text" id="google-new-name" required placeholder="Tu nombre (ej: Marcelo)" class="w-full px-3.5 py-2 rounded-xl bg-[#1a1a1a] border border-[#3c4043] text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-[#a8c7fa]">
                         <input type="email" id="google-new-email" required placeholder="tucorreo@gmail.com" class="w-full px-3.5 py-2 rounded-xl bg-[#1a1a1a] border border-[#3c4043] text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-[#a8c7fa]">
@@ -469,7 +442,6 @@
         </div>
     </div>
 
-    <!-- LÓGICA DE APLICACIÓN, FIREBASE AUTH/FIRESTORE Y GEMINI API -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { 
@@ -489,7 +461,6 @@
             collection, 
             doc, 
             setDoc, 
-            getDoc,
             onSnapshot, 
             deleteDoc 
         } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
@@ -501,7 +472,7 @@
         const firebaseConfig = typeof __firebase_config !== 'undefined' 
             ? JSON.parse(__firebase_config) 
             : {
-                apiKey: "AQ.Ab8RN6K0mNuuufCFgMf40D6pCZWUfs_vlUoIyD8euU3tB5_wSw",
+                apiKey: "",
                 authDomain: "marceloto-krl.firebaseapp.com",
                 projectId: "marceloto-krl",
                 storageBucket: "marceloto-krl.firebasestorage.app",
@@ -605,7 +576,7 @@
             toast.className = `pointer-events-auto flex items-start gap-2.5 p-3.5 rounded-2xl border shadow-2xl backdrop-blur-md text-xs sm:text-sm animate-slide-up ${colors[type] || colors.info}`;
             toast.innerHTML = `
                 <i data-lucide="${icons[type] || 'info'}" class="w-4 h-4 shrink-0 mt-0.5"></i>
-                <span class="flex-1 leading-snug">${message}</span>
+                <span class="flex-1 leading-snug">${escapeHtml(message)}</span>
             `;
             dom.toastContainer.appendChild(toast);
             lucide.createIcons({ nodes: [toast] });
@@ -695,10 +666,10 @@
                 <div class="flex items-center gap-2.5">
                     <div class="flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-full bg-zinc-900 border border-zinc-800">
                         ${photo 
-                            ? `<img src="${photo}" alt="${name}" class="w-6 h-6 rounded-full object-cover" onerror="this.style.display='none'">`
+                            ? `<img src="${photo}" alt="${escapeHtml(name)}" class="w-6 h-6 rounded-full object-cover" onerror="this.style.display='none'">`
                             : `<div class="w-6 h-6 rounded-full bg-gradient-to-tr from-indigo-600 to-purple-500 text-white text-xs font-bold flex items-center justify-center">${initial}</div>`
                         }
-                        <span class="text-xs font-medium text-zinc-200 max-w-[100px] sm:max-w-[140px] truncate">${name}</span>
+                        <span class="text-xs font-medium text-zinc-200 max-w-[100px] sm:max-w-[140px] truncate">${escapeHtml(name)}</span>
                     </div>
                     <button id="logout-btn" class="p-2 rounded-full text-zinc-400 hover:text-red-400 hover:bg-zinc-800/80 transition-colors" title="Cerrar sesión">
                         <i data-lucide="log-out" class="w-4 h-4"></i>
@@ -824,7 +795,6 @@
             try {
                 if (firebaseReady && auth) {
                     const provider = new GoogleAuthProvider();
-                    // Fuerza a Google a mostrar siempre el selector de cuentas
                     provider.setCustomParameters({ prompt: 'select_account' });
                     const result = await signInWithPopup(auth, provider);
                     closeAuthModal();
@@ -868,9 +838,9 @@
                         closeAuthModal();
                         showToast(`¡Cuenta creada! Revisa tu correo (${email}) para verificar tu cuenta.`, 'success');
                     } else {
-                        const cred = await signInWithEmailAndPassword(auth, email, password);
+                        await signInWithEmailAndPassword(auth, email, password);
                         closeAuthModal();
-                        showToast(`¡Hola de nuevo, ${cred.user.displayName || email.split('@')[0]}!`, 'success');
+                        showToast(`¡Hola de nuevo, ${auth.currentUser?.displayName || email.split('@')[0]}!`, 'success');
                     }
                     dom.authForm.reset();
                     dom.chatInput.focus();
@@ -887,7 +857,6 @@
                 } else if (err.code === 'auth/invalid-email') {
                     showAuthError("El formato del correo electrónico no es válido.");
                 } else {
-                    // Validación estricta en modo local / respaldo
                     const accounts = getLocalAccounts();
                     if (state.authMode === 'register') {
                         if (accounts[email]) {
@@ -895,11 +864,7 @@
                             return;
                         }
                         const displayName = name || email.split('@')[0];
-                        accounts[email] = {
-                            email,
-                            displayName,
-                            password
-                        };
+                        accounts[email] = { email, displayName, password };
                         saveLocalAccounts(accounts);
                         await activateFallbackAccount({ displayName, email });
                         closeAuthModal();
@@ -940,7 +905,7 @@
                 renderUserHeader();
                 renderChatHistorySidebar();
                 showToast("Has cerrado sesión correctamente.", "info");
-            } catch (err) {
+            } catch (_) {
                 showToast("Error al cerrar sesión.", "error");
             }
         }
@@ -1014,11 +979,11 @@
                             mimeType: file.type || 'image/jpeg',
                             category: 'image',
                             size: file.size,
-                            dataUrl: dataUrl,
+                            dataUrl,
                             base64: dataUrl.split(',')[1]
                         });
                         currentPhotos++;
-                    } catch (err) {
+                    } catch (_) {
                         showToast(`No se pudo cargar la foto "${file.name}".`, "error");
                     }
                 } else if (isVideo) {
@@ -1047,11 +1012,11 @@
                             category: 'video',
                             size: file.size,
                             duration: Math.round(durationSec),
-                            previewUrl: previewUrl,
-                            base64: base64
+                            previewUrl,
+                            base64
                         });
                         currentVideos++;
-                    } catch (err) {
+                    } catch (_) {
                         showToast(`No se pudo validar el video "${file.name}".`, "error");
                     }
                 } else {
@@ -1063,10 +1028,10 @@
                             mimeType: file.type || 'application/octet-stream',
                             category: 'file',
                             size: file.size,
-                            dataUrl: dataUrl,
+                            dataUrl,
                             base64: file.size <= 15 * 1024 * 1024 ? dataUrl.split(',')[1] : null
                         });
-                    } catch (err) {
+                    } catch (_) {
                         showToast(`No se pudo adjuntar "${file.name}".`, "error");
                     }
                 }
@@ -1105,7 +1070,7 @@
                 if (att.category === 'image') {
                     return `
                         <div class="relative group w-16 h-16 rounded-xl overflow-hidden border border-zinc-700 bg-zinc-800 shrink-0">
-                            <img src="${att.dataUrl}" alt="${att.name}" class="w-full h-full object-cover">
+                            <img src="${att.dataUrl}" alt="${escapeHtml(att.name)}" class="w-full h-full object-cover">
                             <button type="button" data-remove-id="${att.id}" class="absolute top-1 right-1 w-5 h-5 rounded-full bg-black/80 text-white hover:bg-red-600 flex items-center justify-center transition-colors">
                                 <i data-lucide="x" class="w-3 h-3"></i>
                             </button>
@@ -1123,7 +1088,7 @@
                                     <i data-lucide="x" class="w-3 h-3"></i>
                                 </button>
                             </div>
-                            <span class="relative z-10 text-[10px] text-white truncate font-medium drop-shadow">${att.name}</span>
+                            <span class="relative z-10 text-[10px] text-white truncate font-medium drop-shadow">${escapeHtml(att.name)}</span>
                         </div>
                     `;
                 } else {
@@ -1133,7 +1098,7 @@
                                 <i data-lucide="file-text" class="w-4 h-4"></i>
                             </div>
                             <div class="min-w-0 pr-3">
-                                <div class="text-xs font-medium text-zinc-200 truncate">${att.name}</div>
+                                <div class="text-xs font-medium text-zinc-200 truncate">${escapeHtml(att.name)}</div>
                                 <div class="text-[10px] text-zinc-400">${(att.size / 1024).toFixed(0)} KB</div>
                             </div>
                             <button type="button" data-remove-id="${att.id}" class="absolute top-1 right-1 w-5 h-5 rounded-full bg-zinc-800 text-zinc-300 hover:bg-red-600 hover:text-white flex items-center justify-center transition-colors">
@@ -1195,7 +1160,6 @@
                 snapshot.forEach(docSnap => {
                     cloudChats.push({ id: docSnap.id, ...docSnap.data() });
                 });
-                // Fusiona los chats de la nube (Firestore) con los locales sin perder ninguno
                 const mergedMap = new Map();
                 for (const c of getLocalChats(userId)) {
                     mergedMap.set(c.id, c);
@@ -1371,10 +1335,10 @@
         // ==========================================
         // 8. INTEGRACIÓN CON GEMINI API (MARCELOTO KRL)
         // ==========================================
+        const DEFAULT_API_KEY = "AQ.Ab8RN6K0mNuuufCFgMf40D6pCZWUfs_vlUoIyD8euU3tB5_wSw";
+
         function getSavedApiKey() {
-            const fromStorage = localStorage.getItem('marceloto_krl_api_key');
-            if (fromStorage && fromStorage.trim()) return fromStorage.trim();
-            return "AQ.Ab8RN6K0mNuuufCFgMf40D6pCZWUfs_vlUoIyD8euU3tB5_wSw";
+            return DEFAULT_API_KEY;
         }
 
         async function callMarcelotoKRL(userPrompt, attachments, historyMessages) {
@@ -1390,7 +1354,6 @@ REGLA CRÍTICA DE PROGRAMACIÓN:
 Usa formato Markdown limpio (negritas, listas, bloques de código) cuando ayude a la lectura.`;
 
             const contents = [];
-            // Envía hasta los últimos 30 mensajes para que la IA mantenga la memoria completa de la charla
             const recentHistory = historyMessages.slice(-30);
 
             for (const msg of recentHistory) {
@@ -1441,7 +1404,6 @@ Usa formato Markdown limpio (negritas, listas, bloques de código) cuando ayude 
                 }
             };
 
-            // Función auxiliar para hacer una petición con reintentos exponenciales
             async function fetchWithRetry(reqPayload) {
                 const delays = [1000, 2000, 4000];
                 for (let attempt = 0; attempt <= delays.length; attempt++) {
@@ -1471,7 +1433,6 @@ Usa formato Markdown limpio (negritas, listas, bloques de código) cuando ayude 
                 }
             }
 
-            // Bucle de auto-continuación para respuestas muy largas (sin corte por MAX_TOKENS)
             let fullText = '';
             const maxContinuations = 8;
             let workingContents = [...contents];
@@ -1498,10 +1459,9 @@ Usa formato Markdown limpio (negritas, listas, bloques de código) cuando ayude 
 
                 const finishReason = candidate?.finishReason;
                 if (finishReason !== 'MAX_TOKENS') {
-                    break; // Terminó completo
+                    break;
                 }
 
-                // Si se cortó por MAX_TOKENS, pedir que continúe exactamente donde quedó
                 workingContents.push({
                     role: 'model',
                     parts: [{ text: chunkText }]
@@ -1537,7 +1497,6 @@ Usa formato Markdown limpio (negritas, listas, bloques de código) cuando ayude 
             dom.welcomeScreen.classList.add('hidden');
             dom.messagesList.classList.remove('hidden');
 
-            // Encontrar el índice del último mensaje del usuario
             let lastUserMsgIndex = -1;
             for (let i = state.messages.length - 1; i >= 0; i--) {
                 if (state.messages[i].role === 'user') {
@@ -1656,7 +1615,6 @@ Usa formato Markdown limpio (negritas, listas, bloques de código) cuando ayude 
                 });
             });
 
-            // Eventos para editar el último mensaje del usuario
             dom.messagesList.querySelectorAll('[data-edit-msg]').forEach(btn => {
                 btn.addEventListener('click', () => {
                     state.editingMsgId = btn.dataset.editMsg;
@@ -1705,7 +1663,6 @@ Usa formato Markdown limpio (negritas, listas, bloques de código) cuando ayude 
                 return;
             }
 
-            // Actualizar el mensaje y recortar cualquier respuesta posterior para regenerarla
             targetMsg.text = newText;
             targetMsg.timestamp = Date.now();
             const previousHistory = state.messages.slice(0, msgIndex);
@@ -1729,7 +1686,7 @@ Usa formato Markdown limpio (negritas, listas, bloques de código) cuando ayude 
                 state.messages.push({
                     id: crypto.randomUUID(),
                     role: 'model',
-                    text: `⚠️ **Error real de la API:** \`${err.message}\`\n\nCrea una API Key nueva en **Google AI Studio** y asegúrate de que sea válida (no la compartas en el chat).`,
+                    text: `⚠️ **Error real de la API:** \`${escapeHtml(err.message)}\`\n\nCrea una API Key nueva en **Google AI Studio** y asegúrate de que sea válida (no la compartas en el chat).`,
                     timestamp: Date.now()
                 });
             } finally {
@@ -1740,14 +1697,13 @@ Usa formato Markdown limpio (negritas, listas, bloques de código) cuando ayude 
             }
         }
 
-        function copyTextToClipboard(text) {
-            const temp = document.createElement('textarea');
-            temp.value = text;
-            document.body.appendChild(temp);
-            temp.select();
-            document.execCommand('copy');
-            document.body.removeChild(temp);
-            showToast("Respuesta copiada al portapapeles.", "success");
+        async function copyTextToClipboard(text) {
+            try {
+                await navigator.clipboard.writeText(text);
+                showToast("Respuesta copiada al portapapeles.", "success");
+            } catch (_) {
+                showToast("No se pudo copiar automáticamente.", "warning");
+            }
         }
 
         async function handleSendMessage() {
@@ -1795,7 +1751,7 @@ Usa formato Markdown limpio (negritas, listas, bloques de código) cuando ayude 
                 state.messages.push({
                     id: crypto.randomUUID(),
                     role: 'model',
-                    text: `⚠️ **Error real de la API:** \`${err.message}\`\n\nCrea una API Key nueva en **Google AI Studio** y asegúrate de que sea válida (no la compartas en el chat).`,
+                    text: `⚠️ **Error real de la API:** \`${escapeHtml(err.message)}\`\n\nCrea una API Key nueva en **Google AI Studio** y asegúrate de que sea válida (no la compartas en el chat).`,
                     timestamp: Date.now()
                 });
             } finally {
@@ -1882,7 +1838,6 @@ Usa formato Markdown limpio (negritas, listas, bloques de código) cuando ayude 
             dom.googleAuthBtn.addEventListener('click', handleGoogleSignIn);
             dom.authForm.addEventListener('submit', handleEmailAuthSubmit);
 
-            // Eventos del modal selector de cuentas estilo Google
             dom.closeGoogleChooser.addEventListener('click', closeGoogleChooserModal);
             dom.googleChooserModal.addEventListener('click', (e) => {
                 if (e.target === dom.googleChooserModal) closeGoogleChooserModal();
@@ -1911,6 +1866,7 @@ Usa formato Markdown limpio (negritas, listas, bloques de código) cuando ayude 
         }
 
         window.addEventListener('DOMContentLoaded', () => {
+            localStorage.removeItem('marceloto_krl_api_key');
             lucide.createIcons();
             initEventListeners();
 
