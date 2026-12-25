@@ -1280,18 +1280,15 @@
         // 8. INTEGRACIÓN CON GEMINI API (MARCELOTO KRL)
         // ==========================================
                          async function callMarcelotoKRL(userPrompt, attachments, historyMessages) {
-    const apiKey = "AQ.Ab8RN6IvWBLEIqFNW0zjpitQyHtqLEm7fvFHLNyOKdKAjYlp7Q";
-    const apiUrl =
-        "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent";
+    const apiKey = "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";
+    const apiUrl = "https://api.groq.com/openai/v1/chat/completions";
 
-    const contents = [];
-
+    const messages = [];
     for (const msg of historyMessages.slice(-20)) {
         if (!msg.text) continue;
-
-        contents.push({
-            role: msg.role === "user" ? "user" : "model",
-            parts: [{ text: msg.text }]
+        messages.push({
+            role: msg.role === "user" ? "user" : "assistant",
+            content: msg.text
         });
     }
 
@@ -1300,38 +1297,27 @@
         prompt += "\nArchivos adjuntos: " +
             attachments.map(a => `${a.name} (${a.category})`).join(", ");
     }
-
-    contents.push({
-        role: "user",
-        parts: [{ text: prompt }]
-    });
+    messages.push({ role: "user", content: prompt });
 
     const response = await fetch(apiUrl, {
         method: "POST",
         headers: {
             "Content-Type": "application/json",
-            "x-goog-api-key": apiKey
+            "Authorization": `Bearer ${apiKey}`
         },
         body: JSON.stringify({
-            systemInstruction: {
-                parts: [{
-                    text: "Eres Marceloto KRL. Responde en español con claridad y usa Markdown cuando ayude."
-                }]
-            },
-            contents
+            model: "llama-3.3-70b-versatile",
+            messages
         })
     });
 
     const data = await response.json();
-
     if (!response.ok) {
         throw new Error(data?.error?.message || `HTTP ${response.status}`);
     }
-
-    return data.candidates?.[0]?.content?.parts
-        ?.map(part => part.text || "")
-        .join("") || "Gemini no devolvió texto.";
+    return data.choices?.[0]?.message?.content || "Groq no devolvió texto.";
 }
+
         // ==========================================
         // 9. ENVÍO Y RENDERIZADO DE MENSAJES
         // ==========================================
