@@ -1410,10 +1410,9 @@ Usa formato Markdown limpio (negritas, listas, bloques de código) cuando ayude 
                     try {
                         const response = await fetch(apiUrl, {
                             method: 'POST',
-                            headers: { 
-                                'Content-Type': 'application/json',
-                                'x-goog-api-key': apiKey
-                            },
+                           headers: { 
+    'Content-Type': 'application/json'
+},
                             body: JSON.stringify(reqPayload)
                         });
 
