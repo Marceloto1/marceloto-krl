@@ -1041,33 +1041,10 @@ function startRobloxOAuth() {
 
             const existing = getConnectedPluginsMap(state.user.uid)[pluginId];
 
-          if (pluginId === 'roblox-studio' && !existing) {
+    if (pluginId === 'roblox-studio' && !existing) {
     startRobloxOAuth();
     return;
 }
-    if (!enteredAccount) return;
-
-    const placeName = window.prompt(
-        'Nombre o Place ID de tu experiencia abierta en Roblox Studio (opcional):',
-        'Experiencia #1'
-    ) || 'Experiencia #1';
-
-    const map = getConnectedPluginsMap(state.user.uid);
-    map['roblox-studio'] = {
-        account: enteredAccount.trim(),
-        accountName: enteredAccount.trim(),
-        studioPlace: placeName.trim(),
-        photoURL: state.user.photoURL || '',
-        allowAi: true,
-        updatedAt: Date.now()
-    };
-    saveConnectedPluginsMap(state.user.uid, map);
-    renderConnectedPlugins();
-    renderPluginsCatalog(document.getElementById('plugins-search-input').value);
-    showToast(`Roblox Studio conectado (${enteredAccount.trim()} • ${placeName.trim()}).`, 'success');
-    return;
-}
-
             if (pluginId === 'github' && !existing) {
                 startGitHubOAuth();
                 return;
