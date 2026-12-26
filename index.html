@@ -991,25 +991,25 @@
             { id: 'youtube', name: 'YouTube', desc: 'Videos, canales y resúmenes', icon: 'play-square', color: 'text-red-400 bg-red-500/15', category: 'Entretenimiento' }
         ];
 
-        // CONFIGURACIÓN OAUTH REAL DE GITHUB
-       const ROBLOX_OAUTH_CONFIG = {
-    clientId: '2322211280481645840',
-    redirectUri: 'https://marceloto-krl-bcix.vercel.app/api/roblox-callback',
-    scope: 'openid profile'
-};
+        // CONFIGURACIÓN OAUTH REAL DE ROBLOX
+        const ROBLOX_OAUTH_CONFIG = {
+            clientId: '2322211280481645840',
+            redirectUri: 'https://marceloto-krl-bcix.vercel.app/api/roblox-callback',
+            scope: 'openid profile'
+        };
 
-function startRobloxOAuth() {
-    if (!ROBLOX_OAUTH_CONFIG.clientId || ROBLOX_OAUTH_CONFIG.clientId.startsWith('PEGA_AQUI')) {
-        showToast('Falta poner tu ROBLOX_CLIENT_ID en el script.', 'warning');
-        return;
-    }
-    const authUrl = new URL('https://apis.roblox.com/oauth/v1/authorize');
-    authUrl.searchParams.set('client_id', ROBLOX_OAUTH_CONFIG.clientId);
-    authUrl.searchParams.set('redirect_uri', ROBLOX_OAUTH_CONFIG.redirectUri);
-    authUrl.searchParams.set('response_type', 'code');
-    authUrl.searchParams.set('scope', ROBLOX_OAUTH_CONFIG.scope);
-    window.location.href = authUrl.toString();
-}
+        function startRobloxOAuth() {
+            if (!ROBLOX_OAUTH_CONFIG.clientId || ROBLOX_OAUTH_CONFIG.clientId.startsWith('PEGA_AQUI')) {
+                showToast('Falta poner tu ROBLOX_CLIENT_ID en el script.', 'warning');
+                return;
+            }
+            const authUrl = new URL('https://apis.roblox.com/oauth/v1/authorize');
+            authUrl.searchParams.set('client_id', ROBLOX_OAUTH_CONFIG.clientId);
+            authUrl.searchParams.set('redirect_uri', ROBLOX_OAUTH_CONFIG.redirectUri);
+            authUrl.searchParams.set('response_type', 'code');
+            authUrl.searchParams.set('scope', ROBLOX_OAUTH_CONFIG.scope);
+            window.location.href = authUrl.toString();
+        }
 
         function getConnectedPluginsMap(uid) {
             try { return JSON.parse(localStorage.getItem(PLUGINS_STORAGE_PREFIX + uid) || '{}'); } catch (_) { return {}; }
@@ -1041,11 +1041,11 @@ function startRobloxOAuth() {
 
             const existing = getConnectedPluginsMap(state.user.uid)[pluginId];
 
-    if (pluginId === 'roblox-studio' && !existing) {
-    startRobloxOAuth();
-    return;
-}
-            if (pluginId === 'github' && !existing) {
+            if (pluginId === 'roblox-studio' && !existing) {
+                startRobloxOAuth();
+                return;
+            }
+            if (pluginId === 'github' && !existing && typeof startGitHubOAuth === 'function') {
                 startGitHubOAuth();
                 return;
             }
@@ -1217,38 +1217,40 @@ function startRobloxOAuth() {
             window.history.replaceState({}, document.title, window.location.pathname);
         }
 
+        // PUENTE EN VIVO CON ROBLOX STUDIO
+        const STUDIO_BRIDGE_URL = 'https://marceloto-krl-bcix.vercel.app/api/studio-bridge';
+
+        async function dispatchStudioActionsFromReply(replyText) {
+            if (!state.user) return 0;
+            const connected = getConnectedPluginsMap(state.user.uid)['roblox-studio'];
+            if (!connected?.allowAi) return 0;
+
+            const match = replyText.match(/```studio_actions\s*([\s\S]*?)```/i);
+            if (!match) return 0;
+
+            let actions = [];
+            try {
+                const parsed = JSON.parse(match[1].trim());
+                actions = Array.isArray(parsed) ? parsed : (parsed.actions || []);
+            } catch (_) {
+                return 0;
+            }
+
+            let sent = 0;
+            for (const act of actions) {
+                if (!act?.type) continue;
+                const res = await fetch(STUDIO_BRIDGE_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(act)
+                });
+                if (res.ok) sent++;
+            }
+            return sent;
+        }
+
         // GEMINI API (CON CONTEXTO DE COMPLEMENTOS)
         async function callMarcelotoKRL(userPrompt, attachments, historyMessages) {
-           const STUDIO_BRIDGE_URL = 'https://marceloto-krl-bcix.vercel.app/api/studio-bridge';
-
-async function dispatchStudioActionsFromReply(replyText) {
-    if (!state.user) return 0;
-    const connected = getConnectedPluginsMap(state.user.uid)['roblox-studio'];
-    if (!connected?.allowAi) return 0;
-
-    const match = replyText.match(/```studio_actions\s*([\s\S]*?)```/i);
-    if (!match) return 0;
-
-    let actions = [];
-    try {
-        const parsed = JSON.parse(match[1].trim());
-        actions = Array.isArray(parsed) ? parsed : (parsed.actions || []);
-    } catch (_) {
-        return 0;
-    }
-
-    let sent = 0;
-    for (const act of actions) {
-        if (!act?.type) continue;
-        const res = await fetch(STUDIO_BRIDGE_URL, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(act)
-        });
-        if (res.ok) sent++;
-    }
-    return sent;
-}
             const apiKey = localStorage.getItem(GEMINI_KEY_STORAGE)?.trim() || "";
             const model = "gemini-3.5-flash-lite";
             const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
@@ -1274,8 +1276,8 @@ async function dispatchStudioActionsFromReply(replyText) {
             contents.push({ role: "user", parts: currentParts });
 
             const studioInstruction = connectedMap['roblox-studio']?.allowAi
-    ? ' Cuando el usuario pida crear un mapa, piezas, obby o scripts para Roblox Studio, incluye AL FINAL un bloque exacto ```studio_actions con JSON válido {"actions":[{"type":"create_part","name":"Piso","size":[30,1,30],"position":[0,0,0],"color":[75,85,99]},{"type":"create_script","name":"KillScript","parent":"ServerScriptService","code":"-- luau"}]}. Usa solo tipos create_part y create_script.'
-    : '';
+                ? ' Cuando el usuario pida crear un mapa, piezas, obby o scripts para Roblox Studio, incluye AL FINAL un bloque exacto ```studio_actions con JSON válido {"actions":[{"type":"create_part","name":"Piso","size":[30,1,30],"position":[0,0,0],"color":[75,85,99]},{"type":"create_script","name":"KillScript","parent":"ServerScriptService","code":"-- luau"}]}. Usa solo tipos create_part y create_script.'
+                : '';
 
             const body = {
                 contents,
@@ -1348,11 +1350,11 @@ async function dispatchStudioActionsFromReply(replyText) {
             renderMessages();
             try {
                 const reply = await callMarcelotoKRL(newText, [], prev);
-const sentCount = await dispatchStudioActionsFromReply(reply).catch(() => 0);
-if (sentCount > 0) {
-    showToast(`Se enviaron ${sentCount} acción(es) a Roblox Studio.`, 'success');
-}
-state.messages.push({ id: crypto.randomUUID(), role: 'model', text: reply, timestamp: Date.now() });
+                const sentCount = await dispatchStudioActionsFromReply(reply).catch(() => 0);
+                if (sentCount > 0) {
+                    showToast(`Se enviaron ${sentCount} acción(es) a Roblox Studio.`, 'success');
+                }
+                state.messages.push({ id: crypto.randomUUID(), role: 'model', text: reply, timestamp: Date.now() });
             } catch (err) {
                 state.messages.push({ id: crypto.randomUUID(), role: 'model', text: `⚠️ **Error:** \`${err.message}\``, timestamp: Date.now() });
             } finally {
@@ -1381,11 +1383,11 @@ state.messages.push({ id: crypto.randomUUID(), role: 'model', text: reply, times
             renderMessages();
             try {
                 const reply = await callMarcelotoKRL(text, atts, prev);
-const sentCount = await dispatchStudioActionsFromReply(reply).catch(() => 0);
-if (sentCount > 0) {
-    showToast(`Se enviaron ${sentCount} acción(es) a Roblox Studio.`, 'success');
-}
-state.messages.push({ id: crypto.randomUUID(), role: 'model', text: reply, timestamp: Date.now() });
+                const sentCount = await dispatchStudioActionsFromReply(reply).catch(() => 0);
+                if (sentCount > 0) {
+                    showToast(`Se enviaron ${sentCount} acción(es) a Roblox Studio.`, 'success');
+                }
+                state.messages.push({ id: crypto.randomUUID(), role: 'model', text: reply, timestamp: Date.now() });
             } catch (err) {
                 state.messages.push({ id: crypto.randomUUID(), role: 'model', text: `⚠️ **Error:** \`${err.message}\``, timestamp: Date.now() });
             } finally {
