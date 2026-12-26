@@ -169,7 +169,6 @@
 
     <!-- BARRA LATERAL (Historial de Chats) -->
     <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 z-40 w-72 bg-brand-900 border-r border-zinc-800/80 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-out">
-        <!-- Header Sidebar -->
         <div class="p-4 flex items-center justify-between border-b border-zinc-800/60">
             <div class="flex items-center gap-2.5">
                 <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-indigo-600 via-violet-600 to-fuchsia-500 flex items-center justify-center shadow-lg shadow-indigo-500/20">
@@ -185,7 +184,6 @@
             </button>
         </div>
 
-        <!-- Botón Nuevo Chat -->
         <div class="p-3">
             <button id="new-chat-btn" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-zinc-800/70 hover:bg-zinc-800 border border-zinc-700/60 text-sm font-medium text-white transition-all group">
                 <span class="flex items-center gap-2.5">
@@ -196,7 +194,6 @@
             </button>
         </div>
 
-        <!-- Lista de Conversaciones -->
         <div class="flex-1 overflow-y-auto px-3 py-1 space-y-1" id="chat-history-list">
             <div class="text-xs font-semibold text-zinc-500 uppercase tracking-wider px-2 py-2">Tus conversaciones</div>
             <div id="empty-history-msg" class="px-3 py-6 text-center text-xs text-zinc-500">
@@ -204,7 +201,6 @@
             </div>
         </div>
 
-        <!-- Footer Sidebar: Estado Ilimitado -->
         <div class="p-3 border-t border-zinc-800/70">
             <div class="p-3 rounded-xl bg-gradient-to-r from-indigo-500/10 via-purple-500/10 to-emerald-500/10 border border-indigo-500/20">
                 <div class="flex items-center gap-2 text-xs font-semibold text-zinc-200">
@@ -220,8 +216,6 @@
 
     <!-- ÁREA PRINCIPAL -->
     <main class="flex-1 flex flex-col h-full relative min-w-0 bg-brand-950">
-
-        <!-- Header Superior -->
         <header class="h-14 px-4 sm:px-6 flex items-center justify-between border-b border-zinc-800/50 bg-brand-950/80 backdrop-blur-md z-20 shrink-0">
             <div class="flex items-center gap-3">
                 <button id="open-sidebar-btn" class="lg:hidden p-2 -ml-2 rounded-xl text-zinc-400 hover:text-white hover:bg-zinc-800/80 transition-colors" aria-label="Abrir menú">
@@ -237,7 +231,6 @@
                 </div>
             </div>
 
-            <!-- Estado de Usuario / Botón Auth -->
             <div id="header-user-area" class="flex items-center gap-2">
                 <button id="header-login-btn" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-white text-zinc-950 hover:bg-zinc-200 transition-all shadow-sm">
                     Iniciar sesión
@@ -245,10 +238,7 @@
             </div>
         </header>
 
-        <!-- CONTENEDOR CENTRAL DE CHAT / PANTALLA DE BIENVENIDA -->
         <div id="messages-viewport" class="flex-1 overflow-y-auto px-4 sm:px-6 scroll-smooth flex flex-col">
-
-            <!-- Pantalla de Inicio Limpia y Centrada -->
             <div id="welcome-screen" class="my-auto max-w-2xl w-full mx-auto text-center py-8 px-2 animate-fade-in">
                 <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 text-xs font-medium text-zinc-300 mb-6 shadow-inner">
                     <span class="w-2 h-2 rounded-full bg-indigo-500"></span>
@@ -263,7 +253,6 @@
                     Pregúntame lo que quieras sin límites de mensajes. Sube hasta 10 fotos, 10 videos (máx. 10 min) o cualquier documento para analizarlo juntos.
                 </p>
 
-                <!-- Sugerencias rápidas -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-w-xl mx-auto text-left">
                     <button type="button" class="suggestion-chip p-3.5 rounded-2xl bg-brand-900/90 hover:bg-zinc-800/80 border border-zinc-800/80 hover:border-zinc-700 transition-all group">
                         <div class="flex items-center gap-2 text-xs font-semibold text-indigo-400 mb-1">
@@ -280,15 +269,11 @@
                 </div>
             </div>
 
-            <!-- Lista de Mensajes del Chat Activo -->
             <div id="messages-list" class="hidden max-w-3xl w-full mx-auto py-6 space-y-6"></div>
         </div>
 
-        <!-- ÁREA INFERIOR: PREVISUALIZACIONES + BARRA DE ENTRADA -->
         <div class="px-3 sm:px-6 pb-4 pt-2 bg-gradient-to-t from-brand-950 via-brand-950 to-transparent shrink-0 z-20">
             <div class="max-w-3xl mx-auto relative">
-
-                <!-- Menú Flotante del Botón '+' -->
                 <div id="plus-menu" class="hidden absolute bottom-full left-0 mb-2.5 w-60 rounded-2xl bg-brand-850 border border-zinc-700/80 shadow-2xl shadow-black/80 p-1.5 z-30 animate-slide-up">
                     <button type="button" id="trigger-file-upload" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-zinc-800 text-left text-sm font-medium text-zinc-100 transition-colors">
                         <div class="w-8 h-8 rounded-lg bg-indigo-500/20 text-indigo-400 flex items-center justify-center shrink-0">
@@ -301,31 +286,23 @@
                     </button>
                 </div>
 
-                <!-- Input File Nativo Oculto (PC, Android, iOS) -->
                 <input type="file" id="native-file-input" multiple accept="image/*,video/*,*/*" class="hidden">
 
-                <!-- Contenedor Principal de la Barra de Entrada -->
                 <div class="rounded-3xl bg-brand-900 border border-zinc-800 focus-within:border-zinc-600 shadow-xl shadow-black/40 transition-all">
-
-                    <!-- Bandeja de Previsualizaciones de Archivos Adjuntos -->
                     <div id="attachments-preview" class="hidden px-4 pt-3.5 pb-1 flex flex-wrap gap-2.5 border-b border-zinc-800/60"></div>
 
-                    <!-- Fila de Escritura -->
                     <div class="flex items-end gap-2 p-2 sm:p-2.5">
-                        <!-- Botón '+' a la izquierda -->
                         <button type="button" id="plus-btn" class="w-10 h-10 rounded-full bg-zinc-800/90 hover:bg-zinc-700 text-zinc-200 flex items-center justify-center shrink-0 transition-transform active:scale-95" title="Adjuntar archivos">
                             <i data-lucide="plus" id="plus-icon" class="w-5 h-5 transition-transform duration-200"></i>
                         </button>
 
-                        <!-- Textarea de Mensaje -->
-                        <textarea 
-                            id="chat-input" 
-                            rows="1" 
-                            placeholder="Escribe un mensaje a Marceloto KRL..." 
+                        <textarea
+                            id="chat-input"
+                            rows="1"
+                            placeholder="Escribe un mensaje a Marceloto KRL..."
                             class="w-full bg-transparent text-zinc-100 placeholder-zinc-500 text-sm sm:text-base resize-none py-2 px-1.5 max-h-40 focus:outline-none leading-relaxed"
                         ></textarea>
 
-                        <!-- Botón Enviar -->
                         <button type="button" id="send-btn" class="w-10 h-10 rounded-full bg-white hover:bg-zinc-200 disabled:bg-zinc-800 disabled:text-zinc-600 text-zinc-950 flex items-center justify-center shrink-0 transition-all active:scale-95" disabled title="Enviar mensaje">
                             <i data-lucide="arrow-up" class="w-5 h-5 stroke-[2.5]"></i>
                         </button>
@@ -375,12 +352,8 @@
             </div>
 
             <div class="grid grid-cols-2 p-1 rounded-xl bg-zinc-950 border border-zinc-800/80 mb-4">
-                <button type="button" id="tab-login" class="py-2 text-xs font-semibold rounded-lg bg-zinc-800 text-white transition-all">
-                    Iniciar sesión
-                </button>
-                <button type="button" id="tab-register" class="py-2 text-xs font-semibold rounded-lg text-zinc-400 hover:text-white transition-all">
-                    Registrarse
-                </button>
+                <button type="button" id="tab-login" class="py-2 text-xs font-semibold rounded-lg bg-zinc-800 text-white transition-all">Iniciar sesión</button>
+                <button type="button" id="tab-register" class="py-2 text-xs font-semibold rounded-lg text-zinc-400 hover:text-white transition-all">Registrarse</button>
             </div>
 
             <form id="auth-form" class="space-y-3.5">
@@ -411,7 +384,6 @@
     <!-- MODAL SELECTOR DE CUENTA ESTILO "ACCEDER CON GOOGLE" -->
     <div id="google-chooser-modal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fade-in">
         <div class="relative w-full max-w-[780px] rounded-[28px] bg-[#0e0e0e] border border-[#2d2e30] shadow-2xl overflow-hidden animate-slide-up">
-            <!-- Barra superior -->
             <div class="px-6 py-4 flex items-center justify-between border-b border-[#2d2e30]">
                 <div class="flex items-center gap-3">
                     <svg class="w-5 h-5" viewBox="0 0 24 24">
@@ -427,26 +399,17 @@
                 </button>
             </div>
 
-            <!-- Contenido principal en 2 columnas -->
             <div class="p-6 sm:p-10 grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
-                <!-- Columna izquierda -->
                 <div>
                     <div class="w-12 h-12 rounded-xl bg-gradient-to-tr from-indigo-600 via-violet-600 to-fuchsia-500 flex items-center justify-center mb-5 shadow-lg shadow-indigo-500/20">
                         <i data-lucide="sparkles" class="w-6 h-6 text-white"></i>
                     </div>
-                    <h2 class="text-3xl sm:text-[34px] font-normal text-[#e3e3e3] tracking-tight leading-tight">
-                        Elige una cuenta
-                    </h2>
-                    <p class="text-sm text-[#c4c7c5] mt-3">
-                        Ir a <span class="text-[#a8c7fa] font-medium">Marceloto KRL</span>
-                    </p>
+                    <h2 class="text-3xl sm:text-[34px] font-normal text-[#e3e3e3] tracking-tight leading-tight">Elige una cuenta</h2>
+                    <p class="text-sm text-[#c4c7c5] mt-3">Ir a <span class="text-[#a8c7fa] font-medium">Marceloto KRL</span></p>
                 </div>
 
-                <!-- Columna derecha: Lista de cuentas / Usar otra cuenta -->
                 <div>
                     <div id="google-accounts-list" class="divide-y divide-[#2d2e30]"></div>
-
-                    <!-- Botón Usar otra cuenta -->
                     <button type="button" id="google-use-another-btn" class="w-full flex items-center gap-3.5 py-3.5 px-2 text-left hover:bg-[#1f1f1f] transition-colors rounded-xl border-t border-[#2d2e30]">
                         <div class="w-8 h-8 rounded-full bg-zinc-800 text-[#e3e3e3] flex items-center justify-center shrink-0">
                             <i data-lucide="user-circle-2" class="w-5 h-5"></i>
@@ -454,7 +417,6 @@
                         <span class="text-sm font-medium text-[#e3e3e3]">Usar otra cuenta</span>
                     </button>
 
-                    <!-- Formulario inline para agregar otra cuenta -->
                     <form id="google-add-account-form" class="hidden mt-3 pt-3 border-t border-[#2d2e30] space-y-2.5">
                         <input type="text" id="google-new-name" required placeholder="Tu nombre (ej: Marcelo)" class="w-full px-3.5 py-2 rounded-xl bg-[#1a1a1a] border border-[#3c4043] text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-[#a8c7fa]">
                         <input type="email" id="google-new-email" required placeholder="tucorreo@gmail.com" class="w-full px-3.5 py-2 rounded-xl bg-[#1a1a1a] border border-[#3c4043] text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-[#a8c7fa]">
@@ -463,24 +425,18 @@
                             <button type="submit" class="px-4 py-1.5 rounded-lg text-xs font-semibold bg-[#a8c7fa] hover:bg-[#8ab4f8] text-[#041e49]">Continuar</button>
                         </div>
                     </form>
-
-                    <p class="text-[11px] text-[#c4c7c5] mt-6 leading-relaxed">
-                        Antes de usar Marceloto KRL, revisa su <span class="text-[#a8c7fa]">Política de Privacidad</span> y <span class="text-[#a8c7fa]">Condiciones del Servicio</span>.
-                    </p>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- MODAL PRINCIPAL DE CONFIGURACIÓN (Cuenta, Seguridad y Complementos) -->
+    <!-- MODAL PRINCIPAL DE CONFIGURACIÓN -->
     <div id="settings-modal" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fade-in">
         <div class="relative w-full max-w-3xl h-[540px] max-h-[90vh] rounded-3xl bg-brand-900 border border-zinc-800 shadow-2xl flex flex-col sm:flex-row overflow-hidden animate-slide-up">
-            <!-- Botón cerrar -->
             <button type="button" id="close-settings-modal" class="absolute top-4 right-4 z-10 p-2 rounded-full text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors">
                 <i data-lucide="x" class="w-5 h-5"></i>
             </button>
 
-            <!-- Barra lateral izquierda -->
             <div class="w-full sm:w-56 bg-zinc-950/70 border-b sm:border-b-0 sm:border-r border-zinc-800 p-4 flex sm:flex-col gap-1.5 shrink-0 overflow-x-auto">
                 <div class="hidden sm:block text-xs font-semibold text-zinc-500 uppercase tracking-wider px-3 mb-2">Configuración</div>
                 <button type="button" id="settings-tab-account" class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-medium bg-zinc-800 text-white transition-all text-left shrink-0">
@@ -497,7 +453,6 @@
                 </button>
             </div>
 
-            <!-- Contenido derecho -->
             <div class="flex-1 overflow-y-auto p-6 sm:p-8">
                 <!-- PANEL: CUENTA -->
                 <div id="settings-panel-account" class="space-y-6">
@@ -505,11 +460,9 @@
                         <h2 class="text-2xl font-bold text-white">Cuenta</h2>
                         <p class="text-sm text-zinc-400 mt-1">Revisa los detalles de tu cuenta</p>
                     </div>
-
                     <div>
                         <h3 class="text-xs font-semibold text-zinc-500 uppercase tracking-wider mb-3">Detalles</h3>
                         <div class="divide-y divide-zinc-800/80 border border-zinc-800/80 rounded-2xl bg-zinc-950/40 px-4">
-                            <!-- Fila Nombre -->
                             <div class="py-4 flex items-center justify-between gap-4">
                                 <div class="min-w-0">
                                     <div class="text-sm font-medium text-white">Nombre</div>
@@ -524,8 +477,6 @@
                                     <button type="button" id="settings-save-name-btn" class="hidden px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white">Guardar</button>
                                 </div>
                             </div>
-
-                            <!-- Fila Correo electrónico -->
                             <div class="py-4 flex items-center justify-between gap-4">
                                 <div class="min-w-0">
                                     <div class="text-sm font-medium text-white">Correo electronico</div>
@@ -548,7 +499,6 @@
                         <h2 class="text-2xl font-bold text-white">Seguridad</h2>
                         <p class="text-sm text-zinc-400 mt-1">Como inicias sesion</p>
                     </div>
-
                     <div class="border border-zinc-800/80 rounded-2xl bg-zinc-950/40 p-4 flex items-center justify-between gap-4">
                         <div>
                             <div class="text-sm font-medium text-white">Contraseña</div>
@@ -590,17 +540,13 @@
             <h3 class="text-lg font-bold text-white">Primero agrega tu contraseña</h3>
             <p class="text-xs text-zinc-400 mt-1.5">Para modificar tu correo electrónico primero necesitas tener una contraseña configurada.</p>
             <div class="grid grid-cols-2 gap-2.5 mt-6">
-                <button type="button" id="need-pw-cancel-btn" class="py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-semibold text-zinc-200 transition-colors">
-                    Cancelar
-                </button>
-                <button type="button" id="need-pw-go-security-btn" class="py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white transition-colors">
-                    Ir a seguridad
-                </button>
+                <button type="button" id="need-pw-cancel-btn" class="py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-semibold text-zinc-200 transition-colors">Cancelar</button>
+                <button type="button" id="need-pw-go-security-btn" class="py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white transition-colors">Ir a seguridad</button>
             </div>
         </div>
     </div>
 
-    <!-- MODAL: Verificación de código ("Busca en tu bandeja de entrada") -->
+    <!-- MODAL: Verificación de código -->
     <div id="verify-code-modal" class="fixed inset-0 z-[85] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fade-in">
         <div class="relative w-full max-w-md rounded-3xl bg-brand-900 border border-zinc-800 shadow-2xl p-6 sm:p-8 animate-slide-up">
             <button type="button" id="close-verify-code-modal" class="absolute top-4 right-4 p-2 rounded-full text-zinc-400 hover:text-white hover:bg-zinc-800">
@@ -610,18 +556,10 @@
             <p class="text-sm text-zinc-400 mt-2">
                 Ingresa el código de verificación que acabamos de enviar a <span id="verify-code-email" class="text-zinc-200 font-medium"></span>
             </p>
-
             <input id="verify-code-input" type="text" maxlength="6" placeholder="Código de 6 dígitos" class="w-full mt-5 px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-800 text-center text-lg tracking-[0.3em] font-mono text-white placeholder-zinc-600 focus:outline-none focus:border-indigo-500">
-
             <div id="verify-code-error" class="hidden mt-2.5 text-xs text-red-400 text-center font-medium"></div>
-
-            <button type="button" id="verify-code-continue-btn" class="w-full mt-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:bg-zinc-800 disabled:text-zinc-500 text-white font-semibold text-sm transition-colors">
-                Continuar
-            </button>
-
-            <button type="button" id="verify-code-resend-btn" class="w-full mt-3 py-2 text-xs font-medium text-indigo-400 hover:text-indigo-300 transition-colors">
-                Reenviar el correo electronico
-            </button>
+            <button type="button" id="verify-code-continue-btn" class="w-full mt-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:bg-zinc-800 disabled:text-zinc-500 text-white font-semibold text-sm transition-colors">Continuar</button>
+            <button type="button" id="verify-code-resend-btn" class="w-full mt-3 py-2 text-xs font-medium text-indigo-400 hover:text-indigo-300 transition-colors">Reenviar el correo electronico</button>
         </div>
     </div>
 
@@ -633,27 +571,18 @@
             </button>
             <h3 class="text-xl font-bold text-white">Agrega tu contraseña</h3>
             <p class="text-sm text-zinc-400 mt-1.5">Ingresa una nueva contraseña abajo para cambiar la actual</p>
-
             <div class="space-y-3.5 mt-5">
                 <div class="relative">
                     <input id="new-pw-input" type="password" placeholder="Nueva contraseña" class="w-full pl-4 pr-11 py-3 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-indigo-500">
-                    <button type="button" data-toggle-pw="new-pw-input" class="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-white">
-                        <i data-lucide="eye" class="w-4 h-4"></i>
-                    </button>
+                    <button type="button" data-toggle-pw="new-pw-input" class="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-white"><i data-lucide="eye" class="w-4 h-4"></i></button>
                 </div>
                 <div class="relative">
                     <input id="confirm-pw-input" type="password" placeholder="Vuelve a escribir la contraseña" class="w-full pl-4 pr-11 py-3 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-indigo-500">
-                    <button type="button" data-toggle-pw="confirm-pw-input" class="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-white">
-                        <i data-lucide="eye" class="w-4 h-4"></i>
-                    </button>
+                    <button type="button" data-toggle-pw="confirm-pw-input" class="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-white"><i data-lucide="eye" class="w-4 h-4"></i></button>
                 </div>
             </div>
-
             <div id="set-pw-error" class="hidden mt-2.5 text-xs text-red-400 font-medium"></div>
-
-            <button type="button" id="set-pw-continue-btn" class="w-full mt-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm transition-colors">
-                Continuar
-            </button>
+            <button type="button" id="set-pw-continue-btn" class="w-full mt-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm transition-colors">Continuar</button>
         </div>
     </div>
 
@@ -664,16 +593,13 @@
                 <i data-lucide="check-circle-2" class="w-6 h-6"></i>
             </div>
             <h3 class="text-lg font-bold text-white">Cambiaste tu contraseña</h3>
-            <button type="button" id="pw-changed-continue-btn" class="w-full mt-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm transition-colors">
-                Continuar
-            </button>
+            <button type="button" id="pw-changed-continue-btn" class="w-full mt-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm transition-colors">Continuar</button>
         </div>
     </div>
 
     <!-- MODAL: CATÁLOGO DE COMPLEMENTOS (Estilo ChatGPT) -->
     <div id="plugins-catalog-modal" class="fixed inset-0 z-[92] hidden items-center justify-center p-4 bg-black/85 backdrop-blur-sm animate-fade-in">
-        <div class="relative w-full max-w-4xl h-[600px] max-h-[90vh] rounded-3xl bg-[#0e0e10] border border-zinc-800 shadow-2xl flex flex-col overflow-hidden animate-slide-up">
-            <!-- Header del catálogo -->
+        <div class="relative w-full max-w-4xl h-[620px] max-h-[90vh] rounded-3xl bg-[#0e0e10] border border-zinc-800 shadow-2xl flex flex-col overflow-hidden animate-slide-up">
             <div class="px-6 py-4 border-b border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shrink-0">
                 <h2 class="text-xl font-bold text-white">Complementos</h2>
                 <div class="flex items-center gap-2.5 w-full sm:w-auto">
@@ -686,21 +612,48 @@
                     </button>
                 </div>
             </div>
-
-            <!-- Lista en 2 columnas -->
             <div id="plugins-catalog-body" class="flex-1 overflow-y-auto p-6 space-y-6"></div>
+        </div>
+    </div>
+
+    <!-- MODAL: CONECTAR CUENTA DE COMPLEMENTO -->
+    <div id="plugin-connect-modal" class="fixed inset-0 z-[95] hidden items-center justify-center p-4 bg-black/85 backdrop-blur-sm animate-fade-in">
+        <div class="relative w-full max-w-md rounded-3xl bg-brand-900 border border-zinc-800 shadow-2xl p-6 animate-slide-up">
+            <button type="button" id="close-plugin-connect-modal" class="absolute top-4 right-4 p-2 rounded-full text-zinc-400 hover:text-white hover:bg-zinc-800">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <div class="flex items-center gap-3 mb-4">
+                <div id="plugin-connect-icon" class="w-11 h-11 rounded-2xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center">
+                    <i data-lucide="plug" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h3 id="plugin-connect-title" class="text-lg font-bold text-white">Conectar app</h3>
+                    <p id="plugin-connect-cat" class="text-xs text-zinc-400"></p>
+                </div>
+            </div>
+            <form id="plugin-connect-form" class="space-y-3">
+                <div>
+                    <label class="block text-xs font-medium text-zinc-400 mb-1">Cuenta / correo o usuario</label>
+                    <input id="plugin-account-input" type="text" required placeholder="usuario@dominio.com" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white focus:outline-none focus:border-indigo-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-zinc-400 mb-1">Token o clave de acceso (opcional)</label>
+                    <input id="plugin-token-input" type="password" placeholder="Pega token de API si tu backend lo usa" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white focus:outline-none focus:border-indigo-500">
+                </div>
+                <label class="flex items-center gap-2 text-xs text-zinc-300 pt-1">
+                    <input id="plugin-allow-ai-input" type="checkbox" checked class="rounded border-zinc-700 bg-zinc-950 text-indigo-600">
+                    Permitir que Marceloto KRL use este complemento según lo que pida en el chat
+                </label>
+                <div class="flex justify-end gap-2 pt-3">
+                    <button type="button" id="plugin-disconnect-btn" class="hidden px-3.5 py-2 rounded-xl bg-red-500/15 hover:bg-red-500/25 text-xs font-semibold text-red-300">Desconectar</button>
+                    <button type="submit" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white">Guardar y conectar</button>
+                </div>
+            </form>
         </div>
     </div>
 
     <!-- LÓGICA DE APLICACIÓN, GEMINI API, CONFIGURACIÓN Y COMPLEMENTOS -->
     <script type="module">
-        let app, auth, db;
-        let firebaseReady = false;
-        const appId = 'marceloto-krl';
-
-        // ==========================================
-        // ESTADO GLOBAL
-        // ==========================================
         const state = {
             user: null,
             authMode: 'login',
@@ -709,13 +662,9 @@
             messages: [],
             attachments: [],
             isGenerating: false,
-            editingMsgId: null,
-            unsubscribeChats: null
+            editingMsgId: null
         };
 
-        // ==========================================
-        // REFERENCIAS DEL DOM
-        // ==========================================
         const dom = {
             sidebar: document.getElementById('sidebar'),
             sidebarOverlay: document.getElementById('sidebar-overlay'),
@@ -723,7 +672,6 @@
             closeSidebarBtn: document.getElementById('close-sidebar-btn'),
             newChatBtn: document.getElementById('new-chat-btn'),
             chatHistoryList: document.getElementById('chat-history-list'),
-            emptyHistoryMsg: document.getElementById('empty-history-msg'),
             headerUserArea: document.getElementById('header-user-area'),
             welcomeScreen: document.getElementById('welcome-screen'),
             messagesViewport: document.getElementById('messages-viewport'),
@@ -759,9 +707,6 @@
             toastContainer: document.getElementById('toast-container')
         };
 
-        // ==========================================
-        // UTILIDADES DE UI
-        // ==========================================
         function escapeHtml(str) {
             return String(str)
                 .replace(/&/g, "&amp;")
@@ -778,18 +723,10 @@
                 error: 'bg-red-950/95 border-red-700/70 text-red-200',
                 warning: 'bg-amber-950/95 border-amber-700/70 text-amber-200'
             };
-            const icons = {
-                info: 'info',
-                success: 'check-circle-2',
-                error: 'alert-circle',
-                warning: 'alert-triangle'
-            };
+            const icons = { info: 'info', success: 'check-circle-2', error: 'alert-circle', warning: 'alert-triangle' };
 
             toast.className = `pointer-events-auto flex items-start gap-2.5 p-3.5 rounded-2xl border shadow-2xl backdrop-blur-md text-xs sm:text-sm animate-slide-up ${colors[type] || colors.info}`;
-            toast.innerHTML = `
-                <i data-lucide="${icons[type] || 'info'}" class="w-4 h-4 shrink-0 mt-0.5"></i>
-                <span class="flex-1 leading-snug">${escapeHtml(message)}</span>
-            `;
+            toast.innerHTML = `<i data-lucide="${icons[type] || 'info'}" class="w-4 h-4 shrink-0 mt-0.5"></i><span class="flex-1 leading-snug">${escapeHtml(message)}</span>`;
             dom.toastContainer.appendChild(toast);
             lucide.createIcons({ nodes: [toast] });
 
@@ -802,13 +739,8 @@
         }
 
         function toggleSidebar(open) {
-            if (open) {
-                dom.sidebar.classList.remove('-translate-x-full');
-                dom.sidebarOverlay.classList.remove('hidden');
-            } else {
-                dom.sidebar.classList.add('-translate-x-full');
-                dom.sidebarOverlay.classList.add('hidden');
-            }
+            dom.sidebar.classList.toggle('-translate-x-full', !open);
+            dom.sidebarOverlay.classList.toggle('hidden', !open);
         }
 
         function autoResizeTextarea() {
@@ -818,14 +750,10 @@
         }
 
         function updateSendButtonState() {
-            const hasText = dom.chatInput.value.trim().length > 0;
-            const hasFiles = state.attachments.length > 0;
-            dom.sendBtn.disabled = state.isGenerating || (!hasText && !hasFiles);
+            dom.sendBtn.disabled = state.isGenerating || (!dom.chatInput.value.trim() && state.attachments.length === 0);
         }
 
-        // ==========================================
         // AUTENTICACIÓN
-        // ==========================================
         const LOCAL_SESSION_KEY = 'marceloto_krl_user_session';
         const SAVED_GOOGLE_ACCOUNTS_KEY = 'marceloto_krl_saved_google_accounts';
 
@@ -844,41 +772,24 @@
         function setAuthTab(mode) {
             state.authMode = mode;
             dom.authErrorBox.classList.add('hidden');
-            if (mode === 'login') {
-                dom.tabLogin.className = 'py-2 text-xs font-semibold rounded-lg bg-zinc-800 text-white transition-all';
-                dom.tabRegister.className = 'py-2 text-xs font-semibold rounded-lg text-zinc-400 hover:text-white transition-all';
-                dom.registerNameGroup.classList.add('hidden');
-                dom.authSubmitBtn.innerHTML = '<span>Iniciar sesión</span>';
-            } else {
-                dom.tabRegister.className = 'py-2 text-xs font-semibold rounded-lg bg-zinc-800 text-white transition-all';
-                dom.tabLogin.className = 'py-2 text-xs font-semibold rounded-lg text-zinc-400 hover:text-white transition-all';
-                dom.registerNameGroup.classList.remove('hidden');
-                dom.authSubmitBtn.innerHTML = '<span>Crear cuenta gratis</span>';
-            }
+            dom.tabLogin.className = mode === 'login' ? 'py-2 text-xs font-semibold rounded-lg bg-zinc-800 text-white transition-all' : 'py-2 text-xs font-semibold rounded-lg text-zinc-400 hover:text-white transition-all';
+            dom.tabRegister.className = mode === 'register' ? 'py-2 text-xs font-semibold rounded-lg bg-zinc-800 text-white transition-all' : 'py-2 text-xs font-semibold rounded-lg text-zinc-400 hover:text-white transition-all';
+            dom.registerNameGroup.classList.toggle('hidden', mode !== 'register');
+            dom.authSubmitBtn.innerHTML = mode === 'login' ? '<span>Iniciar sesión</span>' : '<span>Crear cuenta gratis</span>';
         }
 
         function renderUserHeader() {
             if (!state.user) {
-                dom.headerUserArea.innerHTML = `
-                    <button id="header-login-btn" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-white text-zinc-950 hover:bg-zinc-200 transition-all shadow-sm">
-                        Iniciar sesión
-                    </button>
-                `;
+                dom.headerUserArea.innerHTML = `<button id="header-login-btn" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-white text-zinc-950 hover:bg-zinc-200 transition-all shadow-sm">Iniciar sesión</button>`;
                 document.getElementById('header-login-btn').addEventListener('click', () => openAuthModal('login'));
                 return;
             }
-
             const name = state.user.displayName || state.user.email?.split('@')[0] || 'Usuario KRL';
             const initial = name.charAt(0).toUpperCase();
-            const photo = state.user.photoURL;
-
             dom.headerUserArea.innerHTML = `
                 <div class="flex items-center gap-2">
                     <div class="flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-full bg-zinc-900 border border-zinc-800">
-                        ${photo 
-                            ? `<img src="${photo}" alt="${escapeHtml(name)}" class="w-6 h-6 rounded-full object-cover" onerror="this.style.display='none'">`
-                            : `<div class="w-6 h-6 rounded-full bg-gradient-to-tr from-indigo-600 to-purple-500 text-white text-xs font-bold flex items-center justify-center">${escapeHtml(initial)}</div>`
-                        }
+                        <div class="w-6 h-6 rounded-full bg-gradient-to-tr from-indigo-600 to-purple-500 text-white text-xs font-bold flex items-center justify-center">${escapeHtml(initial)}</div>
                         <span class="text-xs font-medium text-zinc-200 max-w-[100px] sm:max-w-[140px] truncate">${escapeHtml(name)}</span>
                     </div>
                     <button id="open-settings-btn" class="p-2 rounded-full text-zinc-400 hover:text-white hover:bg-zinc-800/80 transition-colors" title="Configuración">
@@ -887,27 +798,20 @@
                     <button id="logout-btn" class="p-2 rounded-full text-zinc-400 hover:text-red-400 hover:bg-zinc-800/80 transition-colors" title="Cerrar sesión">
                         <i data-lucide="log-out" class="w-4 h-4"></i>
                     </button>
-                </div>
-            `;
+                </div>`;
             lucide.createIcons({ nodes: [dom.headerUserArea] });
             document.getElementById('open-settings-btn').addEventListener('click', () => openSettingsModal('account'));
             document.getElementById('logout-btn').addEventListener('click', handleLogout);
         }
 
         function getSavedGoogleAccounts() {
-            try {
-                const raw = localStorage.getItem(SAVED_GOOGLE_ACCOUNTS_KEY);
-                return raw ? JSON.parse(raw) : [];
-            } catch (_) {
-                return [];
-            }
+            try { return JSON.parse(localStorage.getItem(SAVED_GOOGLE_ACCOUNTS_KEY) || '[]'); } catch (_) { return []; }
         }
 
         function saveGoogleAccountToList(displayName, email) {
             const list = getSavedGoogleAccounts().filter(a => a.email.toLowerCase() !== email.toLowerCase());
             const colors = ['bg-orange-600', 'bg-purple-600', 'bg-emerald-600', 'bg-blue-600', 'bg-rose-600'];
-            const color = colors[list.length % colors.length];
-            list.unshift({ displayName, email, color });
+            list.unshift({ displayName, email, color: colors[list.length % colors.length] });
             localStorage.setItem(SAVED_GOOGLE_ACCOUNTS_KEY, JSON.stringify(list.slice(0, 6)));
         }
 
@@ -915,7 +819,31 @@
             closeAuthModal();
             dom.googleAddAccountForm.classList.add('hidden');
             dom.googleUseAnotherBtn.classList.remove('hidden');
-            renderGoogleAccountsList();
+            const accounts = getSavedGoogleAccounts();
+            if (accounts.length === 0) {
+                dom.googleAccountsList.innerHTML = '';
+                dom.googleAddAccountForm.classList.remove('hidden');
+                dom.googleUseAnotherBtn.classList.add('hidden');
+            } else {
+                dom.googleAccountsList.innerHTML = accounts.map((acc, i) => `
+                    <button type="button" data-pick-google="${i}" class="w-full flex items-center gap-3.5 py-3.5 px-2 text-left hover:bg-[#1f1f1f] transition-colors rounded-xl">
+                        <div class="w-8 h-8 rounded-full ${acc.color || 'bg-indigo-600'} text-white text-sm font-medium flex items-center justify-center shrink-0">${escapeHtml((acc.displayName || 'U').charAt(0).toUpperCase())}</div>
+                        <div class="min-w-0">
+                            <div class="text-sm font-medium text-[#e3e3e3] truncate">${escapeHtml(acc.displayName)}</div>
+                            <div class="text-xs text-[#c4c7c5] truncate">${escapeHtml(acc.email)}</div>
+                        </div>
+                    </button>`).join('');
+                dom.googleAccountsList.querySelectorAll('[data-pick-google]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const picked = accounts[Number(btn.dataset.pickGoogle)];
+                        if (!picked) return;
+                        activateFallbackAccount({ displayName: picked.displayName, email: picked.email });
+                        closeGoogleChooserModal();
+                        showToast(`¡Bienvenido, ${picked.displayName}!`, 'success');
+                        dom.chatInput.focus();
+                    });
+                });
+            }
             dom.googleChooserModal.classList.remove('hidden');
             dom.googleChooserModal.classList.add('flex');
             lucide.createIcons({ nodes: [dom.googleChooserModal] });
@@ -926,75 +854,28 @@
             dom.googleChooserModal.classList.remove('flex');
         }
 
-        function renderGoogleAccountsList() {
-            const accounts = getSavedGoogleAccounts();
-            if (accounts.length === 0) {
-                dom.googleAccountsList.innerHTML = '';
-                dom.googleAddAccountForm.classList.remove('hidden');
-                dom.googleUseAnotherBtn.classList.add('hidden');
-                setTimeout(() => dom.googleNewName.focus(), 50);
-                return;
-            }
-            dom.googleAccountsList.innerHTML = accounts.map((acc, i) => {
-                const initial = (acc.displayName || acc.email || 'U').charAt(0).toUpperCase();
-                return `
-                    <button type="button" data-pick-google="${i}" class="w-full flex items-center gap-3.5 py-3.5 px-2 text-left hover:bg-[#1f1f1f] transition-colors rounded-xl">
-                        <div class="w-8 h-8 rounded-full ${acc.color || 'bg-indigo-600'} text-white text-sm font-medium flex items-center justify-center shrink-0">
-                            ${escapeHtml(initial)}
-                        </div>
-                        <div class="min-w-0">
-                            <div class="text-sm font-medium text-[#e3e3e3] truncate">${escapeHtml(acc.displayName)}</div>
-                            <div class="text-xs text-[#c4c7c5] truncate">${escapeHtml(acc.email)}</div>
-                        </div>
-                    </button>
-                `;
-            }).join('');
-
-            dom.googleAccountsList.querySelectorAll('[data-pick-google]').forEach(btn => {
-                btn.addEventListener('click', async () => {
-                    const picked = accounts[Number(btn.dataset.pickGoogle)];
-                    if (!picked) return;
-                    await activateFallbackAccount({ displayName: picked.displayName, email: picked.email });
-                    closeGoogleChooserModal();
-                    showToast(`¡Bienvenido, ${picked.displayName}!`, 'success');
-                    dom.chatInput.focus();
-                });
-            });
-        }
-
-        async function activateFallbackAccount(profileData) {
+        function activateFallbackAccount(profileData) {
             const uid = 'krl_' + btoa(profileData.email || profileData.displayName || 'google_user').replace(/[^a-zA-Z0-9]/g, '').slice(0, 20);
-            const userObj = {
-                uid,
-                displayName: profileData.displayName || 'Usuario Google',
-                email: profileData.email || 'usuario.google@marcelotokrl.ai',
-                photoURL: profileData.photoURL || null,
-                isFallbackSession: true
-            };
+            const userObj = { uid, displayName: profileData.displayName || 'Usuario Google', email: profileData.email || 'usuario@marcelotokrl.ai' };
             localStorage.setItem(LOCAL_SESSION_KEY, JSON.stringify(userObj));
             state.user = userObj;
             renderUserHeader();
             subscribeToUserChats(userObj.uid);
-            return userObj;
         }
 
-        async function handleGoogleSignIn() {
-            openGoogleChooserModal();
-        }
-
-        async function handleEmailAuthSubmit(e) {
+        function handleEmailAuthSubmit(e) {
             e.preventDefault();
             const email = dom.authEmail.value.trim();
             const name = dom.authName.value.trim();
             const displayName = name || email.split('@')[0];
-            await activateFallbackAccount({ displayName, email });
+            activateFallbackAccount({ displayName, email });
             closeAuthModal();
             dom.authForm.reset();
             showToast(`¡Sesión iniciada como ${displayName}!`, 'success');
             dom.chatInput.focus();
         }
 
-        async function handleLogout() {
+        function handleLogout() {
             localStorage.removeItem(LOCAL_SESSION_KEY);
             state.user = null;
             state.chats = [];
@@ -1006,10 +887,7 @@
 
         function requireAuthGuard(e) {
             if (!state.user) {
-                if (e) {
-                    e.preventDefault();
-                    e.stopPropagation();
-                }
+                if (e) { e.preventDefault(); e.stopPropagation(); }
                 dom.chatInput.blur();
                 openAuthModal('login');
                 return false;
@@ -1017,22 +895,14 @@
             return true;
         }
 
-        // ==========================================
         // ARCHIVOS ADJUNTOS
-        // ==========================================
         function getVideoDuration(file) {
             return new Promise((resolve, reject) => {
                 const videoEl = document.createElement('video');
                 videoEl.preload = 'metadata';
                 const objectUrl = URL.createObjectURL(file);
-                videoEl.onloadedmetadata = () => {
-                    URL.revokeObjectURL(objectUrl);
-                    resolve(videoEl.duration);
-                };
-                videoEl.onerror = () => {
-                    URL.revokeObjectURL(objectUrl);
-                    reject(new Error("No se pudo leer la duración del video."));
-                };
+                videoEl.onloadedmetadata = () => { URL.revokeObjectURL(objectUrl); resolve(videoEl.duration); };
+                videoEl.onerror = () => { URL.revokeObjectURL(objectUrl); reject(new Error("Video inválido")); };
                 videoEl.src = objectUrl;
             });
         }
@@ -1048,84 +918,29 @@
 
         async function handleFilesSelected(fileList) {
             if (!fileList || fileList.length === 0) return;
-
-            const files = Array.from(fileList);
             let currentPhotos = state.attachments.filter(a => a.category === 'image').length;
             let currentVideos = state.attachments.filter(a => a.category === 'video').length;
 
-            for (const file of files) {
-                const isImage = file.type.startsWith('image/');
-                const isVideo = file.type.startsWith('video/');
-
-                if (isImage) {
-                    if (currentPhotos >= 10) {
-                        showToast("Límite alcanzado: máximo 10 fotos a la vez.", "warning");
-                        continue;
-                    }
-                    try {
-                        const dataUrl = await readFileAsDataURL(file);
-                        state.attachments.push({
-                            id: crypto.randomUUID(),
-                            name: file.name,
-                            mimeType: file.type || 'image/jpeg',
-                            category: 'image',
-                            size: file.size,
-                            dataUrl,
-                            base64: dataUrl.split(',')[1]
-                        });
-                        currentPhotos++;
-                    } catch (_) {
-                        showToast(`No se pudo cargar la foto "${file.name}".`, "error");
-                    }
-                } else if (isVideo) {
-                    if (currentVideos >= 10) {
-                        showToast("Límite alcanzado: máximo 10 videos a la vez.", "warning");
-                        continue;
-                    }
-                    try {
-                        const durationSec = await getVideoDuration(file);
-                        if (durationSec > 600) {
-                            showToast(`El video "${file.name}" supera los 10 minutos.`, "error");
-                            continue;
-                        }
-                        const previewUrl = URL.createObjectURL(file);
-                        let base64 = null;
-                        if (file.size <= 18 * 1024 * 1024) {
-                            const dataUrl = await readFileAsDataURL(file);
-                            base64 = dataUrl.split(',')[1];
-                        }
-                        state.attachments.push({
-                            id: crypto.randomUUID(),
-                            name: file.name,
-                            mimeType: file.type || 'video/mp4',
-                            category: 'video',
-                            size: file.size,
-                            duration: Math.round(durationSec),
-                            previewUrl,
-                            base64
-                        });
-                        currentVideos++;
-                    } catch (_) {
-                        showToast(`No se pudo validar el video "${file.name}".`, "error");
-                    }
+            for (const file of Array.from(fileList)) {
+                if (file.type.startsWith('image/')) {
+                    if (currentPhotos >= 10) { showToast("Máximo 10 fotos a la vez.", "warning"); continue; }
+                    const dataUrl = await readFileAsDataURL(file);
+                    state.attachments.push({ id: crypto.randomUUID(), name: file.name, mimeType: file.type, category: 'image', size: file.size, dataUrl, base64: dataUrl.split(',')[1] });
+                    currentPhotos++;
+                } else if (file.type.startsWith('video/')) {
+                    if (currentVideos >= 10) { showToast("Máximo 10 videos a la vez.", "warning"); continue; }
+                    const durationSec = await getVideoDuration(file).catch(() => 0);
+                    if (durationSec > 600) { showToast(`"${file.name}" supera los 10 minutos.`, "error"); continue; }
+                    const previewUrl = URL.createObjectURL(file);
+                    let base64 = null;
+                    if (file.size <= 18 * 1024 * 1024) base64 = (await readFileAsDataURL(file)).split(',')[1];
+                    state.attachments.push({ id: crypto.randomUUID(), name: file.name, mimeType: file.type, category: 'video', size: file.size, duration: Math.round(durationSec), previewUrl, base64 });
+                    currentVideos++;
                 } else {
-                    try {
-                        const dataUrl = await readFileAsDataURL(file);
-                        state.attachments.push({
-                            id: crypto.randomUUID(),
-                            name: file.name,
-                            mimeType: file.type || 'application/octet-stream',
-                            category: 'file',
-                            size: file.size,
-                            dataUrl,
-                            base64: file.size <= 15 * 1024 * 1024 ? dataUrl.split(',')[1] : null
-                        });
-                    } catch (_) {
-                        showToast(`No se pudo adjuntar "${file.name}".`, "error");
-                    }
+                    const dataUrl = await readFileAsDataURL(file);
+                    state.attachments.push({ id: crypto.randomUUID(), name: file.name, mimeType: file.type || 'application/octet-stream', category: 'file', size: file.size, dataUrl });
                 }
             }
-
             dom.nativeFileInput.value = '';
             renderAttachmentsPreview();
             updateSendButtonState();
@@ -1133,16 +948,10 @@
 
         function removeAttachment(id) {
             const target = state.attachments.find(a => a.id === id);
-            if (target && target.previewUrl) URL.revokeObjectURL(target.previewUrl);
+            if (target?.previewUrl) URL.revokeObjectURL(target.previewUrl);
             state.attachments = state.attachments.filter(a => a.id !== id);
             renderAttachmentsPreview();
             updateSendButtonState();
-        }
-
-        function formatDuration(sec) {
-            const m = Math.floor(sec / 60);
-            const s = sec % 60;
-            return `${m}:${s < 10 ? '0' : ''}${s}`;
         }
 
         function renderAttachmentsPreview() {
@@ -1151,177 +960,66 @@
                 dom.attachmentsPreview.innerHTML = '';
                 return;
             }
-
             dom.attachmentsPreview.classList.remove('hidden');
             dom.attachmentsPreview.innerHTML = state.attachments.map(att => {
                 if (att.category === 'image') {
-                    return `
-                        <div class="relative group w-16 h-16 rounded-xl overflow-hidden border border-zinc-700 bg-zinc-800 shrink-0">
-                            <img src="${att.dataUrl}" alt="${escapeHtml(att.name)}" class="w-full h-full object-cover">
-                            <button type="button" data-remove-id="${att.id}" class="absolute top-1 right-1 w-5 h-5 rounded-full bg-black/80 text-white hover:bg-red-600 flex items-center justify-center transition-colors">
-                                <i data-lucide="x" class="w-3 h-3"></i>
-                            </button>
-                        </div>
-                    `;
-                } else if (att.category === 'video') {
-                    return `
-                        <div class="relative group w-24 h-16 rounded-xl overflow-hidden border border-zinc-700 bg-zinc-900 shrink-0 flex flex-col justify-between p-1.5">
-                            <video src="${att.previewUrl}" class="absolute inset-0 w-full h-full object-cover opacity-50"></video>
-                            <div class="relative z-10 flex justify-between items-start">
-                                <span class="px-1.5 py-0.5 rounded bg-black/75 text-[10px] font-mono text-emerald-300 flex items-center gap-1">
-                                    <i data-lucide="video" class="w-2.5 h-2.5"></i> ${formatDuration(att.duration)}
-                                </span>
-                                <button type="button" data-remove-id="${att.id}" class="w-5 h-5 rounded-full bg-black/80 text-white hover:bg-red-600 flex items-center justify-center transition-colors">
-                                    <i data-lucide="x" class="w-3 h-3"></i>
-                                </button>
-                            </div>
-                            <span class="relative z-10 text-[10px] text-white truncate font-medium drop-shadow">${escapeHtml(att.name)}</span>
-                        </div>
-                    `;
+                    return `<div class="relative w-16 h-16 rounded-xl overflow-hidden border border-zinc-700 bg-zinc-800 shrink-0"><img src="${att.dataUrl}" class="w-full h-full object-cover"><button type="button" data-remove-id="${att.id}" class="absolute top-1 right-1 w-5 h-5 rounded-full bg-black/80 text-white hover:bg-red-600 flex items-center justify-center"><i data-lucide="x" class="w-3 h-3"></i></button></div>`;
                 }
-                return `
-                    <div class="relative group flex items-center gap-2 max-w-[180px] h-16 px-3 rounded-xl border border-zinc-700 bg-zinc-850 shrink-0">
-                        <div class="w-8 h-8 rounded-lg bg-indigo-500/20 text-indigo-400 flex items-center justify-center shrink-0">
-                            <i data-lucide="file-text" class="w-4 h-4"></i>
-                        </div>
-                        <div class="min-w-0 pr-3">
-                            <div class="text-xs font-medium text-zinc-200 truncate">${escapeHtml(att.name)}</div>
-                            <div class="text-[10px] text-zinc-400">${(att.size / 1024).toFixed(0)} KB</div>
-                        </div>
-                        <button type="button" data-remove-id="${att.id}" class="absolute top-1 right-1 w-5 h-5 rounded-full bg-zinc-800 text-zinc-300 hover:bg-red-600 hover:text-white flex items-center justify-center transition-colors">
-                            <i data-lucide="x" class="w-3 h-3"></i>
-                        </button>
-                    </div>
-                `;
+                return `<div class="relative flex items-center gap-2 max-w-[180px] h-16 px-3 rounded-xl border border-zinc-700 bg-zinc-850 shrink-0"><div class="min-w-0 pr-3"><div class="text-xs font-medium text-zinc-200 truncate">${escapeHtml(att.name)}</div><div class="text-[10px] text-zinc-400">${(att.size / 1024).toFixed(0)} KB</div></div><button type="button" data-remove-id="${att.id}" class="absolute top-1 right-1 w-5 h-5 rounded-full bg-zinc-800 text-zinc-300 hover:bg-red-600 flex items-center justify-center"><i data-lucide="x" class="w-3 h-3"></i></button></div>`;
             }).join('');
-
             lucide.createIcons({ nodes: [dom.attachmentsPreview] });
-            dom.attachmentsPreview.querySelectorAll('[data-remove-id]').forEach(btn => {
-                btn.addEventListener('click', () => removeAttachment(btn.dataset.removeId));
-            });
+            dom.attachmentsPreview.querySelectorAll('[data-remove-id]').forEach(btn => btn.addEventListener('click', () => removeAttachment(btn.dataset.removeId)));
         }
 
-        // ==========================================
-        // HISTORIAL LOCAL POR USUARIO
-        // ==========================================
+        // HISTORIAL DE CHATS
         const LOCAL_CHATS_PREFIX = 'marceloto_krl_chats_';
+        function getLocalChats(uid) { try { return JSON.parse(localStorage.getItem(LOCAL_CHATS_PREFIX + uid) || '[]'); } catch (_) { return []; } }
+        function saveLocalChats(uid, chats) { try { localStorage.setItem(LOCAL_CHATS_PREFIX + uid, JSON.stringify(chats)); } catch (_) {} }
+        function subscribeToUserChats(uid) { state.chats = getLocalChats(uid); renderChatHistorySidebar(); }
 
-        function getLocalChats(userId) {
-            try {
-                return JSON.parse(localStorage.getItem(LOCAL_CHATS_PREFIX + userId) || '[]');
-            } catch (_) {
-                return [];
-            }
-        }
-
-        function saveLocalChats(userId, chats) {
-            try {
-                localStorage.setItem(LOCAL_CHATS_PREFIX + userId, JSON.stringify(chats));
-            } catch (_) {}
-        }
-
-        function subscribeToUserChats(userId) {
-            if (!userId) return;
-            state.chats = getLocalChats(userId);
-            renderChatHistorySidebar();
-        }
-
-        async function saveCurrentChatToFirestore() {
+        function saveCurrentChat() {
             if (!state.user || !state.currentChatId) return;
-
             const firstUserMsg = state.messages.find(m => m.role === 'user');
             const title = firstUserMsg ? (firstUserMsg.text.slice(0, 42) || 'Archivos multimedia') : 'Nueva conversación';
-
-            const serializableMessages = state.messages.map(m => ({
-                id: m.id,
-                role: m.role,
-                text: m.text,
-                timestamp: m.timestamp,
-                attachmentsMeta: (m.attachments || []).map(a => ({
-                    name: a.name,
-                    category: a.category,
-                    duration: a.duration || null,
-                    thumb: (a.category === 'image' && a.dataUrl && a.dataUrl.length < 180000) ? a.dataUrl : null
-                }))
-            }));
-
-            const chatPayload = { id: state.currentChatId, title, updatedAt: Date.now(), messages: serializableMessages };
-            const existing = getLocalChats(state.user.uid).filter(c => c.id !== state.currentChatId);
-            const updatedList = [chatPayload, ...existing].sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
-            saveLocalChats(state.user.uid, updatedList);
-            state.chats = updatedList;
+            const payload = { id: state.currentChatId, title, updatedAt: Date.now(), messages: state.messages.map(m => ({ id: m.id, role: m.role, text: m.text, timestamp: m.timestamp })) };
+            const updated = [payload, ...getLocalChats(state.user.uid).filter(c => c.id !== state.currentChatId)].sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+            saveLocalChats(state.user.uid, updated);
+            state.chats = updated;
             renderChatHistorySidebar();
-        }
-
-        function deleteChatFromFirestore(chatId, e) {
-            e.stopPropagation();
-            if (!state.user) return;
-            const updatedList = getLocalChats(state.user.uid).filter(c => c.id !== chatId);
-            saveLocalChats(state.user.uid, updatedList);
-            state.chats = updatedList;
-            if (state.currentChatId === chatId) startNewChat();
-            else renderChatHistorySidebar();
-            showToast("Conversación eliminada.", "info");
         }
 
         function renderChatHistorySidebar() {
-            const container = dom.chatHistoryList;
             if (!state.user) {
-                container.innerHTML = `
-                    <div class="text-xs font-semibold text-zinc-500 uppercase tracking-wider px-2 py-2">Tus conversaciones</div>
-                    <div class="px-3 py-6 text-center text-xs text-zinc-500">Inicia sesión para guardar y ver tus conversaciones ilimitadas.</div>
-                `;
+                dom.chatHistoryList.innerHTML = `<div class="text-xs font-semibold text-zinc-500 uppercase tracking-wider px-2 py-2">Tus conversaciones</div><div class="px-3 py-6 text-center text-xs text-zinc-500">Inicia sesión para guardar y ver tus conversaciones ilimitadas.</div>`;
                 return;
             }
             if (state.chats.length === 0) {
-                container.innerHTML = `
-                    <div class="text-xs font-semibold text-zinc-500 uppercase tracking-wider px-2 py-2">Tus conversaciones</div>
-                    <div class="px-3 py-6 text-center text-xs text-zinc-500">Aún no tienes chats guardados. ¡Escribe tu primer mensaje!</div>
-                `;
+                dom.chatHistoryList.innerHTML = `<div class="text-xs font-semibold text-zinc-500 uppercase tracking-wider px-2 py-2">Tus conversaciones</div><div class="px-3 py-6 text-center text-xs text-zinc-500">Aún no tienes chats guardados.</div>`;
                 return;
             }
-            container.innerHTML = `
-                <div class="text-xs font-semibold text-zinc-500 uppercase tracking-wider px-2 py-2">Tus conversaciones</div>
-                ${state.chats.map(chat => {
-                    const active = chat.id === state.currentChatId;
-                    return `
-                        <div data-chat-id="${chat.id}" class="chat-history-item group flex items-center justify-between px-3 py-2.5 rounded-xl cursor-pointer text-xs sm:text-sm transition-colors ${active ? 'bg-zinc-800 text-white font-medium' : 'text-zinc-400 hover:bg-zinc-800/50 hover:text-zinc-200'}">
-                            <div class="flex items-center gap-2.5 min-w-0">
-                                <i data-lucide="message-square" class="w-4 h-4 shrink-0 ${active ? 'text-indigo-400' : 'text-zinc-500'}"></i>
-                                <span class="truncate">${escapeHtml(chat.title || 'Conversación')}</span>
-                            </div>
-                            <button type="button" data-delete-chat="${chat.id}" class="opacity-0 group-hover:opacity-100 p-1 rounded-lg hover:bg-red-500/20 hover:text-red-400 transition-all" title="Borrar chat">
-                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                            </button>
-                        </div>
-                    `;
-                }).join('')}
-            `;
-            lucide.createIcons({ nodes: [container] });
-            container.querySelectorAll('.chat-history-item').forEach(el => {
-                el.addEventListener('click', () => loadChatFromHistory(el.dataset.chatId));
-            });
-            container.querySelectorAll('[data-delete-chat]').forEach(btn => {
-                btn.addEventListener('click', (e) => deleteChatFromFirestore(btn.dataset.deleteChat, e));
-            });
-        }
-
-        function loadChatFromHistory(chatId) {
-            const found = state.chats.find(c => c.id === chatId);
-            if (!found) return;
-            state.currentChatId = found.id;
-            state.messages = (found.messages || []).map(m => ({
-                ...m,
-                attachments: (m.attachmentsMeta || []).map(meta => ({
-                    name: meta.name,
-                    category: meta.category,
-                    duration: meta.duration,
-                    dataUrl: meta.thumb
-                }))
+            dom.chatHistoryList.innerHTML = `<div class="text-xs font-semibold text-zinc-500 uppercase tracking-wider px-2 py-2">Tus conversaciones</div>` + state.chats.map(chat => `
+                <div data-chat-id="${chat.id}" class="chat-history-item group flex items-center justify-between px-3 py-2.5 rounded-xl cursor-pointer text-xs sm:text-sm transition-colors ${chat.id === state.currentChatId ? 'bg-zinc-800 text-white font-medium' : 'text-zinc-400 hover:bg-zinc-800/50 hover:text-zinc-200'}">
+                    <div class="flex items-center gap-2.5 min-w-0"><i data-lucide="message-square" class="w-4 h-4 shrink-0"></i><span class="truncate">${escapeHtml(chat.title || 'Conversación')}</span></div>
+                    <button type="button" data-delete-chat="${chat.id}" class="opacity-0 group-hover:opacity-100 p-1 rounded-lg hover:bg-red-500/20 hover:text-red-400"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                </div>`).join('');
+            lucide.createIcons({ nodes: [dom.chatHistoryList] });
+            dom.chatHistoryList.querySelectorAll('.chat-history-item').forEach(el => el.addEventListener('click', () => {
+                const found = state.chats.find(c => c.id === el.dataset.chatId);
+                if (!found) return;
+                state.currentChatId = found.id;
+                state.messages = found.messages || [];
+                renderChatHistorySidebar();
+                renderMessages();
+                toggleSidebar(false);
             }));
-            renderChatHistorySidebar();
-            renderMessages();
-            toggleSidebar(false);
+            dom.chatHistoryList.querySelectorAll('[data-delete-chat]').forEach(btn => btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const updated = getLocalChats(state.user.uid).filter(c => c.id !== btn.dataset.deleteChat);
+                saveLocalChats(state.user.uid, updated);
+                state.chats = updated;
+                if (state.currentChatId === btn.dataset.deleteChat) startNewChat();
+                else renderChatHistorySidebar();
+            }));
         }
 
         function startNewChat() {
@@ -1334,54 +1032,189 @@
             toggleSidebar(false);
         }
 
-        // ==========================================
-        // GEMINI API (MARCELOTO KRL)
-        // ==========================================
+        // COMPLEMENTOS Y CATÁLOGO EXPANDIDO
+        const PLUGINS_STORAGE_PREFIX = 'marceloto_krl_plugins_v2_';
+        let activePluginCategory = 'Todos';
+        let pendingConnectPluginId = null;
+
+        const PLUGINS_CATALOG = [
+            { id: 'google-drive', name: 'Google Drive', desc: 'Drive, Docs, Sheets o Slides', icon: 'hard-drive', color: 'text-emerald-400 bg-emerald-500/15', category: 'Nuevos y destacados' },
+            { id: 'google-calendar', name: 'Google Calendar', desc: 'Eventos y recordatorios', icon: 'calendar', color: 'text-blue-400 bg-blue-500/15', category: 'Nuevos y destacados' },
+            { id: 'gmail', name: 'Gmail', desc: 'Lectura y borradores de correo', icon: 'mail', color: 'text-red-400 bg-red-500/15', category: 'Comunicación' },
+            { id: 'outlook', name: 'Outlook Email', desc: 'Bandeja y calendario Microsoft', icon: 'inbox', color: 'text-sky-400 bg-sky-500/15', category: 'Comunicación' },
+            { id: 'slack', name: 'Slack', desc: 'Canales y resúmenes de equipo', icon: 'hash', color: 'text-fuchsia-400 bg-fuchsia-500/15', category: 'Comunicación' },
+            { id: 'discord', name: 'Discord', desc: 'Servidores y avisos de comunidad', icon: 'message-square', color: 'text-indigo-400 bg-indigo-500/15', category: 'Comunicación' },
+            { id: 'shopify', name: 'Shopify', desc: 'Catálogo, pedidos y clientes', icon: 'store', color: 'text-lime-400 bg-lime-500/15', category: 'Pequeñas empresas' },
+            { id: 'hubspot', name: 'HubSpot', desc: 'CRM, contactos y embudos', icon: 'users', color: 'text-orange-400 bg-orange-500/15', category: 'Pequeñas empresas' },
+            { id: 'square', name: 'Square', desc: 'POS, inventario y cobros', icon: 'credit-card', color: 'text-zinc-200 bg-zinc-700/60', category: 'Pequeñas empresas' },
+            { id: 'zillow', name: 'Zillow', desc: 'Listados y comparables de vivienda', icon: 'home', color: 'text-blue-400 bg-blue-500/15', category: 'Real estate' },
+            { id: 'matterport', name: 'Matterport', desc: 'Recorridos 3D y planos', icon: 'box', color: 'text-rose-400 bg-rose-500/15', category: 'Real estate' },
+            { id: 'notion', name: 'Notion', desc: 'Wikis, bases y tareas', icon: 'file-spreadsheet', color: 'text-zinc-200 bg-zinc-700/60', category: 'Productividad' },
+            { id: 'trello', name: 'Trello', desc: 'Tableros Kanban y sprints', icon: 'kanban', color: 'text-sky-400 bg-sky-500/15', category: 'Productividad' },
+            { id: 'figma', name: 'Figma', desc: 'Diseños, componentes y specs', icon: 'figma', color: 'text-pink-400 bg-pink-500/15', category: 'Creatividad' },
+            { id: 'canva', name: 'Canva', desc: 'Plantillas y piezas gráficas', icon: 'palette', color: 'text-cyan-400 bg-cyan-500/15', category: 'Creatividad' },
+            { id: 'elevenlabs', name: 'ElevenLabs', desc: 'Voces y narración sintética', icon: 'audio-lines', color: 'text-zinc-200 bg-zinc-700/60', category: 'Creatividad' },
+            { id: 'github', name: 'GitHub', desc: 'Repos, PRs, issues y CI/CD', icon: 'github', color: 'text-zinc-200 bg-zinc-700/60', category: 'Desarrolladores' },
+            { id: 'vercel', name: 'Vercel', desc: 'Despliegues y logs web', icon: 'triangle', color: 'text-white bg-zinc-800', category: 'Desarrolladores' },
+            { id: 'sentry', name: 'Sentry', desc: 'Trazas y errores en producción', icon: 'bug', color: 'text-purple-400 bg-purple-500/15', category: 'Desarrolladores' },
+            { id: 'health', name: 'Health', desc: 'Métricas y hábitos diarios', icon: 'heart', color: 'text-rose-400 bg-rose-500/15', category: 'Salud' },
+            { id: 'strava', name: 'Strava', desc: 'Entrenamientos y rutas', icon: 'activity', color: 'text-orange-400 bg-orange-500/15', category: 'Salud' },
+            { id: 'stripe', name: 'Stripe', desc: 'Pagos, facturas y suscripciones', icon: 'wallet', color: 'text-indigo-400 bg-indigo-500/15', category: 'Finanzas' },
+            { id: 'quickbooks', name: 'QuickBooks', desc: 'Contabilidad y gastos', icon: 'calculator', color: 'text-emerald-400 bg-emerald-500/15', category: 'Finanzas' },
+            { id: 'booking', name: 'Booking.com', desc: 'Alojamientos y reservas', icon: 'building-2', color: 'text-blue-300 bg-blue-600/20', category: 'Viajes' },
+            { id: 'tripsy', name: 'Tripsy', desc: 'Itinerarios y vuelos', icon: 'luggage', color: 'text-amber-400 bg-amber-500/15', category: 'Viajes' },
+            { id: 'spotify', name: 'Spotify', desc: 'Playlists y recomendaciones', icon: 'music', color: 'text-emerald-400 bg-emerald-500/15', category: 'Entretenimiento' },
+            { id: 'youtube', name: 'YouTube', desc: 'Videos, canales y resúmenes', icon: 'play-square', color: 'text-red-400 bg-red-500/15', category: 'Entretenimiento' }
+        ];
+
+        function getConnectedPluginsMap(uid) {
+            try { return JSON.parse(localStorage.getItem(PLUGINS_STORAGE_PREFIX + uid) || '{}'); } catch (_) { return {}; }
+        }
+
+        function saveConnectedPluginsMap(uid, map) {
+            localStorage.setItem(PLUGINS_STORAGE_PREFIX + uid, JSON.stringify(map));
+        }
+
+        function openPluginConnectModal(pluginId) {
+            if (!state.user) return;
+            const plugin = PLUGINS_CATALOG.find(p => p.id === pluginId);
+            if (!plugin) return;
+            pendingConnectPluginId = pluginId;
+            const existing = getConnectedPluginsMap(state.user.uid)[pluginId];
+
+            document.getElementById('plugin-connect-title').textContent = plugin.name;
+            document.getElementById('plugin-connect-cat').textContent = plugin.category;
+            document.getElementById('plugin-account-input').value = existing?.account || state.user.email || '';
+            document.getElementById('plugin-token-input').value = existing?.token || '';
+            document.getElementById('plugin-allow-ai-input').checked = existing?.allowAi !== false;
+            document.getElementById('plugin-disconnect-btn').classList.toggle('hidden', !existing);
+
+            const modal = document.getElementById('plugin-connect-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons({ nodes: [modal] });
+        }
+
+        function renderConnectedPlugins() {
+            const container = document.getElementById('connected-plugins-list');
+            if (!container || !state.user) return;
+            const map = getConnectedPluginsMap(state.user.uid);
+            const items = PLUGINS_CATALOG.filter(p => Boolean(map[p.id]));
+
+            if (items.length === 0) {
+                container.innerHTML = `<div class="col-span-full p-6 rounded-2xl border border-dashed border-zinc-800 bg-zinc-950/30 text-center text-xs text-zinc-500">Aún no tienes complementos conectados. Usa <span class="text-zinc-300 font-medium">Explorar catalogo</span> para vincular cuentas.</div>`;
+                return;
+            }
+            container.innerHTML = items.map(p => `
+                <div class="flex items-center justify-between gap-3 p-3.5 rounded-2xl border border-zinc-800 bg-zinc-950/40">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-10 h-10 rounded-xl ${p.color} flex items-center justify-center shrink-0"><i data-lucide="${p.icon}" class="w-5 h-5"></i></div>
+                        <div class="min-w-0">
+                            <div class="text-sm font-semibold text-white truncate">${escapeHtml(p.name)}</div>
+                            <div class="text-xs text-zinc-400 truncate">${escapeHtml(map[p.id].account || p.desc)}</div>
+                        </div>
+                    </div>
+                    <button type="button" data-edit-plugin="${p.id}" class="px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs font-medium text-zinc-200 shrink-0">Administrar</button>
+                </div>`).join('');
+            lucide.createIcons({ nodes: [container] });
+            container.querySelectorAll('[data-edit-plugin]').forEach(btn => btn.addEventListener('click', () => openPluginConnectModal(btn.dataset.editPlugin)));
+        }
+
+        function bindCategoryChips(container) {
+            container.querySelectorAll('[data-plugin-cat]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    activePluginCategory = btn.dataset.pluginCat;
+                    renderPluginsCatalog(document.getElementById('plugins-search-input').value);
+                });
+            });
+        }
+
+        function renderPluginsCatalog(query = '') {
+            const body = document.getElementById('plugins-catalog-body');
+            if (!body || !state.user) return;
+            const q = query.trim().toLowerCase();
+            const map = getConnectedPluginsMap(state.user.uid);
+            const categories = ['Todos', ...new Set(PLUGINS_CATALOG.map(p => p.category))];
+
+            const filtered = PLUGINS_CATALOG.filter(p => {
+                const matchesCat = activePluginCategory === 'Todos' || p.category === activePluginCategory;
+                const matchesText = !q || p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
+                return matchesCat && matchesText;
+            });
+
+            const chipsHtml = `<div class="flex flex-wrap gap-2 pb-2 border-b border-zinc-800/80">${categories.map(cat => `
+                <button type="button" data-plugin-cat="${escapeHtml(cat)}" class="px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${activePluginCategory === cat ? 'bg-indigo-600 text-white' : 'bg-zinc-900 text-zinc-400 hover:text-white'}">${escapeHtml(cat)}</button>`).join('')}</div>`;
+
+            if (filtered.length === 0) {
+                body.innerHTML = chipsHtml + `<div class="py-12 text-center text-sm text-zinc-500">Sin resultados para "${escapeHtml(query)}".</div>`;
+                bindCategoryChips(body);
+                return;
+            }
+
+            const visibleCats = [...new Set(filtered.map(p => p.category))];
+            body.innerHTML = chipsHtml + visibleCats.map(cat => `
+                <div class="space-y-3">
+                    <h3 class="text-base font-semibold text-white">${escapeHtml(cat)}</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-2">
+                        ${filtered.filter(p => p.category === cat).map(p => {
+                            const conn = Boolean(map[p.id]);
+                            return `
+                                <div class="flex items-center justify-between gap-3 p-3 rounded-2xl hover:bg-zinc-900/80 transition-colors">
+                                    <div class="flex items-center gap-3.5 min-w-0">
+                                        <div class="w-10 h-10 rounded-xl ${p.color} flex items-center justify-center shrink-0"><i data-lucide="${p.icon}" class="w-5 h-5"></i></div>
+                                        <div class="min-w-0">
+                                            <div class="text-sm font-semibold text-white truncate">${escapeHtml(p.name)}</div>
+                                            <div class="text-xs text-zinc-400 truncate">${escapeHtml(p.desc)}</div>
+                                        </div>
+                                    </div>
+                                    <button type="button" data-catalog-plugin="${p.id}" class="p-2 rounded-full ${conn ? 'text-emerald-400 bg-emerald-500/15' : 'text-zinc-300 hover:text-white hover:bg-zinc-800'} shrink-0" title="${conn ? 'Cuenta conectada' : 'Conectar cuenta'}">
+                                        <i data-lucide="${conn ? 'check' : 'plus'}" class="w-5 h-5"></i>
+                                    </button>
+                                </div>`;
+                        }).join('')}
+                    </div>
+                </div>`).join('');
+
+            lucide.createIcons({ nodes: [body] });
+            bindCategoryChips(body);
+            body.querySelectorAll('[data-catalog-plugin]').forEach(btn => btn.addEventListener('click', () => openPluginConnectModal(btn.dataset.catalogPlugin)));
+        }
+
+        // GEMINI API (CON CONTEXTO DE COMPLEMENTOS)
         async function callMarcelotoKRL(userPrompt, attachments, historyMessages) {
             const apiKey = localStorage.getItem("marceloto_krl_gemini_key")?.trim() || "";
             const model = "gemini-3.5-flash-lite";
             const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
+            if (!apiKey) throw new Error("Falta una API Key de Google AI Studio en localStorage.");
 
-            if (!apiKey) {
-                throw new Error("Falta una API Key de Google AI Studio en localStorage.");
-            }
+            const connectedMap = state.user ? getConnectedPluginsMap(state.user.uid) : {};
+            const activeApps = PLUGINS_CATALOG.filter(p => connectedMap[p.id]?.allowAi).map(p => `${p.name} (${connectedMap[p.id].account || 'conectada'})`);
 
-            const contents = [];
-            for (const msg of historyMessages.slice(-20)) {
-                if (!msg.text) continue;
-                contents.push({
-                    role: msg.role === "user" ? "user" : "model",
-                    parts: [{ text: msg.text }]
-                });
-            }
-
+            const contents = historyMessages.slice(-20).filter(m => m.text).map(m => ({ role: m.role === "user" ? "user" : "model", parts: [{ text: m.text }] }));
             const currentParts = [{ text: userPrompt || "Analiza los archivos adjuntos." }];
             for (const att of (attachments || [])) {
                 if (att.base64 && (att.category === "image" || att.category === "video")) {
-                    currentParts.push({
-                        inlineData: { mimeType: att.mimeType, data: att.base64 }
-                    });
+                    currentParts.push({ inlineData: { mimeType: att.mimeType, data: att.base64 } });
                 }
             }
             contents.push({ role: "user", parts: currentParts });
 
-            const response = await fetch(apiUrl, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ contents })
-            });
+            const body = {
+                contents,
+                ...(activeApps.length ? {
+                    systemInstruction: {
+                        parts: [{ text: `El usuario autorizó estos complementos conectados: ${activeApps.join(', ')}. Si pide acciones sobre ellos, explica claramente qué paso ejecutarías o qué dato necesitas; no inventes accesos reales si no hay backend conectado.` }]
+                    }
+                } : {})
+            };
 
+            const response = await fetch(apiUrl, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
             const data = await response.json();
-            if (!response.ok) {
-                throw new Error(data?.error?.message || `HTTP ${response.status}`);
-            }
-
+            if (!response.ok) throw new Error(data?.error?.message || `HTTP ${response.status}`);
             return data.candidates?.[0]?.content?.parts?.map(p => p.text || "").join("") || "Gemini no devolvió texto.";
         }
 
-        // ==========================================
-        // RENDERIZADO Y ENVÍO DE MENSAJES
-        // ==========================================
+        // MENSAJES
         function renderMessages() {
             if (state.messages.length === 0) {
                 dom.welcomeScreen.classList.remove('hidden');
@@ -1389,262 +1222,104 @@
                 dom.messagesList.innerHTML = '';
                 return;
             }
-
             dom.welcomeScreen.classList.add('hidden');
             dom.messagesList.classList.remove('hidden');
 
-            let lastUserMsgIndex = -1;
-            for (let i = state.messages.length - 1; i >= 0; i--) {
-                if (state.messages[i].role === 'user') {
-                    lastUserMsgIndex = i;
-                    break;
-                }
-            }
+            let lastUserIdx = -1;
+            for (let i = state.messages.length - 1; i >= 0; i--) { if (state.messages[i].role === 'user') { lastUserIdx = i; break; } }
 
             dom.messagesList.innerHTML = state.messages.map((msg, idx) => {
                 if (msg.role === 'user') {
-                    const isLastUserMsg = idx === lastUserMsgIndex;
-                    const isEditing = state.editingMsgId === msg.id;
-
-                    const attsHtml = (msg.attachments && msg.attachments.length > 0)
-                        ? `<div class="flex flex-wrap gap-2 mb-2 justify-end">
-                            ${msg.attachments.map(a => {
-                                if (a.category === 'image' && a.dataUrl) {
-                                    return `<img src="${a.dataUrl}" alt="${escapeHtml(a.name)}" class="w-28 h-28 object-cover rounded-2xl border border-zinc-700">`;
-                                }
-                                return `<div class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-zinc-800 border border-zinc-700 text-xs text-zinc-200">
-                                    <i data-lucide="${a.category === 'video' ? 'video' : 'file'}" class="w-3.5 h-3.5 text-indigo-400"></i>
-                                    <span class="max-w-[150px] truncate">${escapeHtml(a.name)}</span>
-                                </div>`;
-                            }).join('')}
-                           </div>`
-                        : '';
-
-                    if (isEditing) {
-                        return `
-                            <div class="flex flex-col items-end animate-fade-in w-full">
-                                ${attsHtml}
-                                <div class="w-full max-w-[90%] sm:max-w-[80%] p-3 rounded-3xl bg-zinc-900 border border-indigo-500/60 shadow-lg">
-                                    <textarea id="edit-msg-textarea" rows="3" class="w-full bg-transparent text-zinc-100 text-sm sm:text-base resize-none focus:outline-none leading-relaxed">${escapeHtml(msg.text || '')}</textarea>
-                                    <div class="flex items-center justify-end gap-2 mt-2.5 pt-2 border-t border-zinc-800/80">
-                                        <button type="button" id="cancel-edit-btn" class="px-3 py-1.5 rounded-xl text-xs font-medium text-zinc-300 hover:text-white hover:bg-zinc-800 transition-colors">Cancelar</button>
-                                        <button type="button" id="save-edit-btn" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white transition-colors">Guardar y enviar</button>
-                                    </div>
-                                </div>
-                            </div>
-                        `;
+                    if (state.editingMsgId === msg.id) {
+                        return `<div class="flex flex-col items-end animate-fade-in w-full"><div class="w-full max-w-[90%] sm:max-w-[80%] p-3 rounded-3xl bg-zinc-900 border border-indigo-500/60 shadow-lg"><textarea id="edit-msg-textarea" rows="3" class="w-full bg-transparent text-zinc-100 text-sm sm:text-base resize-none focus:outline-none">${escapeHtml(msg.text || '')}</textarea><div class="flex justify-end gap-2 mt-2"><button type="button" id="cancel-edit-btn" class="px-3 py-1.5 rounded-xl text-xs text-zinc-300 hover:bg-zinc-800">Cancelar</button><button type="button" id="save-edit-btn" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white">Guardar y enviar</button></div></div></div>`;
                     }
-
-                    return `
-                        <div class="flex flex-col items-end animate-fade-in group">
-                            ${attsHtml}
-                            ${msg.text ? `<div class="max-w-[85%] sm:max-w-[75%] px-4 py-3 rounded-3xl rounded-tr-md bg-zinc-800 text-zinc-100 text-sm sm:text-base leading-relaxed whitespace-pre-wrap shadow-sm">${escapeHtml(msg.text)}</div>` : ''}
-                            ${isLastUserMsg && !state.isGenerating ? `
-                                <div class="mt-1.5 flex items-center gap-1">
-                                    <button type="button" data-edit-msg="${msg.id}" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] text-zinc-400 hover:text-white hover:bg-zinc-800/80 transition-colors" title="Editar último mensaje">
-                                        <i data-lucide="pencil" class="w-3 h-3"></i>
-                                        <span>Editar</span>
-                                    </button>
-                                </div>
-                            ` : ''}
-                        </div>
-                    `;
+                    return `<div class="flex flex-col items-end animate-fade-in"><div class="max-w-[85%] sm:max-w-[75%] px-4 py-3 rounded-3xl rounded-tr-md bg-zinc-800 text-zinc-100 text-sm sm:text-base whitespace-pre-wrap">${escapeHtml(msg.text)}</div>${idx === lastUserIdx && !state.isGenerating ? `<button type="button" data-edit-msg="${msg.id}" class="mt-1.5 inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] text-zinc-400 hover:text-white hover:bg-zinc-800/80"><i data-lucide="pencil" class="w-3 h-3"></i><span>Editar</span></button>` : ''}</div>`;
                 }
-
                 const renderedHtml = typeof marked !== 'undefined' ? marked.parse(msg.text || '') : escapeHtml(msg.text || '');
-                return `
-                    <div class="flex items-start gap-3 sm:gap-4 animate-fade-in">
-                        <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-indigo-600 via-violet-600 to-fuchsia-500 flex items-center justify-center shrink-0 mt-0.5 shadow-md shadow-indigo-500/20">
-                            <i data-lucide="sparkles" class="w-4 h-4 text-white"></i>
-                        </div>
-                        <div class="flex-1 min-w-0">
-                            <div class="flex items-center gap-2 mb-1">
-                                <span class="text-xs font-bold text-white">Marceloto KRL</span>
-                                <span class="text-[10px] px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-400">Pro Max</span>
-                            </div>
-                            <div class="prose-krl text-sm sm:text-base text-zinc-200 break-words">${renderedHtml}</div>
-                            <div class="mt-2 flex items-center gap-2">
-                                <button type="button" data-copy-msg="${msg.id}" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs text-zinc-400 hover:text-white hover:bg-zinc-800/80 transition-colors">
-                                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-                                    <span>Copiar</span>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                `;
+                return `<div class="flex items-start gap-3 sm:gap-4 animate-fade-in"><div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-indigo-600 via-violet-600 to-fuchsia-500 flex items-center justify-center shrink-0 mt-0.5"><i data-lucide="sparkles" class="w-4 h-4 text-white"></i></div><div class="flex-1 min-w-0"><div class="prose-krl text-sm sm:text-base text-zinc-200 break-words">${renderedHtml}</div><button type="button" data-copy-msg="${msg.id}" class="mt-2 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs text-zinc-400 hover:text-white hover:bg-zinc-800/80"><i data-lucide="copy" class="w-3.5 h-3.5"></i><span>Copiar</span></button></div></div>`;
             }).join('');
 
             if (state.isGenerating) {
-                dom.messagesList.innerHTML += `
-                    <div class="flex items-start gap-3 sm:gap-4 animate-fade-in">
-                        <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-indigo-600 via-violet-600 to-fuchsia-500 flex items-center justify-center shrink-0 mt-0.5 animate-pulse">
-                            <i data-lucide="sparkles" class="w-4 h-4 text-white"></i>
-                        </div>
-                        <div class="pt-2 flex items-center gap-1.5">
-                            <span class="w-2 h-2 rounded-full bg-indigo-400 typing-dot"></span>
-                            <span class="w-2 h-2 rounded-full bg-indigo-400 typing-dot"></span>
-                            <span class="w-2 h-2 rounded-full bg-indigo-400 typing-dot"></span>
-                        </div>
-                    </div>
-                `;
+                dom.messagesList.innerHTML += `<div class="flex items-start gap-3"><div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-indigo-600 to-fuchsia-500 flex items-center justify-center animate-pulse"><i data-lucide="sparkles" class="w-4 h-4 text-white"></i></div><div class="pt-2 flex gap-1.5"><span class="w-2 h-2 rounded-full bg-indigo-400 typing-dot"></span><span class="w-2 h-2 rounded-full bg-indigo-400 typing-dot"></span><span class="w-2 h-2 rounded-full bg-indigo-400 typing-dot"></span></div></div>`;
             }
 
             lucide.createIcons({ nodes: [dom.messagesList] });
-
-            dom.messagesList.querySelectorAll('[data-copy-msg]').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    const targetMsg = state.messages.find(m => m.id === btn.dataset.copyMsg);
-                    if (targetMsg) copyTextToClipboard(targetMsg.text);
-                });
-            });
-
-            dom.messagesList.querySelectorAll('[data-edit-msg]').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    state.editingMsgId = btn.dataset.editMsg;
-                    renderMessages();
-                    const ta = document.getElementById('edit-msg-textarea');
-                    if (ta) {
-                        ta.focus();
-                        ta.setSelectionRange(ta.value.length, ta.value.length);
-                    }
-                });
-            });
-
-            document.getElementById('cancel-edit-btn')?.addEventListener('click', () => {
-                state.editingMsgId = null;
-                renderMessages();
-            });
+            dom.messagesList.querySelectorAll('[data-copy-msg]').forEach(btn => btn.addEventListener('click', () => {
+                const m = state.messages.find(x => x.id === btn.dataset.copyMsg);
+                if (m) { navigator.clipboard?.writeText(m.text); showToast("Respuesta copiada.", "success"); }
+            }));
+            dom.messagesList.querySelectorAll('[data-edit-msg]').forEach(btn => btn.addEventListener('click', () => { state.editingMsgId = btn.dataset.editMsg; renderMessages(); }));
+            document.getElementById('cancel-edit-btn')?.addEventListener('click', () => { state.editingMsgId = null; renderMessages(); });
             document.getElementById('save-edit-btn')?.addEventListener('click', handleSaveEditedMessage);
-
             dom.messagesViewport.scrollTop = dom.messagesViewport.scrollHeight;
         }
 
         async function handleSaveEditedMessage() {
             const ta = document.getElementById('edit-msg-textarea');
             if (!ta || !state.editingMsgId || state.isGenerating) return;
-
+            const idx = state.messages.findIndex(m => m.id === state.editingMsgId);
+            if (idx === -1) return;
             const newText = ta.value.trim();
-            const msgIndex = state.messages.findIndex(m => m.id === state.editingMsgId);
-            if (msgIndex === -1) {
-                state.editingMsgId = null;
-                renderMessages();
-                return;
-            }
-
-            const targetMsg = state.messages[msgIndex];
-            const attachmentsToSend = targetMsg.attachments || [];
-            if (!newText && attachmentsToSend.length === 0) {
-                showToast("El mensaje no puede quedar vacío.", "warning");
-                return;
-            }
-
-            targetMsg.text = newText;
-            targetMsg.timestamp = Date.now();
-            const previousHistory = state.messages.slice(0, msgIndex);
-            state.messages = state.messages.slice(0, msgIndex + 1);
+            if (!newText) return;
+            state.messages[idx].text = newText;
+            const prev = state.messages.slice(0, idx);
+            state.messages = state.messages.slice(0, idx + 1);
             state.editingMsgId = null;
-
             state.isGenerating = true;
             updateSendButtonState();
             renderMessages();
-
             try {
-                const aiResponseText = await callMarcelotoKRL(newText, attachmentsToSend, previousHistory);
-                state.messages.push({ id: crypto.randomUUID(), role: 'model', text: aiResponseText, timestamp: Date.now() });
+                state.messages.push({ id: crypto.randomUUID(), role: 'model', text: await callMarcelotoKRL(newText, [], prev), timestamp: Date.now() });
             } catch (err) {
-                state.messages.push({
-                    id: crypto.randomUUID(),
-                    role: 'model',
-                    text: `⚠️ **Error real de la API:** \`${err.message}\``,
-                    timestamp: Date.now()
-                });
+                state.messages.push({ id: crypto.randomUUID(), role: 'model', text: `⚠️ **Error:** \`${err.message}\``, timestamp: Date.now() });
             } finally {
                 state.isGenerating = false;
                 updateSendButtonState();
                 renderMessages();
-                await saveCurrentChatToFirestore();
+                saveCurrentChat();
             }
-        }
-
-        function copyTextToClipboard(text) {
-            const temp = document.createElement('textarea');
-            temp.value = text;
-            document.body.appendChild(temp);
-            temp.select();
-            document.execCommand('copy');
-            document.body.removeChild(temp);
-            showToast("Respuesta copiada al portapapeles.", "success");
         }
 
         async function handleSendMessage() {
             if (!requireAuthGuard() || state.isGenerating) return;
-
             const text = dom.chatInput.value.trim();
-            const attachmentsToSend = [...state.attachments];
-            if (!text && attachmentsToSend.length === 0) return;
-
+            const atts = [...state.attachments];
+            if (!text && atts.length === 0) return;
             if (!state.currentChatId) state.currentChatId = 'chat_' + Date.now();
 
-            const previousHistory = [...state.messages];
-            state.messages.push({ id: crypto.randomUUID(), role: 'user', text, attachments: attachmentsToSend, timestamp: Date.now() });
-
+            const prev = [...state.messages];
+            state.messages.push({ id: crypto.randomUUID(), role: 'user', text, attachments: atts, timestamp: Date.now() });
             dom.chatInput.value = '';
             dom.chatInput.style.height = 'auto';
             state.attachments = [];
             renderAttachmentsPreview();
-
             state.isGenerating = true;
             updateSendButtonState();
             renderMessages();
-
             try {
-                const aiResponseText = await callMarcelotoKRL(text, attachmentsToSend, previousHistory);
-                state.messages.push({ id: crypto.randomUUID(), role: 'model', text: aiResponseText, timestamp: Date.now() });
+                state.messages.push({ id: crypto.randomUUID(), role: 'model', text: await callMarcelotoKRL(text, atts, prev), timestamp: Date.now() });
             } catch (err) {
-                state.messages.push({
-                    id: crypto.randomUUID(),
-                    role: 'model',
-                    text: `⚠️ **Error real de la API:** \`${err.message}\``,
-                    timestamp: Date.now()
-                });
+                state.messages.push({ id: crypto.randomUUID(), role: 'model', text: `⚠️ **Error:** \`${err.message}\``, timestamp: Date.now() });
             } finally {
                 state.isGenerating = false;
                 updateSendButtonState();
                 renderMessages();
-                await saveCurrentChatToFirestore();
+                saveCurrentChat();
             }
         }
 
-        // ==========================================
-        // CONFIGURACIÓN, CUENTA Y SEGURIDAD
-        // ==========================================
+        // CONFIGURACIÓN, CUENTA Y SEGURIDAD (EmailJS)
         const USER_SECURITY_PREFIX = 'marceloto_krl_security_';
         const pwState = { code: null, attemptsLeft: 5, lockedUntil: 0, cooldownTimer: null };
-
-        function getSecurityData(uid) {
-            try {
-                return JSON.parse(localStorage.getItem(USER_SECURITY_PREFIX + uid) || '{}');
-            } catch (_) {
-                return {};
-            }
-        }
-
-        function saveSecurityData(uid, data) {
-            localStorage.setItem(USER_SECURITY_PREFIX + uid, JSON.stringify(data));
-        }
+        function getSecurityData(uid) { try { return JSON.parse(localStorage.getItem(USER_SECURITY_PREFIX + uid) || '{}'); } catch (_) { return {}; } }
+        function saveSecurityData(uid, data) { localStorage.setItem(USER_SECURITY_PREFIX + uid, JSON.stringify(data)); }
 
         function openSettingsModal(defaultTab = 'account') {
             if (!state.user) return;
-            const modal = document.getElementById('settings-modal');
             document.getElementById('settings-name-display').textContent = state.user.displayName || state.user.email?.split('@')[0] || 'Usuario';
             document.getElementById('settings-email-display').textContent = state.user.email || '';
-
-            document.getElementById('settings-name-display').classList.remove('hidden');
-            document.getElementById('settings-edit-name-btn').classList.remove('hidden');
-            document.getElementById('settings-name-input').classList.add('hidden');
-            document.getElementById('settings-save-name-btn').classList.add('hidden');
-
             switchSettingsTab(defaultTab);
+            const modal = document.getElementById('settings-modal');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
             lucide.createIcons({ nodes: [modal] });
@@ -1657,37 +1332,19 @@
         }
 
         function switchSettingsTab(tab) {
-            const tabAcc = document.getElementById('settings-tab-account');
-            const tabSec = document.getElementById('settings-tab-security');
-            const tabPlg = document.getElementById('settings-tab-plugins');
-            const panelAcc = document.getElementById('settings-panel-account');
-            const panelSec = document.getElementById('settings-panel-security');
-            const panelPlg = document.getElementById('settings-panel-plugins');
-            const secActionBtn = document.getElementById('security-password-action-btn');
-
             const activeCls = 'flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-medium bg-zinc-800 text-white transition-all text-left shrink-0';
             const inactiveCls = 'flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-medium text-zinc-400 hover:text-white hover:bg-zinc-800/50 transition-all text-left shrink-0';
-
-            tabAcc.className = tab === 'account' ? activeCls : inactiveCls;
-            tabSec.className = tab === 'security' ? activeCls : inactiveCls;
-            tabPlg.className = tab === 'plugins' ? activeCls : inactiveCls;
-
-            panelAcc.classList.toggle('hidden', tab !== 'account');
-            panelSec.classList.toggle('hidden', tab !== 'security');
-            panelPlg.classList.toggle('hidden', tab !== 'plugins');
-
-            if (tab === 'security') {
-                const sec = getSecurityData(state.user.uid);
-                secActionBtn.textContent = sec.hasPassword ? 'Cambiar' : 'Agregar';
-            }
-            if (tab === 'plugins') {
-                renderConnectedPlugins();
-            }
-            lucide.createIcons({ nodes: [tabAcc, tabSec, tabPlg] });
+            document.getElementById('settings-tab-account').className = tab === 'account' ? activeCls : inactiveCls;
+            document.getElementById('settings-tab-security').className = tab === 'security' ? activeCls : inactiveCls;
+            document.getElementById('settings-tab-plugins').className = tab === 'plugins' ? activeCls : inactiveCls;
+            document.getElementById('settings-panel-account').classList.toggle('hidden', tab !== 'account');
+            document.getElementById('settings-panel-security').classList.toggle('hidden', tab !== 'security');
+            document.getElementById('settings-panel-plugins').classList.toggle('hidden', tab !== 'plugins');
+            if (tab === 'security') document.getElementById('security-password-action-btn').textContent = getSecurityData(state.user.uid).hasPassword ? 'Cambiar' : 'Agregar';
+            if (tab === 'plugins') renderConnectedPlugins();
         }
 
         async function sendVerificationCode() {
-            // Reemplaza estos 3 valores por los de tu cuenta de EmailJS
             const EMAILJS_PUBLIC_KEY = 'TU_PUBLIC_KEY';
             const EMAILJS_SERVICE_ID = 'TU_SERVICE_ID';
             const EMAILJS_TEMPLATE_ID = 'TU_TEMPLATE_ID';
@@ -1696,30 +1353,15 @@
             pwState.code = newCode;
             pwState.attemptsLeft = 5;
             pwState.lockedUntil = 0;
-
-            const errBox = document.getElementById('verify-code-error');
-            const continueBtn = document.getElementById('verify-code-continue-btn');
-            errBox.classList.add('hidden');
-            continueBtn.disabled = false;
-
-            if (pwState.cooldownTimer) {
-                clearInterval(pwState.cooldownTimer);
-                pwState.cooldownTimer = null;
-            }
+            document.getElementById('verify-code-error').classList.add('hidden');
+            document.getElementById('verify-code-continue-btn').disabled = false;
+            if (pwState.cooldownTimer) { clearInterval(pwState.cooldownTimer); pwState.cooldownTimer = null; }
 
             const toEmail = state.user?.email || '';
-            if (!toEmail || !window.emailjs) {
-                showToast('No se pudo conectar con el servicio de correo.', 'error');
-                return;
-            }
-
+            if (!toEmail || !window.emailjs) { showToast('No se pudo conectar con el servicio de correo.', 'error'); return; }
             try {
                 window.emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
-                await window.emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
-                    to_email: toEmail,
-                    user_name: state.user?.displayName || 'Usuario KRL',
-                    code: newCode
-                });
+                await window.emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, { to_email: toEmail, user_name: state.user?.displayName || 'Usuario KRL', code: newCode });
                 showToast(`Código enviado a ${toEmail}. Revisa tu bandeja o spam.`, 'success');
             } catch (err) {
                 console.error('Error EmailJS:', err?.text || err);
@@ -1729,166 +1371,19 @@
 
         function startLockoutCountdown() {
             const errBox = document.getElementById('verify-code-error');
-            const continueBtn = document.getElementById('verify-code-continue-btn');
-            continueBtn.disabled = true;
-
-            const updateText = () => {
-                const remaining = Math.ceil((pwState.lockedUntil - Date.now()) / 1000);
-                if (remaining <= 0) {
-                    clearInterval(pwState.cooldownTimer);
-                    pwState.cooldownTimer = null;
-                    pwState.attemptsLeft = 5;
-                    continueBtn.disabled = false;
-                    errBox.classList.add('hidden');
-                    return;
-                }
-                const m = Math.floor(remaining / 60);
-                const s = remaining % 60;
-                errBox.textContent = `Codigo incorrecto. Te quedan 0 intentos. Espera ${m}:${s < 10 ? '0' : ''}${s} para volver a intentar.`;
+            const btn = document.getElementById('verify-code-continue-btn');
+            btn.disabled = true;
+            const tick = () => {
+                const rem = Math.ceil((pwState.lockedUntil - Date.now()) / 1000);
+                if (rem <= 0) { clearInterval(pwState.cooldownTimer); pwState.cooldownTimer = null; pwState.attemptsLeft = 5; btn.disabled = false; errBox.classList.add('hidden'); return; }
+                errBox.textContent = `Codigo incorrecto. Espera ${Math.floor(rem / 60)}:${String(rem % 60).padStart(2, '0')} para volver a intentar.`;
                 errBox.classList.remove('hidden');
             };
-
-            updateText();
-            pwState.cooldownTimer = setInterval(updateText, 1000);
+            tick();
+            pwState.cooldownTimer = setInterval(tick, 1000);
         }
 
-        // ==========================================
-        // COMPLEMENTOS Y CATÁLOGO
-        // ==========================================
-        const PLUGINS_STORAGE_PREFIX = 'marceloto_krl_plugins_';
-
-        const PLUGINS_CATALOG = [
-            { id: 'google-drive', name: 'Google Drive', desc: 'Drive, Docs, Sheets or Slides', icon: 'hard-drive', color: 'text-emerald-400 bg-emerald-500/15', category: 'Populares' },
-            { id: 'google-calendar', name: 'Google Calendar', desc: 'Manage Google Calendar events', icon: 'calendar', color: 'text-blue-400 bg-blue-500/15', category: 'Populares' },
-            { id: 'gmail', name: 'Gmail', desc: 'Read and manage Gmail', icon: 'mail', color: 'text-red-400 bg-red-500/15', category: 'Populares' },
-            { id: 'outlook', name: 'Outlook Email', desc: 'Triage Outlook inboxes', icon: 'inbox', color: 'text-sky-400 bg-sky-500/15', category: 'Populares' },
-            { id: 'github', name: 'GitHub', desc: 'Triage PRs, issues, CI, and publish flows', icon: 'github', color: 'text-zinc-200 bg-zinc-700/60', category: 'Populares' },
-            { id: 'health', name: 'Health', desc: 'Explore your health data', icon: 'heart', color: 'text-rose-400 bg-rose-500/15', category: 'Populares' },
-            { id: 'shop', name: 'Shop', desc: 'Shop millions of stores', icon: 'shopping-bag', color: 'text-indigo-400 bg-indigo-500/15', category: 'Nuevos y destacados' },
-            { id: 'booking', name: 'Booking.com', desc: 'Find all best stays and more.', icon: 'building-2', color: 'text-blue-300 bg-blue-600/20', category: 'Nuevos y destacados' },
-            { id: 'icloud-mail', name: 'iCloud Mail', desc: 'Read and manage iCloud email', icon: 'mail-open', color: 'text-cyan-400 bg-cyan-500/15', category: 'Nuevos y destacados' },
-            { id: 'icloud-calendar', name: 'iCloud Calendar', desc: 'Read and manage iCloud events', icon: 'calendar-days', color: 'text-red-300 bg-red-500/15', category: 'Nuevos y destacados' },
-            { id: 'elevenlabs', name: 'ElevenLabs', desc: 'Generate lifelike voice audio', icon: 'audio-lines', color: 'text-zinc-200 bg-zinc-700/60', category: 'Nuevos y destacados' },
-            { id: 'tripsy', name: 'Tripsy', desc: 'Organize trips and itineraries', icon: 'luggage', color: 'text-amber-400 bg-amber-500/15', category: 'Nuevos y destacados' }
-        ];
-
-        function getConnectedPlugins(uid) {
-            try {
-                return JSON.parse(localStorage.getItem(PLUGINS_STORAGE_PREFIX + uid) || '[]');
-            } catch (_) {
-                return [];
-            }
-        }
-
-        function togglePluginConnection(pluginId) {
-            if (!state.user) return;
-            const current = getConnectedPlugins(state.user.uid);
-            const exists = current.includes(pluginId);
-            const updated = exists ? current.filter(id => id !== pluginId) : [...current, pluginId];
-            localStorage.setItem(PLUGINS_STORAGE_PREFIX + state.user.uid, JSON.stringify(updated));
-
-            const plugin = PLUGINS_CATALOG.find(p => p.id === pluginId);
-            showToast(
-                exists ? `${plugin?.name || 'Complemento'} desconectado.` : `${plugin?.name || 'Complemento'} conectado correctamente.`,
-                exists ? 'info' : 'success'
-            );
-            renderConnectedPlugins();
-            renderPluginsCatalog(document.getElementById('plugins-search-input').value);
-        }
-
-        function renderConnectedPlugins() {
-            const container = document.getElementById('connected-plugins-list');
-            if (!container || !state.user) return;
-            const connectedIds = getConnectedPlugins(state.user.uid);
-            const items = PLUGINS_CATALOG.filter(p => connectedIds.includes(p.id));
-
-            if (items.length === 0) {
-                container.innerHTML = `
-                    <div class="col-span-full p-6 rounded-2xl border border-dashed border-zinc-800 bg-zinc-950/30 text-center text-xs text-zinc-500">
-                        Aún no tienes complementos conectados. Haz clic en <span class="text-zinc-300 font-medium">Explorar catalogo</span> para agregar apps.
-                    </div>
-                `;
-                return;
-            }
-
-            container.innerHTML = items.map(p => `
-                <div class="flex items-center justify-between gap-3 p-3.5 rounded-2xl border border-zinc-800 bg-zinc-950/40">
-                    <div class="flex items-center gap-3 min-w-0">
-                        <div class="w-10 h-10 rounded-xl ${p.color} flex items-center justify-center shrink-0">
-                            <i data-lucide="${p.icon}" class="w-5 h-5"></i>
-                        </div>
-                        <div class="min-w-0">
-                            <div class="text-sm font-semibold text-white truncate">${escapeHtml(p.name)}</div>
-                            <div class="text-xs text-zinc-400 truncate">${escapeHtml(p.desc)}</div>
-                        </div>
-                    </div>
-                    <button type="button" data-toggle-plugin="${p.id}" class="px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-red-500/20 hover:text-red-400 text-xs font-medium text-zinc-300 transition-colors shrink-0">
-                        Quitar
-                    </button>
-                </div>
-            `).join('');
-
-            lucide.createIcons({ nodes: [container] });
-            container.querySelectorAll('[data-toggle-plugin]').forEach(btn => {
-                btn.addEventListener('click', () => togglePluginConnection(btn.dataset.togglePlugin));
-            });
-        }
-
-        function renderPluginsCatalog(query = '') {
-            const body = document.getElementById('plugins-catalog-body');
-            if (!body || !state.user) return;
-            const q = query.trim().toLowerCase();
-            const connectedIds = getConnectedPlugins(state.user.uid);
-
-            const filtered = PLUGINS_CATALOG.filter(p =>
-                !q || p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q)
-            );
-
-            if (filtered.length === 0) {
-                body.innerHTML = `<div class="py-12 text-center text-sm text-zinc-500">No se encontraron complementos para "${escapeHtml(query)}".</div>`;
-                return;
-            }
-
-            const categories = [...new Set(filtered.map(p => p.category))];
-            body.innerHTML = categories.map(cat => {
-                const group = filtered.filter(p => p.category === cat);
-                return `
-                    <div class="space-y-3">
-                        ${cat !== 'Populares' ? `<h3 class="text-base font-semibold text-white flex items-center gap-1">${escapeHtml(cat)} <i data-lucide="chevron-right" class="w-4 h-4 text-zinc-400"></i></h3>` : ''}
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-2">
-                            ${group.map(p => {
-                                const isConnected = connectedIds.includes(p.id);
-                                return `
-                                    <div class="flex items-center justify-between gap-3 p-3 rounded-2xl hover:bg-zinc-900/80 transition-colors">
-                                        <div class="flex items-center gap-3.5 min-w-0">
-                                            <div class="w-10 h-10 rounded-xl ${p.color} flex items-center justify-center shrink-0">
-                                                <i data-lucide="${p.icon}" class="w-5 h-5"></i>
-                                            </div>
-                                            <div class="min-w-0">
-                                                <div class="text-sm font-semibold text-white truncate">${escapeHtml(p.name)}</div>
-                                                <div class="text-xs text-zinc-400 truncate">${escapeHtml(p.desc)}</div>
-                                            </div>
-                                        </div>
-                                        <button type="button" data-catalog-plugin="${p.id}" class="p-2 rounded-full ${isConnected ? 'text-emerald-400 bg-emerald-500/15 hover:bg-emerald-500/25' : 'text-zinc-300 hover:text-white hover:bg-zinc-800'} transition-colors shrink-0" title="${isConnected ? 'Conectado (clic para quitar)' : 'Conectar complemento'}">
-                                            <i data-lucide="${isConnected ? 'check' : 'plus'}" class="w-5 h-5"></i>
-                                        </button>
-                                    </div>
-                                `;
-                            }).join('')}
-                        </div>
-                    </div>
-                `;
-            }).join('');
-
-            lucide.createIcons({ nodes: [body] });
-            body.querySelectorAll('[data-catalog-plugin]').forEach(btn => {
-                btn.addEventListener('click', () => togglePluginConnection(btn.dataset.catalogPlugin));
-            });
-        }
-
-        // ==========================================
-        // EVENTOS E INICIALIZACIÓN
-        // ==========================================
+        // EVENTOS
         function initEventListeners() {
             dom.openSidebarBtn.addEventListener('click', () => toggleSidebar(true));
             dom.closeSidebarBtn.addEventListener('click', () => toggleSidebar(false));
@@ -1901,99 +1396,60 @@
                 dom.plusMenu.classList.toggle('hidden', !isHidden);
                 dom.plusIcon.style.transform = isHidden ? 'rotate(45deg)' : 'rotate(0deg)';
             });
-
             document.addEventListener('click', (e) => {
                 if (!dom.plusMenu.contains(e.target) && !dom.plusBtn.contains(e.target)) {
                     dom.plusMenu.classList.add('hidden');
                     dom.plusIcon.style.transform = 'rotate(0deg)';
                 }
             });
-
-            dom.triggerFileUpload.addEventListener('click', () => {
-                dom.plusMenu.classList.add('hidden');
-                dom.plusIcon.style.transform = 'rotate(0deg)';
-                dom.nativeFileInput.click();
-            });
-
+            dom.triggerFileUpload.addEventListener('click', () => { dom.plusMenu.classList.add('hidden'); dom.nativeFileInput.click(); });
             dom.nativeFileInput.addEventListener('change', (e) => handleFilesSelected(e.target.files));
 
             dom.chatInput.addEventListener('focus', (e) => requireAuthGuard(e));
-            dom.chatInput.addEventListener('click', (e) => requireAuthGuard(e));
-            dom.chatInput.addEventListener('input', (e) => {
-                if (!requireAuthGuard(e)) {
-                    dom.chatInput.value = '';
-                    return;
-                }
-                autoResizeTextarea();
-            });
-            dom.chatInput.addEventListener('keydown', (e) => {
-                if (e.key === 'Enter' && !e.shiftKey) {
-                    e.preventDefault();
-                    handleSendMessage();
-                }
-            });
+            dom.chatInput.addEventListener('input', (e) => { if (!requireAuthGuard(e)) { dom.chatInput.value = ''; return; } autoResizeTextarea(); });
+            dom.chatInput.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); handleSendMessage(); } });
             dom.sendBtn.addEventListener('click', handleSendMessage);
 
-            document.querySelectorAll('.suggestion-chip').forEach(chip => {
-                chip.addEventListener('click', () => {
-                    if (!requireAuthGuard()) return;
-                    dom.chatInput.value = chip.querySelector('p').textContent.trim();
-                    autoResizeTextarea();
-                    dom.chatInput.focus();
-                });
-            });
+            document.querySelectorAll('.suggestion-chip').forEach(chip => chip.addEventListener('click', () => {
+                if (!requireAuthGuard()) return;
+                dom.chatInput.value = chip.querySelector('p').textContent.trim();
+                autoResizeTextarea();
+                dom.chatInput.focus();
+            }));
 
-            // Auth
             dom.closeAuthModal.addEventListener('click', closeAuthModal);
-            dom.authModal.addEventListener('click', (e) => { if (e.target === dom.authModal) closeAuthModal(); });
             dom.tabLogin.addEventListener('click', () => setAuthTab('login'));
             dom.tabRegister.addEventListener('click', () => setAuthTab('register'));
-            dom.googleAuthBtn.addEventListener('click', handleGoogleSignIn);
+            dom.googleAuthBtn.addEventListener('click', openGoogleChooserModal);
             dom.authForm.addEventListener('submit', handleEmailAuthSubmit);
 
-            // Google Chooser
             dom.closeGoogleChooser.addEventListener('click', closeGoogleChooserModal);
-            dom.googleChooserModal.addEventListener('click', (e) => { if (e.target === dom.googleChooserModal) closeGoogleChooserModal(); });
-            dom.googleUseAnotherBtn.addEventListener('click', () => {
-                dom.googleUseAnotherBtn.classList.add('hidden');
-                dom.googleAddAccountForm.classList.remove('hidden');
-                dom.googleNewName.focus();
-            });
-            dom.googleCancelAddBtn.addEventListener('click', () => {
-                dom.googleAddAccountForm.classList.add('hidden');
-                dom.googleUseAnotherBtn.classList.remove('hidden');
-            });
-            dom.googleAddAccountForm.addEventListener('submit', async (e) => {
+            dom.googleUseAnotherBtn.addEventListener('click', () => { dom.googleUseAnotherBtn.classList.add('hidden'); dom.googleAddAccountForm.classList.remove('hidden'); dom.googleNewName.focus(); });
+            dom.googleCancelAddBtn.addEventListener('click', () => { dom.googleAddAccountForm.classList.add('hidden'); dom.googleUseAnotherBtn.classList.remove('hidden'); });
+            dom.googleAddAccountForm.addEventListener('submit', (e) => {
                 e.preventDefault();
                 const displayName = dom.googleNewName.value.trim();
                 const email = dom.googleNewEmail.value.trim();
                 if (!displayName || !email) return;
                 saveGoogleAccountToList(displayName, email);
-                await activateFallbackAccount({ displayName, email });
+                activateFallbackAccount({ displayName, email });
                 dom.googleAddAccountForm.reset();
                 closeGoogleChooserModal();
                 showToast(`¡Bienvenido, ${displayName}!`, 'success');
-                dom.chatInput.focus();
             });
 
-            // Configuración
             document.getElementById('close-settings-modal').addEventListener('click', closeSettingsModal);
-            document.getElementById('settings-modal').addEventListener('click', (e) => { if (e.target.id === 'settings-modal') closeSettingsModal(); });
             document.getElementById('settings-tab-account').addEventListener('click', () => switchSettingsTab('account'));
             document.getElementById('settings-tab-security').addEventListener('click', () => switchSettingsTab('security'));
             document.getElementById('settings-tab-plugins').addEventListener('click', () => switchSettingsTab('plugins'));
 
             document.getElementById('settings-edit-name-btn').addEventListener('click', () => {
-                const nameDisplay = document.getElementById('settings-name-display');
-                const nameInput = document.getElementById('settings-name-input');
-                nameInput.value = state.user.displayName || '';
-                nameDisplay.classList.add('hidden');
+                document.getElementById('settings-name-input').value = state.user.displayName || '';
+                document.getElementById('settings-name-display').classList.add('hidden');
                 document.getElementById('settings-edit-name-btn').classList.add('hidden');
-                nameInput.classList.remove('hidden');
+                document.getElementById('settings-name-input').classList.remove('hidden');
                 document.getElementById('settings-save-name-btn').classList.remove('hidden');
-                nameInput.focus();
             });
-
             document.getElementById('settings-save-name-btn').addEventListener('click', () => {
                 const newName = document.getElementById('settings-name-input').value.trim();
                 if (!newName) return;
@@ -2009,175 +1465,107 @@
             });
 
             document.getElementById('settings-edit-email-btn').addEventListener('click', () => {
-                const sec = getSecurityData(state.user.uid);
-                if (!sec.hasPassword) {
-                    const modal = document.getElementById('need-password-modal');
-                    modal.classList.remove('hidden');
-                    modal.classList.add('flex');
-                    lucide.createIcons({ nodes: [modal] });
-                } else {
-                    showToast('Ya tienes contraseña configurada.', 'info');
-                }
+                if (!getSecurityData(state.user.uid).hasPassword) {
+                    const m = document.getElementById('need-password-modal');
+                    m.classList.remove('hidden'); m.classList.add('flex');
+                } else showToast('Ya tienes contraseña configurada.', 'info');
             });
-
-            document.getElementById('need-pw-cancel-btn').addEventListener('click', () => {
-                const modal = document.getElementById('need-password-modal');
-                modal.classList.add('hidden');
-                modal.classList.remove('flex');
-            });
-
-            document.getElementById('need-pw-go-security-btn').addEventListener('click', () => {
-                const modal = document.getElementById('need-password-modal');
-                modal.classList.add('hidden');
-                modal.classList.remove('flex');
-                switchSettingsTab('security');
-            });
+            document.getElementById('need-pw-cancel-btn').addEventListener('click', () => { const m = document.getElementById('need-password-modal'); m.classList.add('hidden'); m.classList.remove('flex'); });
+            document.getElementById('need-pw-go-security-btn').addEventListener('click', () => { const m = document.getElementById('need-password-modal'); m.classList.add('hidden'); m.classList.remove('flex'); switchSettingsTab('security'); });
 
             document.getElementById('security-password-action-btn').addEventListener('click', () => {
                 document.getElementById('verify-code-email').textContent = state.user.email || '';
                 document.getElementById('verify-code-input').value = '';
-                const modal = document.getElementById('verify-code-modal');
-                modal.classList.remove('hidden');
-                modal.classList.add('flex');
+                const m = document.getElementById('verify-code-modal');
+                m.classList.remove('hidden'); m.classList.add('flex');
                 sendVerificationCode();
             });
-
-            document.getElementById('close-verify-code-modal').addEventListener('click', () => {
-                const modal = document.getElementById('verify-code-modal');
-                modal.classList.add('hidden');
-                modal.classList.remove('flex');
-            });
-
-            document.getElementById('verify-code-resend-btn').addEventListener('click', () => sendVerificationCode());
-
+            document.getElementById('close-verify-code-modal').addEventListener('click', () => { const m = document.getElementById('verify-code-modal'); m.classList.add('hidden'); m.classList.remove('flex'); });
+            document.getElementById('verify-code-resend-btn').addEventListener('click', sendVerificationCode);
             document.getElementById('verify-code-continue-btn').addEventListener('click', () => {
                 if (pwState.lockedUntil > Date.now()) return;
                 const entered = document.getElementById('verify-code-input').value.trim();
                 const errBox = document.getElementById('verify-code-error');
-
                 if (entered !== pwState.code) {
                     pwState.attemptsLeft = Math.max(0, pwState.attemptsLeft - 1);
-                    if (pwState.attemptsLeft === 0) {
-                        pwState.lockedUntil = Date.now() + 5 * 60 * 1000;
-                        startLockoutCountdown();
-                    } else {
-                        errBox.textContent = `Codigo incorrecto. Intentos restantes: ${pwState.attemptsLeft}`;
-                        errBox.classList.remove('hidden');
-                    }
+                    if (pwState.attemptsLeft === 0) { pwState.lockedUntil = Date.now() + 5 * 60 * 1000; startLockoutCountdown(); }
+                    else { errBox.textContent = `Codigo incorrecto. Intentos restantes: ${pwState.attemptsLeft}`; errBox.classList.remove('hidden'); }
                     return;
                 }
-
-                const vModal = document.getElementById('verify-code-modal');
-                vModal.classList.add('hidden');
-                vModal.classList.remove('flex');
-
-                document.getElementById('new-pw-input').value = '';
-                document.getElementById('confirm-pw-input').value = '';
-                document.getElementById('set-pw-error').classList.add('hidden');
-                const pwModal = document.getElementById('set-password-modal');
-                pwModal.classList.remove('hidden');
-                pwModal.classList.add('flex');
-                lucide.createIcons({ nodes: [pwModal] });
+                const v = document.getElementById('verify-code-modal'); v.classList.add('hidden'); v.classList.remove('flex');
+                const p = document.getElementById('set-password-modal'); p.classList.remove('hidden'); p.classList.add('flex');
             });
 
-            document.querySelectorAll('[data-toggle-pw]').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    const input = document.getElementById(btn.dataset.togglePw);
-                    const icon = btn.querySelector('i');
-                    if (input.type === 'password') {
-                        input.type = 'text';
-                        icon.setAttribute('data-lucide', 'eye-off');
-                    } else {
-                        input.type = 'password';
-                        icon.setAttribute('data-lucide', 'eye');
-                    }
-                    lucide.createIcons({ nodes: [btn] });
-                });
-            });
-
-            document.getElementById('close-set-password-modal').addEventListener('click', () => {
-                const modal = document.getElementById('set-password-modal');
-                modal.classList.add('hidden');
-                modal.classList.remove('flex');
-            });
-
+            document.querySelectorAll('[data-toggle-pw]').forEach(btn => btn.addEventListener('click', () => {
+                const input = document.getElementById(btn.dataset.togglePw);
+                input.type = input.type === 'password' ? 'text' : 'password';
+            }));
+            document.getElementById('close-set-password-modal').addEventListener('click', () => { const m = document.getElementById('set-password-modal'); m.classList.add('hidden'); m.classList.remove('flex'); });
             document.getElementById('set-pw-continue-btn').addEventListener('click', () => {
                 const p1 = document.getElementById('new-pw-input').value;
                 const p2 = document.getElementById('confirm-pw-input').value;
                 const err = document.getElementById('set-pw-error');
-
-                if (p1.length < 6) {
-                    err.textContent = 'La contraseña debe tener al menos 6 caracteres.';
-                    err.classList.remove('hidden');
-                    return;
-                }
-                if (p1 !== p2) {
-                    err.textContent = 'Las contraseñas no coinciden.';
-                    err.classList.remove('hidden');
-                    return;
-                }
-
+                if (p1.length < 6) { err.textContent = 'La contraseña debe tener al menos 6 caracteres.'; err.classList.remove('hidden'); return; }
+                if (p1 !== p2) { err.textContent = 'Las contraseñas no coinciden.'; err.classList.remove('hidden'); return; }
                 saveSecurityData(state.user.uid, { hasPassword: true, passwordHash: btoa(p1) });
-                const pwModal = document.getElementById('set-password-modal');
-                pwModal.classList.add('hidden');
-                pwModal.classList.remove('flex');
-
-                const okModal = document.getElementById('password-changed-modal');
-                okModal.classList.remove('hidden');
-                okModal.classList.add('flex');
-                lucide.createIcons({ nodes: [okModal] });
+                const p = document.getElementById('set-password-modal'); p.classList.add('hidden'); p.classList.remove('flex');
+                const ok = document.getElementById('password-changed-modal'); ok.classList.remove('hidden'); ok.classList.add('flex');
             });
+            document.getElementById('pw-changed-continue-btn').addEventListener('click', () => { const ok = document.getElementById('password-changed-modal'); ok.classList.add('hidden'); ok.classList.remove('flex'); switchSettingsTab('security'); });
 
-            document.getElementById('pw-changed-continue-btn').addEventListener('click', () => {
-                const okModal = document.getElementById('password-changed-modal');
-                okModal.classList.add('hidden');
-                okModal.classList.remove('flex');
-                switchSettingsTab('security');
-            });
-
-            // Complementos
+            // Catálogo y conexión de complementos
             document.getElementById('open-plugins-catalog-btn').addEventListener('click', () => {
-                const modal = document.getElementById('plugins-catalog-modal');
+                activePluginCategory = 'Todos';
                 const search = document.getElementById('plugins-search-input');
                 search.value = '';
                 renderPluginsCatalog('');
-                modal.classList.remove('hidden');
-                modal.classList.add('flex');
+                const modal = document.getElementById('plugins-catalog-modal');
+                modal.classList.remove('hidden'); modal.classList.add('flex');
                 setTimeout(() => search.focus(), 50);
             });
+            document.getElementById('close-plugins-catalog-modal').addEventListener('click', () => { const m = document.getElementById('plugins-catalog-modal'); m.classList.add('hidden'); m.classList.remove('flex'); });
+            document.getElementById('plugins-search-input').addEventListener('input', (e) => renderPluginsCatalog(e.target.value));
 
-            document.getElementById('close-plugins-catalog-modal').addEventListener('click', () => {
-                const modal = document.getElementById('plugins-catalog-modal');
-                modal.classList.add('hidden');
-                modal.classList.remove('flex');
+            document.getElementById('plugin-connect-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                if (!state.user || !pendingConnectPluginId) return;
+                const map = getConnectedPluginsMap(state.user.uid);
+                map[pendingConnectPluginId] = {
+                    account: document.getElementById('plugin-account-input').value.trim(),
+                    token: document.getElementById('plugin-token-input').value.trim(),
+                    allowAi: document.getElementById('plugin-allow-ai-input').checked,
+                    updatedAt: Date.now()
+                };
+                saveConnectedPluginsMap(state.user.uid, map);
+                const m = document.getElementById('plugin-connect-modal'); m.classList.add('hidden'); m.classList.remove('flex');
+                renderConnectedPlugins();
+                renderPluginsCatalog(document.getElementById('plugins-search-input').value);
+                showToast('Cuenta vinculada al complemento.', 'success');
             });
 
-            document.getElementById('plugins-catalog-modal').addEventListener('click', (e) => {
-                if (e.target.id === 'plugins-catalog-modal') {
-                    e.currentTarget.classList.add('hidden');
-                    e.currentTarget.classList.remove('flex');
-                }
+            document.getElementById('plugin-disconnect-btn').addEventListener('click', () => {
+                if (!state.user || !pendingConnectPluginId) return;
+                const map = getConnectedPluginsMap(state.user.uid);
+                delete map[pendingConnectPluginId];
+                saveConnectedPluginsMap(state.user.uid, map);
+                const m = document.getElementById('plugin-connect-modal'); m.classList.add('hidden'); m.classList.remove('flex');
+                renderConnectedPlugins();
+                renderPluginsCatalog(document.getElementById('plugins-search-input').value);
+                showToast('Complemento desconectado.', 'info');
             });
 
-            document.getElementById('plugins-search-input').addEventListener('input', (e) => {
-                renderPluginsCatalog(e.target.value);
+            document.getElementById('close-plugin-connect-modal').addEventListener('click', () => {
+                const m = document.getElementById('plugin-connect-modal'); m.classList.add('hidden'); m.classList.remove('flex');
             });
         }
 
         window.addEventListener('DOMContentLoaded', () => {
             lucide.createIcons();
             initEventListeners();
-
-            const savedFallback = localStorage.getItem(LOCAL_SESSION_KEY);
-            if (savedFallback) {
-                try {
-                    state.user = JSON.parse(savedFallback);
-                    renderUserHeader();
-                    subscribeToUserChats(state.user.uid);
-                } catch (_) {
-                    localStorage.removeItem(LOCAL_SESSION_KEY);
-                    renderUserHeader();
-                }
+            const saved = localStorage.getItem(LOCAL_SESSION_KEY);
+            if (saved) {
+                try { state.user = JSON.parse(saved); renderUserHeader(); subscribeToUserChats(state.user.uid); }
+                catch (_) { localStorage.removeItem(LOCAL_SESSION_KEY); renderUserHeader(); }
             } else {
                 renderUserHeader();
             }
