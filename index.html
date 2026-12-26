@@ -1,25 +1,27 @@
 <!DOCTYPE html>
 <html lang="es" class="dark">
 <head>
-    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Marceloto KRL • IA Pro Max Ilimitada</title>
-        <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://w3.org' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✨</text></svg>">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✨</text></svg>">
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    
+
     <!-- Google Fonts: Inter & JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-    
+
     <!-- Marked.js para renderizado de Markdown -->
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-    
+
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- EmailJS SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 
     <script>
         tailwind.config = {
@@ -218,7 +220,7 @@
 
     <!-- ÁREA PRINCIPAL -->
     <main class="flex-1 flex flex-col h-full relative min-w-0 bg-brand-950">
-        
+
         <!-- Header Superior -->
         <header class="h-14 px-4 sm:px-6 flex items-center justify-between border-b border-zinc-800/50 bg-brand-950/80 backdrop-blur-md z-20 shrink-0">
             <div class="flex items-center gap-3">
@@ -245,18 +247,18 @@
 
         <!-- CONTENEDOR CENTRAL DE CHAT / PANTALLA DE BIENVENIDA -->
         <div id="messages-viewport" class="flex-1 overflow-y-auto px-4 sm:px-6 scroll-smooth flex flex-col">
-            
+
             <!-- Pantalla de Inicio Limpia y Centrada -->
             <div id="welcome-screen" class="my-auto max-w-2xl w-full mx-auto text-center py-8 px-2 animate-fade-in">
                 <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 text-xs font-medium text-zinc-300 mb-6 shadow-inner">
                     <span class="w-2 h-2 rounded-full bg-indigo-500"></span>
                     <span>Marceloto KRL • Inteligencia Artificial 100% Gratuita</span>
                 </div>
-                
+
                 <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-white mb-4 leading-tight">
                     ¿Por dónde empezamos?
                 </h1>
-                
+
                 <p class="text-zinc-400 text-sm sm:text-base max-w-lg mx-auto mb-8">
                     Pregúntame lo que quieras sin límites de mensajes. Sube hasta 10 fotos, 10 videos (máx. 10 min) o cualquier documento para analizarlo juntos.
                 </p>
@@ -285,7 +287,7 @@
         <!-- ÁREA INFERIOR: PREVISUALIZACIONES + BARRA DE ENTRADA -->
         <div class="px-3 sm:px-6 pb-4 pt-2 bg-gradient-to-t from-brand-950 via-brand-950 to-transparent shrink-0 z-20">
             <div class="max-w-3xl mx-auto relative">
-                
+
                 <!-- Menú Flotante del Botón '+' -->
                 <div id="plus-menu" class="hidden absolute bottom-full left-0 mb-2.5 w-60 rounded-2xl bg-brand-850 border border-zinc-700/80 shadow-2xl shadow-black/80 p-1.5 z-30 animate-slide-up">
                     <button type="button" id="trigger-file-upload" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-zinc-800 text-left text-sm font-medium text-zinc-100 transition-colors">
@@ -304,7 +306,7 @@
 
                 <!-- Contenedor Principal de la Barra de Entrada -->
                 <div class="rounded-3xl bg-brand-900 border border-zinc-800 focus-within:border-zinc-600 shadow-xl shadow-black/40 transition-all">
-                    
+
                     <!-- Bandeja de Previsualizaciones de Archivos Adjuntos -->
                     <div id="attachments-preview" class="hidden px-4 pt-3.5 pb-1 flex flex-wrap gap-2.5 border-b border-zinc-800/60"></div>
 
@@ -470,212 +472,234 @@
         </div>
     </div>
 
-<!-- MODAL PRINCIPAL DE CONFIGURACIÓN (Cuenta y Seguridad) -->
-<div id="settings-modal" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fade-in">
-    <div class="relative w-full max-w-3xl h-[520px] max-h-[90vh] rounded-3xl bg-brand-900 border border-zinc-800 shadow-2xl flex flex-col sm:flex-row overflow-hidden animate-slide-up">
-        <!-- Botón cerrar -->
-        <button type="button" id="close-settings-modal" class="absolute top-4 right-4 z-10 p-2 rounded-full text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors">
-            <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-
-        <!-- Barra lateral izquierda -->
-        <div class="w-full sm:w-56 bg-zinc-950/70 border-b sm:border-b-0 sm:border-r border-zinc-800 p-4 flex sm:flex-col gap-1.5 shrink-0">
-            <div class="hidden sm:block text-xs font-semibold text-zinc-500 uppercase tracking-wider px-3 mb-2">Configuración</div>
-            <button type="button" id="settings-tab-account" class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-medium bg-zinc-800 text-white transition-all text-left">
-                <i data-lucide="user" class="w-4 h-4 text-indigo-400"></i>
-                <span>Cuenta</span>
+    <!-- MODAL PRINCIPAL DE CONFIGURACIÓN (Cuenta, Seguridad y Complementos) -->
+    <div id="settings-modal" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fade-in">
+        <div class="relative w-full max-w-3xl h-[540px] max-h-[90vh] rounded-3xl bg-brand-900 border border-zinc-800 shadow-2xl flex flex-col sm:flex-row overflow-hidden animate-slide-up">
+            <!-- Botón cerrar -->
+            <button type="button" id="close-settings-modal" class="absolute top-4 right-4 z-10 p-2 rounded-full text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors">
+                <i data-lucide="x" class="w-5 h-5"></i>
             </button>
-            <button type="button" id="settings-tab-security" class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-medium text-zinc-400 hover:text-white hover:bg-zinc-800/50 transition-all text-left">
-                <i data-lucide="shield-check" class="w-4 h-4"></i>
-                <span>Seguridad</span>
-            </button>
-       <button type="button" id="settings-tab-plugins" class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-medium text-zinc-400 hover:text-white hover:bg-zinc-800/50 transition-all text-left">
-    <i data-lucide="puzzle" class="w-4 h-4"></i>
-    <span>Complementos</span>
-</button>
-        </div>
-        <div id="settings-panel-plugins" class="hidden space-y-6">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div>
-                        <h2 class="text-2xl font-bold text-white">Complementos</h2>
-                        <p class="text-sm text-zinc-400 mt-1">Administra tus complementos, cuentas conectadas y permisos</p>
-                    </div>
-                    <button type="button" id="open-plugins-catalog-btn" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white transition-colors shrink-0">
-                        Explorar catalogo
-                    </button>
-                </div>
 
-                <div>
-                    <h3 class="text-xs font-semibold text-zinc-500 uppercase tracking-wider mb-3">Conectados</h3>
-                    <div id="connected-plugins-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
-                </div>
+            <!-- Barra lateral izquierda -->
+            <div class="w-full sm:w-56 bg-zinc-950/70 border-b sm:border-b-0 sm:border-r border-zinc-800 p-4 flex sm:flex-col gap-1.5 shrink-0 overflow-x-auto">
+                <div class="hidden sm:block text-xs font-semibold text-zinc-500 uppercase tracking-wider px-3 mb-2">Configuración</div>
+                <button type="button" id="settings-tab-account" class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-medium bg-zinc-800 text-white transition-all text-left shrink-0">
+                    <i data-lucide="user" class="w-4 h-4 text-indigo-400"></i>
+                    <span>Cuenta</span>
+                </button>
+                <button type="button" id="settings-tab-security" class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-medium text-zinc-400 hover:text-white hover:bg-zinc-800/50 transition-all text-left shrink-0">
+                    <i data-lucide="shield-check" class="w-4 h-4"></i>
+                    <span>Seguridad</span>
+                </button>
+                <button type="button" id="settings-tab-plugins" class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-medium text-zinc-400 hover:text-white hover:bg-zinc-800/50 transition-all text-left shrink-0">
+                    <i data-lucide="puzzle" class="w-4 h-4"></i>
+                    <span>Complementos</span>
+                </button>
             </div>
-        </div>
-    </div>
-</div>
-        <!-- Contenido derecho -->
-        <div class="flex-1 overflow-y-auto p-6 sm:p-8">
-            <!-- PANEL: CUENTA -->
-            <div id="settings-panel-account" class="space-y-6">
-                <div>
-                    <h2 class="text-2xl font-bold text-white">Cuenta</h2>
-                    <p class="text-sm text-zinc-400 mt-1">Revisa los detalles de tu cuenta</p>
-                </div>
 
-                <div>
-                    <h3 class="text-xs font-semibold text-zinc-500 uppercase tracking-wider mb-3">Detalles</h3>
-                    <div class="divide-y divide-zinc-800/80 border border-zinc-800/80 rounded-2xl bg-zinc-950/40 px-4">
-                        <!-- Fila Nombre -->
-                        <div class="py-4 flex items-center justify-between gap-4">
-                            <div class="min-w-0">
-                                <div class="text-sm font-medium text-white">Nombre</div>
-                                <div class="text-xs text-zinc-400 mt-0.5">El nombre asociado a tu cuenta</div>
-                            </div>
-                            <div class="flex items-center gap-2 shrink-0">
-                                <span id="settings-name-display" class="text-sm text-zinc-200 max-w-[160px] truncate"></span>
-                                <input id="settings-name-input" type="text" class="hidden w-40 px-2.5 py-1 rounded-lg bg-zinc-900 border border-indigo-500 text-sm text-white focus:outline-none">
-                                <button type="button" id="settings-edit-name-btn" class="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors" title="Cambiar nombre">
-                                    <i data-lucide="pencil" class="w-4 h-4"></i>
-                                </button>
-                                <button type="button" id="settings-save-name-btn" class="hidden px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white">Guardar</button>
-                            </div>
-                        </div>
+            <!-- Contenido derecho -->
+            <div class="flex-1 overflow-y-auto p-6 sm:p-8">
+                <!-- PANEL: CUENTA -->
+                <div id="settings-panel-account" class="space-y-6">
+                    <div>
+                        <h2 class="text-2xl font-bold text-white">Cuenta</h2>
+                        <p class="text-sm text-zinc-400 mt-1">Revisa los detalles de tu cuenta</p>
+                    </div>
 
-                        <!-- Fila Correo electrónico -->
-                        <div class="py-4 flex items-center justify-between gap-4">
-                            <div class="min-w-0">
-                                <div class="text-sm font-medium text-white">Correo electronico</div>
-                                <div class="text-xs text-zinc-400 mt-0.5">La direccion de correo electronico vinculada a tu cuenta</div>
+                    <div>
+                        <h3 class="text-xs font-semibold text-zinc-500 uppercase tracking-wider mb-3">Detalles</h3>
+                        <div class="divide-y divide-zinc-800/80 border border-zinc-800/80 rounded-2xl bg-zinc-950/40 px-4">
+                            <!-- Fila Nombre -->
+                            <div class="py-4 flex items-center justify-between gap-4">
+                                <div class="min-w-0">
+                                    <div class="text-sm font-medium text-white">Nombre</div>
+                                    <div class="text-xs text-zinc-400 mt-0.5">El nombre asociado a tu cuenta</div>
+                                </div>
+                                <div class="flex items-center gap-2 shrink-0">
+                                    <span id="settings-name-display" class="text-sm text-zinc-200 max-w-[160px] truncate"></span>
+                                    <input id="settings-name-input" type="text" class="hidden w-40 px-2.5 py-1 rounded-lg bg-zinc-900 border border-indigo-500 text-sm text-white focus:outline-none">
+                                    <button type="button" id="settings-edit-name-btn" class="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors" title="Cambiar nombre">
+                                        <i data-lucide="pencil" class="w-4 h-4"></i>
+                                    </button>
+                                    <button type="button" id="settings-save-name-btn" class="hidden px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white">Guardar</button>
+                                </div>
                             </div>
-                            <div class="flex items-center gap-2 shrink-0">
-                                <span id="settings-email-display" class="text-sm text-zinc-200 max-w-[180px] truncate"></span>
-                                <button type="button" id="settings-edit-email-btn" class="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors" title="Cambiar correo">
-                                    <i data-lucide="pencil" class="w-4 h-4"></i>
-                                </button>
+
+                            <!-- Fila Correo electrónico -->
+                            <div class="py-4 flex items-center justify-between gap-4">
+                                <div class="min-w-0">
+                                    <div class="text-sm font-medium text-white">Correo electronico</div>
+                                    <div class="text-xs text-zinc-400 mt-0.5">La direccion de correo electronico vinculada a tu cuenta</div>
+                                </div>
+                                <div class="flex items-center gap-2 shrink-0">
+                                    <span id="settings-email-display" class="text-sm text-zinc-200 max-w-[180px] truncate"></span>
+                                    <button type="button" id="settings-edit-email-btn" class="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors" title="Cambiar correo">
+                                        <i data-lucide="pencil" class="w-4 h-4"></i>
+                                    </button>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
-            </div>
 
-            <!-- PANEL: SEGURIDAD -->
-            <div id="settings-panel-security" class="hidden space-y-6">
-                <div>
-                    <h2 class="text-2xl font-bold text-white">Seguridad</h2>
-                    <p class="text-sm text-zinc-400 mt-1">Como inicias sesion</p>
+                <!-- PANEL: SEGURIDAD -->
+                <div id="settings-panel-security" class="hidden space-y-6">
+                    <div>
+                        <h2 class="text-2xl font-bold text-white">Seguridad</h2>
+                        <p class="text-sm text-zinc-400 mt-1">Como inicias sesion</p>
+                    </div>
+
+                    <div class="border border-zinc-800/80 rounded-2xl bg-zinc-950/40 p-4 flex items-center justify-between gap-4">
+                        <div>
+                            <div class="text-sm font-medium text-white">Contraseña</div>
+                            <div class="text-xs text-zinc-400 mt-0.5">Administra la contraseña que usas para iniciar sesion</div>
+                        </div>
+                        <button type="button" id="security-password-action-btn" class="px-4 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white transition-colors">
+                            Agregar
+                        </button>
+                    </div>
                 </div>
 
-                <div class="border border-zinc-800/80 rounded-2xl bg-zinc-950/40 p-4 flex items-center justify-between gap-4">
-                    <div>
-                        <div class="text-sm font-medium text-white">Contraseña</div>
-                        <div class="text-xs text-zinc-400 mt-0.5">Administra la contraseña que usas para iniciar sesion</div>
+                <!-- PANEL: COMPLEMENTOS -->
+                <div id="settings-panel-plugins" class="hidden space-y-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pr-8">
+                        <div>
+                            <h2 class="text-2xl font-bold text-white">Complementos</h2>
+                            <p class="text-sm text-zinc-400 mt-1">Administra tus complementos, cuentas conectadas y permisos</p>
+                        </div>
+                        <button type="button" id="open-plugins-catalog-btn" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white transition-colors shrink-0">
+                            Explorar catalogo
+                        </button>
                     </div>
-                    <button type="button" id="security-password-action-btn" class="px-4 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white transition-colors">
-                        Agregar
+
+                    <div>
+                        <h3 class="text-xs font-semibold text-zinc-500 uppercase tracking-wider mb-3">Conectados</h3>
+                        <div id="connected-plugins-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: "Primero agrega tu contraseña" -->
+    <div id="need-password-modal" class="fixed inset-0 z-[80] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fade-in">
+        <div class="w-full max-w-sm rounded-3xl bg-brand-900 border border-zinc-800 shadow-2xl p-6 animate-slide-up text-center">
+            <div class="w-11 h-11 rounded-2xl bg-amber-500/15 text-amber-400 flex items-center justify-center mx-auto mb-3">
+                <i data-lucide="lock" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white">Primero agrega tu contraseña</h3>
+            <p class="text-xs text-zinc-400 mt-1.5">Para modificar tu correo electrónico primero necesitas tener una contraseña configurada.</p>
+            <div class="grid grid-cols-2 gap-2.5 mt-6">
+                <button type="button" id="need-pw-cancel-btn" class="py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-semibold text-zinc-200 transition-colors">
+                    Cancelar
+                </button>
+                <button type="button" id="need-pw-go-security-btn" class="py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white transition-colors">
+                    Ir a seguridad
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Verificación de código ("Busca en tu bandeja de entrada") -->
+    <div id="verify-code-modal" class="fixed inset-0 z-[85] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fade-in">
+        <div class="relative w-full max-w-md rounded-3xl bg-brand-900 border border-zinc-800 shadow-2xl p-6 sm:p-8 animate-slide-up">
+            <button type="button" id="close-verify-code-modal" class="absolute top-4 right-4 p-2 rounded-full text-zinc-400 hover:text-white hover:bg-zinc-800">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <h3 class="text-xl font-bold text-white">Busca en tu bandeja de entrada</h3>
+            <p class="text-sm text-zinc-400 mt-2">
+                Ingresa el código de verificación que acabamos de enviar a <span id="verify-code-email" class="text-zinc-200 font-medium"></span>
+            </p>
+
+            <input id="verify-code-input" type="text" maxlength="6" placeholder="Código de 6 dígitos" class="w-full mt-5 px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-800 text-center text-lg tracking-[0.3em] font-mono text-white placeholder-zinc-600 focus:outline-none focus:border-indigo-500">
+
+            <div id="verify-code-error" class="hidden mt-2.5 text-xs text-red-400 text-center font-medium"></div>
+
+            <button type="button" id="verify-code-continue-btn" class="w-full mt-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:bg-zinc-800 disabled:text-zinc-500 text-white font-semibold text-sm transition-colors">
+                Continuar
+            </button>
+
+            <button type="button" id="verify-code-resend-btn" class="w-full mt-3 py-2 text-xs font-medium text-indigo-400 hover:text-indigo-300 transition-colors">
+                Reenviar el correo electronico
+            </button>
+        </div>
+    </div>
+
+    <!-- MODAL: "Agrega tu contraseña" -->
+    <div id="set-password-modal" class="fixed inset-0 z-[85] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fade-in">
+        <div class="relative w-full max-w-md rounded-3xl bg-brand-900 border border-zinc-800 shadow-2xl p-6 sm:p-8 animate-slide-up">
+            <button type="button" id="close-set-password-modal" class="absolute top-4 right-4 p-2 rounded-full text-zinc-400 hover:text-white hover:bg-zinc-800">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <h3 class="text-xl font-bold text-white">Agrega tu contraseña</h3>
+            <p class="text-sm text-zinc-400 mt-1.5">Ingresa una nueva contraseña abajo para cambiar la actual</p>
+
+            <div class="space-y-3.5 mt-5">
+                <div class="relative">
+                    <input id="new-pw-input" type="password" placeholder="Nueva contraseña" class="w-full pl-4 pr-11 py-3 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-indigo-500">
+                    <button type="button" data-toggle-pw="new-pw-input" class="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-white">
+                        <i data-lucide="eye" class="w-4 h-4"></i>
+                    </button>
+                </div>
+                <div class="relative">
+                    <input id="confirm-pw-input" type="password" placeholder="Vuelve a escribir la contraseña" class="w-full pl-4 pr-11 py-3 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-indigo-500">
+                    <button type="button" data-toggle-pw="confirm-pw-input" class="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-white">
+                        <i data-lucide="eye" class="w-4 h-4"></i>
                     </button>
                 </div>
             </div>
-        </div>
-    </div>
-</div>
 
-<!-- MODAL: "Primero agrega tu contraseña" -->
-<div id="need-password-modal" class="fixed inset-0 z-[80] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fade-in">
-    <div class="w-full max-w-sm rounded-3xl bg-brand-900 border border-zinc-800 shadow-2xl p-6 animate-slide-up text-center">
-        <div class="w-11 h-11 rounded-2xl bg-amber-500/15 text-amber-400 flex items-center justify-center mx-auto mb-3">
-            <i data-lucide="lock" class="w-5 h-5"></i>
-        </div>
-        <h3 class="text-lg font-bold text-white">Primero agrega tu contraseña</h3>
-        <p class="text-xs text-zinc-400 mt-1.5">Para modificar tu correo electrónico primero necesitas tener una contraseña configurada.</p>
-        <div class="grid grid-cols-2 gap-2.5 mt-6">
-            <button type="button" id="need-pw-cancel-btn" class="py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-semibold text-zinc-200 transition-colors">
-                Cancelar
-            </button>
-            <button type="button" id="need-pw-go-security-btn" class="py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white transition-colors">
-                Ir a seguridad
+            <div id="set-pw-error" class="hidden mt-2.5 text-xs text-red-400 font-medium"></div>
+
+            <button type="button" id="set-pw-continue-btn" class="w-full mt-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm transition-colors">
+                Continuar
             </button>
         </div>
     </div>
-</div>
 
-<!-- MODAL: Verificación de código ("Busca en tu bandeja de entrada") -->
-<div id="verify-code-modal" class="fixed inset-0 z-[85] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fade-in">
-    <div class="relative w-full max-w-md rounded-3xl bg-brand-900 border border-zinc-800 shadow-2xl p-6 sm:p-8 animate-slide-up">
-        <button type="button" id="close-verify-code-modal" class="absolute top-4 right-4 p-2 rounded-full text-zinc-400 hover:text-white hover:bg-zinc-800">
-            <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-        <h3 class="text-xl font-bold text-white">Busca en tu bandeja de entrada</h3>
-        <p class="text-sm text-zinc-400 mt-2">
-            Ingresa el código de verificación que acabamos de enviar a <span id="verify-code-email" class="text-zinc-200 font-medium"></span>
-        </p>
-
-        <input id="verify-code-input" type="text" maxlength="6" placeholder="Código de 6 dígitos" class="w-full mt-5 px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-800 text-center text-lg tracking-[0.3em] font-mono text-white placeholder-zinc-600 focus:outline-none focus:border-indigo-500">
-
-        <div id="verify-code-error" class="hidden mt-2.5 text-xs text-red-400 text-center font-medium"></div>
-
-        <button type="button" id="verify-code-continue-btn" class="w-full mt-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:bg-zinc-800 disabled:text-zinc-500 text-white font-semibold text-sm transition-colors">
-            Continuar
-        </button>
-
-        <button type="button" id="verify-code-resend-btn" class="w-full mt-3 py-2 text-xs font-medium text-indigo-400 hover:text-indigo-300 transition-colors">
-            Reenviar el correo electronico
-        </button>
-    </div>
-</div>
-
-<!-- MODAL: "Agrega tu contraseña" -->
-<div id="set-password-modal" class="fixed inset-0 z-[85] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fade-in">
-    <div class="relative w-full max-w-md rounded-3xl bg-brand-900 border border-zinc-800 shadow-2xl p-6 sm:p-8 animate-slide-up">
-        <button type="button" id="close-set-password-modal" class="absolute top-4 right-4 p-2 rounded-full text-zinc-400 hover:text-white hover:bg-zinc-800">
-            <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-        <h3 class="text-xl font-bold text-white">Agrega tu contraseña</h3>
-        <p class="text-sm text-zinc-400 mt-1.5">Ingresa una nueva contraseña abajo para cambiar la actual</p>
-
-        <div class="space-y-3.5 mt-5">
-            <div class="relative">
-                <input id="new-pw-input" type="password" placeholder="Nueva contraseña" class="w-full pl-4 pr-11 py-3 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-indigo-500">
-                <button type="button" data-toggle-pw="new-pw-input" class="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-white">
-                    <i data-lucide="eye" class="w-4 h-4"></i>
-                </button>
+    <!-- MODAL: "Cambiaste tu contraseña" -->
+    <div id="password-changed-modal" class="fixed inset-0 z-[90] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fade-in">
+        <div class="w-full max-w-sm rounded-3xl bg-brand-900 border border-zinc-800 shadow-2xl p-6 text-center animate-slide-up">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center mx-auto mb-3">
+                <i data-lucide="check-circle-2" class="w-6 h-6"></i>
             </div>
-            <div class="relative">
-                <input id="confirm-pw-input" type="password" placeholder="Vuelve a escribir la contraseña" class="w-full pl-4 pr-11 py-3 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-indigo-500">
-                <button type="button" data-toggle-pw="confirm-pw-input" class="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-white">
-                    <i data-lucide="eye" class="w-4 h-4"></i>
-                </button>
+            <h3 class="text-lg font-bold text-white">Cambiaste tu contraseña</h3>
+            <button type="button" id="pw-changed-continue-btn" class="w-full mt-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm transition-colors">
+                Continuar
+            </button>
+        </div>
+    </div>
+
+    <!-- MODAL: CATÁLOGO DE COMPLEMENTOS (Estilo ChatGPT) -->
+    <div id="plugins-catalog-modal" class="fixed inset-0 z-[92] hidden items-center justify-center p-4 bg-black/85 backdrop-blur-sm animate-fade-in">
+        <div class="relative w-full max-w-4xl h-[600px] max-h-[90vh] rounded-3xl bg-[#0e0e10] border border-zinc-800 shadow-2xl flex flex-col overflow-hidden animate-slide-up">
+            <!-- Header del catálogo -->
+            <div class="px-6 py-4 border-b border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shrink-0">
+                <h2 class="text-xl font-bold text-white">Complementos</h2>
+                <div class="flex items-center gap-2.5 w-full sm:w-auto">
+                    <div class="relative flex-1 sm:w-72">
+                        <i data-lucide="search" class="w-4 h-4 text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                        <input id="plugins-search-input" type="text" placeholder="Buscar complementos..." class="w-full pl-9 pr-3 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-indigo-500">
+                    </div>
+                    <button type="button" id="close-plugins-catalog-modal" class="p-2 rounded-full text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors shrink-0">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
             </div>
+
+            <!-- Lista en 2 columnas -->
+            <div id="plugins-catalog-body" class="flex-1 overflow-y-auto p-6 space-y-6"></div>
         </div>
-
-        <div id="set-pw-error" class="hidden mt-2.5 text-xs text-red-400 font-medium"></div>
-
-        <button type="button" id="set-pw-continue-btn" class="w-full mt-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm transition-colors">
-            Continuar
-        </button>
     </div>
-</div>
 
-<!-- MODAL: "Cambiaste tu contraseña" -->
-<div id="password-changed-modal" class="fixed inset-0 z-[90] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fade-in">
-    <div class="w-full max-w-sm rounded-3xl bg-brand-900 border border-zinc-800 shadow-2xl p-6 text-center animate-slide-up">
-        <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center mx-auto mb-3">
-            <i data-lucide="check-circle-2" class="w-6 h-6"></i>
-        </div>
-        <h3 class="text-lg font-bold text-white">Cambiaste tu contraseña</h3>
-        <button type="button" id="pw-changed-continue-btn" class="w-full mt-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm transition-colors">
-            Continuar
-        </button>
-    </div>
-</div>
-    
-    <!-- LÓGICA DE APLICACIÓN, FIREBASE AUTH/FIRESTORE Y GEMINI API -->
+    <!-- LÓGICA DE APLICACIÓN, GEMINI API, CONFIGURACIÓN Y COMPLEMENTOS -->
     <script type="module">
-                let app, auth, db;
+        let app, auth, db;
         let firebaseReady = false;
-
+        const appId = 'marceloto-krl';
 
         // ==========================================
-        // 2. ESTADO GLOBAL DE MARCELOTO KRL
+        // ESTADO GLOBAL
         // ==========================================
         const state = {
             user: null,
@@ -690,7 +714,7 @@
         };
 
         // ==========================================
-        // 3. REFERENCIAS DEL DOM
+        // REFERENCIAS DEL DOM
         // ==========================================
         const dom = {
             sidebar: document.getElementById('sidebar'),
@@ -736,8 +760,16 @@
         };
 
         // ==========================================
-        // 4. UTILIDADES DE UI Y NOTIFICACIONES
+        // UTILIDADES DE UI
         // ==========================================
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
         function showToast(message, type = 'info') {
             const toast = document.createElement('div');
             const colors = {
@@ -756,7 +788,7 @@
             toast.className = `pointer-events-auto flex items-start gap-2.5 p-3.5 rounded-2xl border shadow-2xl backdrop-blur-md text-xs sm:text-sm animate-slide-up ${colors[type] || colors.info}`;
             toast.innerHTML = `
                 <i data-lucide="${icons[type] || 'info'}" class="w-4 h-4 shrink-0 mt-0.5"></i>
-                <span class="flex-1 leading-snug">${message}</span>
+                <span class="flex-1 leading-snug">${escapeHtml(message)}</span>
             `;
             dom.toastContainer.appendChild(toast);
             lucide.createIcons({ nodes: [toast] });
@@ -792,8 +824,11 @@
         }
 
         // ==========================================
-        // 5. SISTEMA DE AUTENTICACIÓN REAL
+        // AUTENTICACIÓN
         // ==========================================
+        const LOCAL_SESSION_KEY = 'marceloto_krl_user_session';
+        const SAVED_GOOGLE_ACCOUNTS_KEY = 'marceloto_krl_saved_google_accounts';
+
         function openAuthModal(defaultTab = 'login') {
             setAuthTab(defaultTab);
             dom.authErrorBox.classList.add('hidden');
@@ -822,50 +857,42 @@
             }
         }
 
-        function showAuthError(msg) {
-            dom.authErrorBox.textContent = msg;
-            dom.authErrorBox.classList.remove('hidden');
-        }
-
         function renderUserHeader() {
-    if (!state.user) {
-        dom.headerUserArea.innerHTML = `
-            <button id="header-login-btn" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-white text-zinc-950 hover:bg-zinc-200 transition-all shadow-sm">
-                Iniciar sesión
-            </button>
-        `;
-        document.getElementById('header-login-btn').addEventListener('click', () => openAuthModal('login'));
-        return;
-    }
+            if (!state.user) {
+                dom.headerUserArea.innerHTML = `
+                    <button id="header-login-btn" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-white text-zinc-950 hover:bg-zinc-200 transition-all shadow-sm">
+                        Iniciar sesión
+                    </button>
+                `;
+                document.getElementById('header-login-btn').addEventListener('click', () => openAuthModal('login'));
+                return;
+            }
 
-    const name = state.user.displayName || state.user.email?.split('@')[0] || 'Usuario KRL';
-    const initial = name.charAt(0).toUpperCase();
-    const photo = state.user.photoURL;
+            const name = state.user.displayName || state.user.email?.split('@')[0] || 'Usuario KRL';
+            const initial = name.charAt(0).toUpperCase();
+            const photo = state.user.photoURL;
 
-    dom.headerUserArea.innerHTML = `
-        <div class="flex items-center gap-2">
-            <div class="flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-full bg-zinc-900 border border-zinc-800">
-                ${photo 
-                    ? `<img src="${photo}" alt="${name}" class="w-6 h-6 rounded-full object-cover" onerror="this.style.display='none'">`
-                    : `<div class="w-6 h-6 rounded-full bg-gradient-to-tr from-indigo-600 to-purple-500 text-white text-xs font-bold flex items-center justify-center">${initial}</div>`
-                }
-                <span class="text-xs font-medium text-zinc-200 max-w-[100px] sm:max-w-[140px] truncate">${escapeHtml(name)}</span>
-            </div>
-            <button id="open-settings-btn" class="p-2 rounded-full text-zinc-400 hover:text-white hover:bg-zinc-800/80 transition-colors" title="Configuración">
-                <i data-lucide="settings" class="w-4 h-4"></i>
-            </button>
-            <button id="logout-btn" class="p-2 rounded-full text-zinc-400 hover:text-red-400 hover:bg-zinc-800/80 transition-colors" title="Cerrar sesión">
-                <i data-lucide="log-out" class="w-4 h-4"></i>
-            </button>
-        </div>
-    `;
-    lucide.createIcons({ nodes: [dom.headerUserArea] });
-    document.getElementById('open-settings-btn').addEventListener('click', () => openSettingsModal('account'));
-    document.getElementById('logout-btn').addEventListener('click', handleLogout);
-}
-
-        const LOCAL_SESSION_KEY = 'marceloto_krl_user_session';
-        const SAVED_GOOGLE_ACCOUNTS_KEY = 'marceloto_krl_saved_google_accounts';
+            dom.headerUserArea.innerHTML = `
+                <div class="flex items-center gap-2">
+                    <div class="flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-full bg-zinc-900 border border-zinc-800">
+                        ${photo 
+                            ? `<img src="${photo}" alt="${escapeHtml(name)}" class="w-6 h-6 rounded-full object-cover" onerror="this.style.display='none'">`
+                            : `<div class="w-6 h-6 rounded-full bg-gradient-to-tr from-indigo-600 to-purple-500 text-white text-xs font-bold flex items-center justify-center">${escapeHtml(initial)}</div>`
+                        }
+                        <span class="text-xs font-medium text-zinc-200 max-w-[100px] sm:max-w-[140px] truncate">${escapeHtml(name)}</span>
+                    </div>
+                    <button id="open-settings-btn" class="p-2 rounded-full text-zinc-400 hover:text-white hover:bg-zinc-800/80 transition-colors" title="Configuración">
+                        <i data-lucide="settings" class="w-4 h-4"></i>
+                    </button>
+                    <button id="logout-btn" class="p-2 rounded-full text-zinc-400 hover:text-red-400 hover:bg-zinc-800/80 transition-colors" title="Cerrar sesión">
+                        <i data-lucide="log-out" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            `;
+            lucide.createIcons({ nodes: [dom.headerUserArea] });
+            document.getElementById('open-settings-btn').addEventListener('click', () => openSettingsModal('account'));
+            document.getElementById('logout-btn').addEventListener('click', handleLogout);
+        }
 
         function getSavedGoogleAccounts() {
             try {
@@ -936,13 +963,7 @@
         }
 
         async function activateFallbackAccount(profileData) {
-            let uid = 'krl_' + btoa(profileData.email || profileData.displayName || 'google_user').replace(/[^a-zA-Z0-9]/g, '').slice(0, 20);
-            if (firebaseReady && auth) {
-                try {
-                    const anonCred = await signInAnonymously(auth);
-                    if (anonCred?.user?.uid) uid = anonCred.user.uid;
-                } catch (_) {}
-            }
+            const uid = 'krl_' + btoa(profileData.email || profileData.displayName || 'google_user').replace(/[^a-zA-Z0-9]/g, '').slice(0, 20);
             const userObj = {
                 uid,
                 displayName: profileData.displayName || 'Usuario Google',
@@ -958,102 +979,29 @@
         }
 
         async function handleGoogleSignIn() {
-            dom.googleAuthBtn.disabled = true;
-            dom.authErrorBox.classList.add('hidden');
-            try {
-                if (firebaseReady && auth) {
-                    const provider = new GoogleAuthProvider();
-                    // Fuerza a Google a mostrar siempre el selector de cuentas
-                    provider.setCustomParameters({ prompt: 'select_account' });
-                    const result = await signInWithPopup(auth, provider);
-                    closeAuthModal();
-                    showToast(`¡Bienvenido, ${result.user.displayName || 'crack'}! Ya puedes chatear sin límites.`, 'success');
-                    dom.chatInput.focus();
-                    return;
-                }
-                openGoogleChooserModal();
-            } catch (err) {
-                if (err.code === 'auth/popup-closed-by-user') {
-                    showAuthError("Cerraste la ventana de Google antes de terminar.");
-                } else {
-                    openGoogleChooserModal();
-                }
-            } finally {
-                dom.googleAuthBtn.disabled = false;
-            }
+            openGoogleChooserModal();
         }
 
         async function handleEmailAuthSubmit(e) {
             e.preventDefault();
             const email = dom.authEmail.value.trim();
-            const password = dom.authPassword.value;
             const name = dom.authName.value.trim();
-
-            dom.authSubmitBtn.disabled = true;
-            dom.authErrorBox.classList.add('hidden');
-
-            try {
-                if (firebaseReady && auth) {
-                    if (state.authMode === 'register') {
-                        const cred = await createUserWithEmailAndPassword(auth, email, password);
-                        if (name) {
-                            await updateProfile(cred.user, { displayName: name });
-                        }
-                        state.user = auth.currentUser;
-                        renderUserHeader();
-                        closeAuthModal();
-                        showToast(`¡Cuenta creada! Bienvenido a Marceloto KRL, ${name || email.split('@')[0]}.`, 'success');
-                    } else {
-                        const cred = await signInWithEmailAndPassword(auth, email, password);
-                        closeAuthModal();
-                        showToast(`¡Hola de nuevo, ${cred.user.displayName || email.split('@')[0]}!`, 'success');
-                    }
-                    dom.authForm.reset();
-                    dom.chatInput.focus();
-                    return;
-                }
-                throw { code: 'auth/operation-not-allowed' };
-            } catch (err) {
-                if (err.code === 'auth/email-already-in-use') {
-                    showAuthError("Este correo ya está registrado. Cambia a 'Iniciar sesión'.");
-                } else if (err.code === 'auth/invalid-credential' || err.code === 'auth/wrong-password' || err.code === 'auth/user-not-found') {
-                    showAuthError("Correo o contraseña incorrectos.");
-                } else if (err.code === 'auth/weak-password') {
-                    showAuthError("La contraseña debe tener al menos 6 caracteres.");
-                } else if (err.code === 'auth/invalid-email') {
-                    showAuthError("El formato del correo electrónico no es válido.");
-                } else {
-                    const displayName = name || email.split('@')[0];
-                    await activateFallbackAccount({ displayName, email });
-                    closeAuthModal();
-                    dom.authForm.reset();
-                    showToast(`¡Sesión iniciada como ${displayName}! Ya puedes chatear sin límites.`, 'success');
-                    dom.chatInput.focus();
-                }
-            } finally {
-                dom.authSubmitBtn.disabled = false;
-            }
+            const displayName = name || email.split('@')[0];
+            await activateFallbackAccount({ displayName, email });
+            closeAuthModal();
+            dom.authForm.reset();
+            showToast(`¡Sesión iniciada como ${displayName}!`, 'success');
+            dom.chatInput.focus();
         }
 
         async function handleLogout() {
-            try {
-                if (state.unsubscribeChats) {
-                    state.unsubscribeChats();
-                    state.unsubscribeChats = null;
-                }
-                localStorage.removeItem(LOCAL_SESSION_KEY);
-                if (firebaseReady && auth) {
-                    await signOut(auth);
-                }
-                state.user = null;
-                state.chats = [];
-                startNewChat();
-                renderUserHeader();
-                renderChatHistorySidebar();
-                showToast("Has cerrado sesión correctamente.", "info");
-            } catch (err) {
-                showToast("Error al cerrar sesión.", "error");
-            }
+            localStorage.removeItem(LOCAL_SESSION_KEY);
+            state.user = null;
+            state.chats = [];
+            startNewChat();
+            renderUserHeader();
+            renderChatHistorySidebar();
+            showToast("Has cerrado sesión correctamente.", "info");
         }
 
         function requireAuthGuard(e) {
@@ -1070,24 +1018,21 @@
         }
 
         // ==========================================
-        // 6. VALIDACIÓN ESTRICTA DE ARCHIVOS ADJUNTOS
+        // ARCHIVOS ADJUNTOS
         // ==========================================
         function getVideoDuration(file) {
             return new Promise((resolve, reject) => {
                 const videoEl = document.createElement('video');
                 videoEl.preload = 'metadata';
                 const objectUrl = URL.createObjectURL(file);
-
                 videoEl.onloadedmetadata = () => {
                     URL.revokeObjectURL(objectUrl);
                     resolve(videoEl.duration);
                 };
-
                 videoEl.onerror = () => {
                     URL.revokeObjectURL(objectUrl);
                     reject(new Error("No se pudo leer la duración del video."));
                 };
-
                 videoEl.src = objectUrl;
             });
         }
@@ -1114,7 +1059,7 @@
 
                 if (isImage) {
                     if (currentPhotos >= 10) {
-                        showToast("Límite alcanzado: solo puedes subir un máximo de 10 fotos a la vez.", "warning");
+                        showToast("Límite alcanzado: máximo 10 fotos a la vez.", "warning");
                         continue;
                     }
                     try {
@@ -1125,24 +1070,22 @@
                             mimeType: file.type || 'image/jpeg',
                             category: 'image',
                             size: file.size,
-                            dataUrl: dataUrl,
+                            dataUrl,
                             base64: dataUrl.split(',')[1]
                         });
                         currentPhotos++;
-                    } catch (err) {
+                    } catch (_) {
                         showToast(`No se pudo cargar la foto "${file.name}".`, "error");
                     }
                 } else if (isVideo) {
                     if (currentVideos >= 10) {
-                        showToast("Límite alcanzado: solo puedes subir un máximo de 10 videos a la vez.", "warning");
+                        showToast("Límite alcanzado: máximo 10 videos a la vez.", "warning");
                         continue;
                     }
                     try {
                         const durationSec = await getVideoDuration(file);
                         if (durationSec > 600) {
-                            const mins = Math.floor(durationSec / 60);
-                            const secs = Math.round(durationSec % 60);
-                            showToast(`El video "${file.name}" dura ${mins}m ${secs}s. El máximo permitido es 10 minutos.`, "error");
+                            showToast(`El video "${file.name}" supera los 10 minutos.`, "error");
                             continue;
                         }
                         const previewUrl = URL.createObjectURL(file);
@@ -1158,11 +1101,11 @@
                             category: 'video',
                             size: file.size,
                             duration: Math.round(durationSec),
-                            previewUrl: previewUrl,
-                            base64: base64
+                            previewUrl,
+                            base64
                         });
                         currentVideos++;
-                    } catch (err) {
+                    } catch (_) {
                         showToast(`No se pudo validar el video "${file.name}".`, "error");
                     }
                 } else {
@@ -1174,10 +1117,10 @@
                             mimeType: file.type || 'application/octet-stream',
                             category: 'file',
                             size: file.size,
-                            dataUrl: dataUrl,
+                            dataUrl,
                             base64: file.size <= 15 * 1024 * 1024 ? dataUrl.split(',')[1] : null
                         });
-                    } catch (err) {
+                    } catch (_) {
                         showToast(`No se pudo adjuntar "${file.name}".`, "error");
                     }
                 }
@@ -1190,9 +1133,7 @@
 
         function removeAttachment(id) {
             const target = state.attachments.find(a => a.id === id);
-            if (target && target.previewUrl) {
-                URL.revokeObjectURL(target.previewUrl);
-            }
+            if (target && target.previewUrl) URL.revokeObjectURL(target.previewUrl);
             state.attachments = state.attachments.filter(a => a.id !== id);
             renderAttachmentsPreview();
             updateSendButtonState();
@@ -1216,7 +1157,7 @@
                 if (att.category === 'image') {
                     return `
                         <div class="relative group w-16 h-16 rounded-xl overflow-hidden border border-zinc-700 bg-zinc-800 shrink-0">
-                            <img src="${att.dataUrl}" alt="${att.name}" class="w-full h-full object-cover">
+                            <img src="${att.dataUrl}" alt="${escapeHtml(att.name)}" class="w-full h-full object-cover">
                             <button type="button" data-remove-id="${att.id}" class="absolute top-1 right-1 w-5 h-5 rounded-full bg-black/80 text-white hover:bg-red-600 flex items-center justify-center transition-colors">
                                 <i data-lucide="x" class="w-3 h-3"></i>
                             </button>
@@ -1234,25 +1175,24 @@
                                     <i data-lucide="x" class="w-3 h-3"></i>
                                 </button>
                             </div>
-                            <span class="relative z-10 text-[10px] text-white truncate font-medium drop-shadow">${att.name}</span>
-                        </div>
-                    `;
-                } else {
-                    return `
-                        <div class="relative group flex items-center gap-2 max-w-[180px] h-16 px-3 rounded-xl border border-zinc-700 bg-zinc-850 shrink-0">
-                            <div class="w-8 h-8 rounded-lg bg-indigo-500/20 text-indigo-400 flex items-center justify-center shrink-0">
-                                <i data-lucide="file-text" class="w-4 h-4"></i>
-                            </div>
-                            <div class="min-w-0 pr-3">
-                                <div class="text-xs font-medium text-zinc-200 truncate">${att.name}</div>
-                                <div class="text-[10px] text-zinc-400">${(att.size / 1024).toFixed(0)} KB</div>
-                            </div>
-                            <button type="button" data-remove-id="${att.id}" class="absolute top-1 right-1 w-5 h-5 rounded-full bg-zinc-800 text-zinc-300 hover:bg-red-600 hover:text-white flex items-center justify-center transition-colors">
-                                <i data-lucide="x" class="w-3 h-3"></i>
-                            </button>
+                            <span class="relative z-10 text-[10px] text-white truncate font-medium drop-shadow">${escapeHtml(att.name)}</span>
                         </div>
                     `;
                 }
+                return `
+                    <div class="relative group flex items-center gap-2 max-w-[180px] h-16 px-3 rounded-xl border border-zinc-700 bg-zinc-850 shrink-0">
+                        <div class="w-8 h-8 rounded-lg bg-indigo-500/20 text-indigo-400 flex items-center justify-center shrink-0">
+                            <i data-lucide="file-text" class="w-4 h-4"></i>
+                        </div>
+                        <div class="min-w-0 pr-3">
+                            <div class="text-xs font-medium text-zinc-200 truncate">${escapeHtml(att.name)}</div>
+                            <div class="text-[10px] text-zinc-400">${(att.size / 1024).toFixed(0)} KB</div>
+                        </div>
+                        <button type="button" data-remove-id="${att.id}" class="absolute top-1 right-1 w-5 h-5 rounded-full bg-zinc-800 text-zinc-300 hover:bg-red-600 hover:text-white flex items-center justify-center transition-colors">
+                            <i data-lucide="x" class="w-3 h-3"></i>
+                        </button>
+                    </div>
+                `;
             }).join('');
 
             lucide.createIcons({ nodes: [dom.attachmentsPreview] });
@@ -1262,7 +1202,7 @@
         }
 
         // ==========================================
-        // 7. PERSISTENCIA EN FIRESTORE POR USUARIO
+        // HISTORIAL LOCAL POR USUARIO
         // ==========================================
         const LOCAL_CHATS_PREFIX = 'marceloto_krl_chats_';
 
@@ -1282,59 +1222,15 @@
 
         function subscribeToUserChats(userId) {
             if (!userId) return;
-            if (state.unsubscribeChats) {
-                state.unsubscribeChats();
-                state.unsubscribeChats = null;
-            }
-
-            const localChats = getLocalChats(userId);
-            if (localChats.length > 0) {
-                state.chats = localChats;
-                renderChatHistorySidebar();
-            }
-
-            const hasMatchingFirebaseAuth = firebaseReady && db && auth?.currentUser && auth.currentUser.uid === userId;
-            if (!hasMatchingFirebaseAuth) {
-                renderChatHistorySidebar();
-                return;
-            }
-
-            const chatsCol = collection(db, 'artifacts', appId, 'users', userId, 'chats');
-
-            state.unsubscribeChats = onSnapshot(chatsCol, (snapshot) => {
-                const cloudChats = [];
-                snapshot.forEach(docSnap => {
-                    cloudChats.push({ id: docSnap.id, ...docSnap.data() });
-                });
-                // Fusiona los chats de la nube (Firestore) con los locales sin perder ninguno
-                const mergedMap = new Map();
-                for (const c of getLocalChats(userId)) {
-                    mergedMap.set(c.id, c);
-                }
-                for (const c of cloudChats) {
-                    const prev = mergedMap.get(c.id);
-                    if (!prev || (c.updatedAt || 0) >= (prev.updatedAt || 0)) {
-                        mergedMap.set(c.id, c);
-                    }
-                }
-                const loaded = Array.from(mergedMap.values()).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
-                state.chats = loaded;
-                saveLocalChats(userId, loaded);
-                renderChatHistorySidebar();
-            }, (err) => {
-                console.warn("Error sincronizando chats desde Firestore:", err);
-                state.chats = getLocalChats(userId);
-                renderChatHistorySidebar();
-            });
+            state.chats = getLocalChats(userId);
+            renderChatHistorySidebar();
         }
 
         async function saveCurrentChatToFirestore() {
             if (!state.user || !state.currentChatId) return;
 
             const firstUserMsg = state.messages.find(m => m.role === 'user');
-            const title = firstUserMsg 
-                ? (firstUserMsg.text.slice(0, 42) || 'Archivos multimedia') 
-                : 'Nueva conversación';
+            const title = firstUserMsg ? (firstUserMsg.text.slice(0, 42) || 'Archivos multimedia') : 'Nueva conversación';
 
             const serializableMessages = state.messages.map(m => ({
                 id: m.id,
@@ -1349,52 +1245,22 @@
                 }))
             }));
 
-            const chatPayload = {
-                id: state.currentChatId,
-                title,
-                updatedAt: Date.now(),
-                messages: serializableMessages
-            };
-
+            const chatPayload = { id: state.currentChatId, title, updatedAt: Date.now(), messages: serializableMessages };
             const existing = getLocalChats(state.user.uid).filter(c => c.id !== state.currentChatId);
             const updatedList = [chatPayload, ...existing].sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
             saveLocalChats(state.user.uid, updatedList);
             state.chats = updatedList;
             renderChatHistorySidebar();
-
-            const hasMatchingFirebaseAuth = firebaseReady && db && auth?.currentUser && auth.currentUser.uid === state.user.uid;
-            if (!hasMatchingFirebaseAuth) return;
-
-            try {
-                const chatRef = doc(db, 'artifacts', appId, 'users', state.user.uid, 'chats', state.currentChatId);
-                await setDoc(chatRef, {
-                    title: chatPayload.title,
-                    updatedAt: chatPayload.updatedAt,
-                    messages: chatPayload.messages
-                }, { merge: true });
-            } catch (_) {}
         }
 
-        async function deleteChatFromFirestore(chatId, e) {
+        function deleteChatFromFirestore(chatId, e) {
             e.stopPropagation();
             if (!state.user) return;
-
             const updatedList = getLocalChats(state.user.uid).filter(c => c.id !== chatId);
             saveLocalChats(state.user.uid, updatedList);
             state.chats = updatedList;
-            if (state.currentChatId === chatId) {
-                startNewChat();
-            } else {
-                renderChatHistorySidebar();
-            }
-
-            const hasMatchingFirebaseAuth = firebaseReady && db && auth?.currentUser && auth.currentUser.uid === state.user.uid;
-            if (hasMatchingFirebaseAuth) {
-                try {
-                    const chatRef = doc(db, 'artifacts', appId, 'users', state.user.uid, 'chats', chatId);
-                    await deleteDoc(chatRef);
-                } catch (_) {}
-            }
+            if (state.currentChatId === chatId) startNewChat();
+            else renderChatHistorySidebar();
             showToast("Conversación eliminada.", "info");
         }
 
@@ -1403,23 +1269,17 @@
             if (!state.user) {
                 container.innerHTML = `
                     <div class="text-xs font-semibold text-zinc-500 uppercase tracking-wider px-2 py-2">Tus conversaciones</div>
-                    <div class="px-3 py-6 text-center text-xs text-zinc-500">
-                        Inicia sesión para guardar y ver tus conversaciones ilimitadas.
-                    </div>
+                    <div class="px-3 py-6 text-center text-xs text-zinc-500">Inicia sesión para guardar y ver tus conversaciones ilimitadas.</div>
                 `;
                 return;
             }
-
             if (state.chats.length === 0) {
                 container.innerHTML = `
                     <div class="text-xs font-semibold text-zinc-500 uppercase tracking-wider px-2 py-2">Tus conversaciones</div>
-                    <div class="px-3 py-6 text-center text-xs text-zinc-500">
-                        Aún no tienes chats guardados. ¡Escribe tu primer mensaje!
-                    </div>
+                    <div class="px-3 py-6 text-center text-xs text-zinc-500">Aún no tienes chats guardados. ¡Escribe tu primer mensaje!</div>
                 `;
                 return;
             }
-
             container.innerHTML = `
                 <div class="text-xs font-semibold text-zinc-500 uppercase tracking-wider px-2 py-2">Tus conversaciones</div>
                 ${state.chats.map(chat => {
@@ -1437,13 +1297,10 @@
                     `;
                 }).join('')}
             `;
-
             lucide.createIcons({ nodes: [container] });
-
             container.querySelectorAll('.chat-history-item').forEach(el => {
                 el.addEventListener('click', () => loadChatFromHistory(el.dataset.chatId));
             });
-
             container.querySelectorAll('[data-delete-chat]').forEach(btn => {
                 btn.addEventListener('click', (e) => deleteChatFromFirestore(btn.dataset.deleteChat, e));
             });
@@ -1452,7 +1309,6 @@
         function loadChatFromHistory(chatId) {
             const found = state.chats.find(c => c.id === chatId);
             if (!found) return;
-
             state.currentChatId = found.id;
             state.messages = (found.messages || []).map(m => ({
                 ...m,
@@ -1463,7 +1319,6 @@
                     dataUrl: meta.thumb
                 }))
             }));
-
             renderChatHistorySidebar();
             renderMessages();
             toggleSidebar(false);
@@ -1480,68 +1335,53 @@
         }
 
         // ==========================================
-        // 8. INTEGRACIÓN CON GEMINI API (MARCELOTO KRL)
+        // GEMINI API (MARCELOTO KRL)
         // ==========================================
-                        async function callMarcelotoKRL(userPrompt, attachments, historyMessages) {
-    const savedKey = localStorage.getItem("marceloto_krl_gemini_key")?.trim();
-    const apiKey = savedKey || ""; // Solo para pruebas locales; no subas keys reales a GitHub Pages
-    const model = "gemini-3.5-flash-lite";
-    const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
+        async function callMarcelotoKRL(userPrompt, attachments, historyMessages) {
+            const apiKey = localStorage.getItem("marceloto_krl_gemini_key")?.trim() || "";
+            const model = "gemini-3.5-flash-lite";
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
 
-    if (!apiKey) {
-        throw new Error("Falta una API Key de Google AI Studio.");
-    }
+            if (!apiKey) {
+                throw new Error("Falta una API Key de Google AI Studio en localStorage.");
+            }
 
-    const contents = [];
-    for (const msg of historyMessages.slice(-20)) {
-        if (!msg.text) continue;
-        contents.push({
-            role: msg.role === "user" ? "user" : "model",
-            parts: [{ text: msg.text }]
-        });
-    }
+            const contents = [];
+            for (const msg of historyMessages.slice(-20)) {
+                if (!msg.text) continue;
+                contents.push({
+                    role: msg.role === "user" ? "user" : "model",
+                    parts: [{ text: msg.text }]
+                });
+            }
 
-    const currentParts = [];
-    const promptText = userPrompt || "Analiza los archivos adjuntos.";
-    currentParts.push({ text: promptText });
-
-    for (const att of (attachments || [])) {
-        if (att.base64 && (att.category === "image" || att.category === "video")) {
-            currentParts.push({
-                inlineData: {
-                    mimeType: att.mimeType,
-                    data: att.base64
+            const currentParts = [{ text: userPrompt || "Analiza los archivos adjuntos." }];
+            for (const att of (attachments || [])) {
+                if (att.base64 && (att.category === "image" || att.category === "video")) {
+                    currentParts.push({
+                        inlineData: { mimeType: att.mimeType, data: att.base64 }
+                    });
                 }
+            }
+            contents.push({ role: "user", parts: currentParts });
+
+            const response = await fetch(apiUrl, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ contents })
             });
-        }
-    }
 
-    contents.push({ role: "user", parts: currentParts });
+            const data = await response.json();
+            if (!response.ok) {
+                throw new Error(data?.error?.message || `HTTP ${response.status}`);
+            }
 
-    const response = await fetch(apiUrl, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ contents })
-    });
-
-    const data = await response.json();
-    if (!response.ok) {
-        throw new Error(data?.error?.message || `HTTP ${response.status}`);
-    }
-
-    return data.candidates?.[0]?.content?.parts?.map(p => p.text || "").join("") || "Gemini no devolvió texto.";
-}
-        // ==========================================
-        // 9. ENVÍO Y RENDERIZADO DE MENSAJES
-        // ==========================================
-        function escapeHtml(str) {
-            return String(str)
-                .replace(/&/g, "&amp;")
-                .replace(/</g, "&lt;")
-                .replace(/>/g, "&gt;")
-                .replace(/"/g, "&quot;");
+            return data.candidates?.[0]?.content?.parts?.map(p => p.text || "").join("") || "Gemini no devolvió texto.";
         }
 
+        // ==========================================
+        // RENDERIZADO Y ENVÍO DE MENSAJES
+        // ==========================================
         function renderMessages() {
             if (state.messages.length === 0) {
                 dom.welcomeScreen.classList.remove('hidden');
@@ -1553,7 +1393,6 @@
             dom.welcomeScreen.classList.add('hidden');
             dom.messagesList.classList.remove('hidden');
 
-            // Encontrar el índice del último mensaje del usuario
             let lastUserMsgIndex = -1;
             for (let i = state.messages.length - 1; i >= 0; i--) {
                 if (state.messages[i].role === 'user') {
@@ -1588,12 +1427,8 @@
                                 <div class="w-full max-w-[90%] sm:max-w-[80%] p-3 rounded-3xl bg-zinc-900 border border-indigo-500/60 shadow-lg">
                                     <textarea id="edit-msg-textarea" rows="3" class="w-full bg-transparent text-zinc-100 text-sm sm:text-base resize-none focus:outline-none leading-relaxed">${escapeHtml(msg.text || '')}</textarea>
                                     <div class="flex items-center justify-end gap-2 mt-2.5 pt-2 border-t border-zinc-800/80">
-                                        <button type="button" id="cancel-edit-btn" class="px-3 py-1.5 rounded-xl text-xs font-medium text-zinc-300 hover:text-white hover:bg-zinc-800 transition-colors">
-                                            Cancelar
-                                        </button>
-                                        <button type="button" id="save-edit-btn" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white transition-colors">
-                                            Guardar y enviar
-                                        </button>
+                                        <button type="button" id="cancel-edit-btn" class="px-3 py-1.5 rounded-xl text-xs font-medium text-zinc-300 hover:text-white hover:bg-zinc-800 transition-colors">Cancelar</button>
+                                        <button type="button" id="save-edit-btn" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white transition-colors">Guardar y enviar</button>
                                     </div>
                                 </div>
                             </div>
@@ -1603,11 +1438,7 @@
                     return `
                         <div class="flex flex-col items-end animate-fade-in group">
                             ${attsHtml}
-                            ${msg.text ? `
-                                <div class="max-w-[85%] sm:max-w-[75%] px-4 py-3 rounded-3xl rounded-tr-md bg-zinc-800 text-zinc-100 text-sm sm:text-base leading-relaxed whitespace-pre-wrap shadow-sm">
-                                    ${escapeHtml(msg.text)}
-                                </div>
-                            ` : ''}
+                            ${msg.text ? `<div class="max-w-[85%] sm:max-w-[75%] px-4 py-3 rounded-3xl rounded-tr-md bg-zinc-800 text-zinc-100 text-sm sm:text-base leading-relaxed whitespace-pre-wrap shadow-sm">${escapeHtml(msg.text)}</div>` : ''}
                             ${isLastUserMsg && !state.isGenerating ? `
                                 <div class="mt-1.5 flex items-center gap-1">
                                     <button type="button" data-edit-msg="${msg.id}" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] text-zinc-400 hover:text-white hover:bg-zinc-800/80 transition-colors" title="Editar último mensaje">
@@ -1618,34 +1449,29 @@
                             ` : ''}
                         </div>
                     `;
-                } else {
-                    const renderedHtml = typeof marked !== 'undefined' 
-                        ? marked.parse(msg.text || '') 
-                        : escapeHtml(msg.text || '');
+                }
 
-                    return `
-                        <div class="flex items-start gap-3 sm:gap-4 animate-fade-in">
-                            <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-indigo-600 via-violet-600 to-fuchsia-500 flex items-center justify-center shrink-0 mt-0.5 shadow-md shadow-indigo-500/20">
-                                <i data-lucide="sparkles" class="w-4 h-4 text-white"></i>
+                const renderedHtml = typeof marked !== 'undefined' ? marked.parse(msg.text || '') : escapeHtml(msg.text || '');
+                return `
+                    <div class="flex items-start gap-3 sm:gap-4 animate-fade-in">
+                        <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-indigo-600 via-violet-600 to-fuchsia-500 flex items-center justify-center shrink-0 mt-0.5 shadow-md shadow-indigo-500/20">
+                            <i data-lucide="sparkles" class="w-4 h-4 text-white"></i>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center gap-2 mb-1">
+                                <span class="text-xs font-bold text-white">Marceloto KRL</span>
+                                <span class="text-[10px] px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-400">Pro Max</span>
                             </div>
-                            <div class="flex-1 min-w-0">
-                                <div class="flex items-center gap-2 mb-1">
-                                    <span class="text-xs font-bold text-white">Marceloto KRL</span>
-                                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-400">Pro Max</span>
-                                </div>
-                                <div class="prose-krl text-sm sm:text-base text-zinc-200 break-words">
-                                    ${renderedHtml}
-                                </div>
-                                <div class="mt-2 flex items-center gap-2">
-                                    <button type="button" data-copy-msg="${msg.id}" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs text-zinc-400 hover:text-white hover:bg-zinc-800/80 transition-colors">
-                                        <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-                                        <span>Copiar</span>
-                                    </button>
-                                </div>
+                            <div class="prose-krl text-sm sm:text-base text-zinc-200 break-words">${renderedHtml}</div>
+                            <div class="mt-2 flex items-center gap-2">
+                                <button type="button" data-copy-msg="${msg.id}" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs text-zinc-400 hover:text-white hover:bg-zinc-800/80 transition-colors">
+                                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                    <span>Copiar</span>
+                                </button>
                             </div>
                         </div>
-                    `;
-                }
+                    </div>
+                `;
             }).join('');
 
             if (state.isGenerating) {
@@ -1672,7 +1498,6 @@
                 });
             });
 
-            // Eventos para editar el último mensaje del usuario
             dom.messagesList.querySelectorAll('[data-edit-msg]').forEach(btn => {
                 btn.addEventListener('click', () => {
                     state.editingMsgId = btn.dataset.editMsg;
@@ -1685,18 +1510,11 @@
                 });
             });
 
-            const cancelEditBtn = document.getElementById('cancel-edit-btn');
-            if (cancelEditBtn) {
-                cancelEditBtn.addEventListener('click', () => {
-                    state.editingMsgId = null;
-                    renderMessages();
-                });
-            }
-
-            const saveEditBtn = document.getElementById('save-edit-btn');
-            if (saveEditBtn) {
-                saveEditBtn.addEventListener('click', () => handleSaveEditedMessage());
-            }
+            document.getElementById('cancel-edit-btn')?.addEventListener('click', () => {
+                state.editingMsgId = null;
+                renderMessages();
+            });
+            document.getElementById('save-edit-btn')?.addEventListener('click', handleSaveEditedMessage);
 
             dom.messagesViewport.scrollTop = dom.messagesViewport.scrollHeight;
         }
@@ -1715,13 +1533,11 @@
 
             const targetMsg = state.messages[msgIndex];
             const attachmentsToSend = targetMsg.attachments || [];
-
             if (!newText && attachmentsToSend.length === 0) {
                 showToast("El mensaje no puede quedar vacío.", "warning");
                 return;
             }
 
-            // Actualizar el mensaje y recortar cualquier respuesta posterior para regenerarla
             targetMsg.text = newText;
             targetMsg.timestamp = Date.now();
             const previousHistory = state.messages.slice(0, msgIndex);
@@ -1734,18 +1550,12 @@
 
             try {
                 const aiResponseText = await callMarcelotoKRL(newText, attachmentsToSend, previousHistory);
-                state.messages.push({
-                    id: crypto.randomUUID(),
-                    role: 'model',
-                    text: aiResponseText,
-                    timestamp: Date.now()
-                });
+                state.messages.push({ id: crypto.randomUUID(), role: 'model', text: aiResponseText, timestamp: Date.now() });
             } catch (err) {
-                console.error("Error regenerando respuesta:", err);
                 state.messages.push({
                     id: crypto.randomUUID(),
                     role: 'model',
-                    text: `⚠️ **Error real de la API:** \`${err.message}\`\n\nCrea una API Key nueva en **Google AI Studio** y asegúrate de que sea válida (no la compartas en el chat).`,
+                    text: `⚠️ **Error real de la API:** \`${err.message}\``,
                     timestamp: Date.now()
                 });
             } finally {
@@ -1767,27 +1577,16 @@
         }
 
         async function handleSendMessage() {
-            if (!requireAuthGuard()) return;
-            if (state.isGenerating) return;
+            if (!requireAuthGuard() || state.isGenerating) return;
 
             const text = dom.chatInput.value.trim();
             const attachmentsToSend = [...state.attachments];
-
             if (!text && attachmentsToSend.length === 0) return;
 
-            if (!state.currentChatId) {
-                state.currentChatId = 'chat_' + Date.now();
-            }
+            if (!state.currentChatId) state.currentChatId = 'chat_' + Date.now();
 
             const previousHistory = [...state.messages];
-
-            state.messages.push({
-                id: crypto.randomUUID(),
-                role: 'user',
-                text,
-                attachments: attachmentsToSend,
-                timestamp: Date.now()
-            });
+            state.messages.push({ id: crypto.randomUUID(), role: 'user', text, attachments: attachmentsToSend, timestamp: Date.now() });
 
             dom.chatInput.value = '';
             dom.chatInput.style.height = 'auto';
@@ -1800,18 +1599,12 @@
 
             try {
                 const aiResponseText = await callMarcelotoKRL(text, attachmentsToSend, previousHistory);
-                state.messages.push({
-                    id: crypto.randomUUID(),
-                    role: 'model',
-                    text: aiResponseText,
-                    timestamp: Date.now()
-                });
+                state.messages.push({ id: crypto.randomUUID(), role: 'model', text: aiResponseText, timestamp: Date.now() });
             } catch (err) {
-                console.error("Error generando respuesta:", err);
                 state.messages.push({
                     id: crypto.randomUUID(),
                     role: 'model',
-                    text: `⚠️ **Error real de la API:** \`${err.message}\`\n\nCrea una API Key nueva en **Google AI Studio** y asegúrate de que sea válida (no la compartas en el chat).`,
+                    text: `⚠️ **Error real de la API:** \`${err.message}\``,
                     timestamp: Date.now()
                 });
             } finally {
@@ -1823,7 +1616,278 @@
         }
 
         // ==========================================
-        // 10. EVENTOS E INICIALIZACIÓN
+        // CONFIGURACIÓN, CUENTA Y SEGURIDAD
+        // ==========================================
+        const USER_SECURITY_PREFIX = 'marceloto_krl_security_';
+        const pwState = { code: null, attemptsLeft: 5, lockedUntil: 0, cooldownTimer: null };
+
+        function getSecurityData(uid) {
+            try {
+                return JSON.parse(localStorage.getItem(USER_SECURITY_PREFIX + uid) || '{}');
+            } catch (_) {
+                return {};
+            }
+        }
+
+        function saveSecurityData(uid, data) {
+            localStorage.setItem(USER_SECURITY_PREFIX + uid, JSON.stringify(data));
+        }
+
+        function openSettingsModal(defaultTab = 'account') {
+            if (!state.user) return;
+            const modal = document.getElementById('settings-modal');
+            document.getElementById('settings-name-display').textContent = state.user.displayName || state.user.email?.split('@')[0] || 'Usuario';
+            document.getElementById('settings-email-display').textContent = state.user.email || '';
+
+            document.getElementById('settings-name-display').classList.remove('hidden');
+            document.getElementById('settings-edit-name-btn').classList.remove('hidden');
+            document.getElementById('settings-name-input').classList.add('hidden');
+            document.getElementById('settings-save-name-btn').classList.add('hidden');
+
+            switchSettingsTab(defaultTab);
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons({ nodes: [modal] });
+        }
+
+        function closeSettingsModal() {
+            const modal = document.getElementById('settings-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function switchSettingsTab(tab) {
+            const tabAcc = document.getElementById('settings-tab-account');
+            const tabSec = document.getElementById('settings-tab-security');
+            const tabPlg = document.getElementById('settings-tab-plugins');
+            const panelAcc = document.getElementById('settings-panel-account');
+            const panelSec = document.getElementById('settings-panel-security');
+            const panelPlg = document.getElementById('settings-panel-plugins');
+            const secActionBtn = document.getElementById('security-password-action-btn');
+
+            const activeCls = 'flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-medium bg-zinc-800 text-white transition-all text-left shrink-0';
+            const inactiveCls = 'flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-medium text-zinc-400 hover:text-white hover:bg-zinc-800/50 transition-all text-left shrink-0';
+
+            tabAcc.className = tab === 'account' ? activeCls : inactiveCls;
+            tabSec.className = tab === 'security' ? activeCls : inactiveCls;
+            tabPlg.className = tab === 'plugins' ? activeCls : inactiveCls;
+
+            panelAcc.classList.toggle('hidden', tab !== 'account');
+            panelSec.classList.toggle('hidden', tab !== 'security');
+            panelPlg.classList.toggle('hidden', tab !== 'plugins');
+
+            if (tab === 'security') {
+                const sec = getSecurityData(state.user.uid);
+                secActionBtn.textContent = sec.hasPassword ? 'Cambiar' : 'Agregar';
+            }
+            if (tab === 'plugins') {
+                renderConnectedPlugins();
+            }
+            lucide.createIcons({ nodes: [tabAcc, tabSec, tabPlg] });
+        }
+
+        async function sendVerificationCode() {
+            // Reemplaza estos 3 valores por los de tu cuenta de EmailJS
+            const EMAILJS_PUBLIC_KEY = 'TU_PUBLIC_KEY';
+            const EMAILJS_SERVICE_ID = 'TU_SERVICE_ID';
+            const EMAILJS_TEMPLATE_ID = 'TU_TEMPLATE_ID';
+
+            const newCode = String(Math.floor(100000 + Math.random() * 900000));
+            pwState.code = newCode;
+            pwState.attemptsLeft = 5;
+            pwState.lockedUntil = 0;
+
+            const errBox = document.getElementById('verify-code-error');
+            const continueBtn = document.getElementById('verify-code-continue-btn');
+            errBox.classList.add('hidden');
+            continueBtn.disabled = false;
+
+            if (pwState.cooldownTimer) {
+                clearInterval(pwState.cooldownTimer);
+                pwState.cooldownTimer = null;
+            }
+
+            const toEmail = state.user?.email || '';
+            if (!toEmail || !window.emailjs) {
+                showToast('No se pudo conectar con el servicio de correo.', 'error');
+                return;
+            }
+
+            try {
+                window.emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+                await window.emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+                    to_email: toEmail,
+                    user_name: state.user?.displayName || 'Usuario KRL',
+                    code: newCode
+                });
+                showToast(`Código enviado a ${toEmail}. Revisa tu bandeja o spam.`, 'success');
+            } catch (err) {
+                console.error('Error EmailJS:', err?.text || err);
+                showToast('No se pudo enviar el correo. Revisa tus IDs de EmailJS.', 'error');
+            }
+        }
+
+        function startLockoutCountdown() {
+            const errBox = document.getElementById('verify-code-error');
+            const continueBtn = document.getElementById('verify-code-continue-btn');
+            continueBtn.disabled = true;
+
+            const updateText = () => {
+                const remaining = Math.ceil((pwState.lockedUntil - Date.now()) / 1000);
+                if (remaining <= 0) {
+                    clearInterval(pwState.cooldownTimer);
+                    pwState.cooldownTimer = null;
+                    pwState.attemptsLeft = 5;
+                    continueBtn.disabled = false;
+                    errBox.classList.add('hidden');
+                    return;
+                }
+                const m = Math.floor(remaining / 60);
+                const s = remaining % 60;
+                errBox.textContent = `Codigo incorrecto. Te quedan 0 intentos. Espera ${m}:${s < 10 ? '0' : ''}${s} para volver a intentar.`;
+                errBox.classList.remove('hidden');
+            };
+
+            updateText();
+            pwState.cooldownTimer = setInterval(updateText, 1000);
+        }
+
+        // ==========================================
+        // COMPLEMENTOS Y CATÁLOGO
+        // ==========================================
+        const PLUGINS_STORAGE_PREFIX = 'marceloto_krl_plugins_';
+
+        const PLUGINS_CATALOG = [
+            { id: 'google-drive', name: 'Google Drive', desc: 'Drive, Docs, Sheets or Slides', icon: 'hard-drive', color: 'text-emerald-400 bg-emerald-500/15', category: 'Populares' },
+            { id: 'google-calendar', name: 'Google Calendar', desc: 'Manage Google Calendar events', icon: 'calendar', color: 'text-blue-400 bg-blue-500/15', category: 'Populares' },
+            { id: 'gmail', name: 'Gmail', desc: 'Read and manage Gmail', icon: 'mail', color: 'text-red-400 bg-red-500/15', category: 'Populares' },
+            { id: 'outlook', name: 'Outlook Email', desc: 'Triage Outlook inboxes', icon: 'inbox', color: 'text-sky-400 bg-sky-500/15', category: 'Populares' },
+            { id: 'github', name: 'GitHub', desc: 'Triage PRs, issues, CI, and publish flows', icon: 'github', color: 'text-zinc-200 bg-zinc-700/60', category: 'Populares' },
+            { id: 'health', name: 'Health', desc: 'Explore your health data', icon: 'heart', color: 'text-rose-400 bg-rose-500/15', category: 'Populares' },
+            { id: 'shop', name: 'Shop', desc: 'Shop millions of stores', icon: 'shopping-bag', color: 'text-indigo-400 bg-indigo-500/15', category: 'Nuevos y destacados' },
+            { id: 'booking', name: 'Booking.com', desc: 'Find all best stays and more.', icon: 'building-2', color: 'text-blue-300 bg-blue-600/20', category: 'Nuevos y destacados' },
+            { id: 'icloud-mail', name: 'iCloud Mail', desc: 'Read and manage iCloud email', icon: 'mail-open', color: 'text-cyan-400 bg-cyan-500/15', category: 'Nuevos y destacados' },
+            { id: 'icloud-calendar', name: 'iCloud Calendar', desc: 'Read and manage iCloud events', icon: 'calendar-days', color: 'text-red-300 bg-red-500/15', category: 'Nuevos y destacados' },
+            { id: 'elevenlabs', name: 'ElevenLabs', desc: 'Generate lifelike voice audio', icon: 'audio-lines', color: 'text-zinc-200 bg-zinc-700/60', category: 'Nuevos y destacados' },
+            { id: 'tripsy', name: 'Tripsy', desc: 'Organize trips and itineraries', icon: 'luggage', color: 'text-amber-400 bg-amber-500/15', category: 'Nuevos y destacados' }
+        ];
+
+        function getConnectedPlugins(uid) {
+            try {
+                return JSON.parse(localStorage.getItem(PLUGINS_STORAGE_PREFIX + uid) || '[]');
+            } catch (_) {
+                return [];
+            }
+        }
+
+        function togglePluginConnection(pluginId) {
+            if (!state.user) return;
+            const current = getConnectedPlugins(state.user.uid);
+            const exists = current.includes(pluginId);
+            const updated = exists ? current.filter(id => id !== pluginId) : [...current, pluginId];
+            localStorage.setItem(PLUGINS_STORAGE_PREFIX + state.user.uid, JSON.stringify(updated));
+
+            const plugin = PLUGINS_CATALOG.find(p => p.id === pluginId);
+            showToast(
+                exists ? `${plugin?.name || 'Complemento'} desconectado.` : `${plugin?.name || 'Complemento'} conectado correctamente.`,
+                exists ? 'info' : 'success'
+            );
+            renderConnectedPlugins();
+            renderPluginsCatalog(document.getElementById('plugins-search-input').value);
+        }
+
+        function renderConnectedPlugins() {
+            const container = document.getElementById('connected-plugins-list');
+            if (!container || !state.user) return;
+            const connectedIds = getConnectedPlugins(state.user.uid);
+            const items = PLUGINS_CATALOG.filter(p => connectedIds.includes(p.id));
+
+            if (items.length === 0) {
+                container.innerHTML = `
+                    <div class="col-span-full p-6 rounded-2xl border border-dashed border-zinc-800 bg-zinc-950/30 text-center text-xs text-zinc-500">
+                        Aún no tienes complementos conectados. Haz clic en <span class="text-zinc-300 font-medium">Explorar catalogo</span> para agregar apps.
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = items.map(p => `
+                <div class="flex items-center justify-between gap-3 p-3.5 rounded-2xl border border-zinc-800 bg-zinc-950/40">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-10 h-10 rounded-xl ${p.color} flex items-center justify-center shrink-0">
+                            <i data-lucide="${p.icon}" class="w-5 h-5"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <div class="text-sm font-semibold text-white truncate">${escapeHtml(p.name)}</div>
+                            <div class="text-xs text-zinc-400 truncate">${escapeHtml(p.desc)}</div>
+                        </div>
+                    </div>
+                    <button type="button" data-toggle-plugin="${p.id}" class="px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-red-500/20 hover:text-red-400 text-xs font-medium text-zinc-300 transition-colors shrink-0">
+                        Quitar
+                    </button>
+                </div>
+            `).join('');
+
+            lucide.createIcons({ nodes: [container] });
+            container.querySelectorAll('[data-toggle-plugin]').forEach(btn => {
+                btn.addEventListener('click', () => togglePluginConnection(btn.dataset.togglePlugin));
+            });
+        }
+
+        function renderPluginsCatalog(query = '') {
+            const body = document.getElementById('plugins-catalog-body');
+            if (!body || !state.user) return;
+            const q = query.trim().toLowerCase();
+            const connectedIds = getConnectedPlugins(state.user.uid);
+
+            const filtered = PLUGINS_CATALOG.filter(p =>
+                !q || p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q)
+            );
+
+            if (filtered.length === 0) {
+                body.innerHTML = `<div class="py-12 text-center text-sm text-zinc-500">No se encontraron complementos para "${escapeHtml(query)}".</div>`;
+                return;
+            }
+
+            const categories = [...new Set(filtered.map(p => p.category))];
+            body.innerHTML = categories.map(cat => {
+                const group = filtered.filter(p => p.category === cat);
+                return `
+                    <div class="space-y-3">
+                        ${cat !== 'Populares' ? `<h3 class="text-base font-semibold text-white flex items-center gap-1">${escapeHtml(cat)} <i data-lucide="chevron-right" class="w-4 h-4 text-zinc-400"></i></h3>` : ''}
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-2">
+                            ${group.map(p => {
+                                const isConnected = connectedIds.includes(p.id);
+                                return `
+                                    <div class="flex items-center justify-between gap-3 p-3 rounded-2xl hover:bg-zinc-900/80 transition-colors">
+                                        <div class="flex items-center gap-3.5 min-w-0">
+                                            <div class="w-10 h-10 rounded-xl ${p.color} flex items-center justify-center shrink-0">
+                                                <i data-lucide="${p.icon}" class="w-5 h-5"></i>
+                                            </div>
+                                            <div class="min-w-0">
+                                                <div class="text-sm font-semibold text-white truncate">${escapeHtml(p.name)}</div>
+                                                <div class="text-xs text-zinc-400 truncate">${escapeHtml(p.desc)}</div>
+                                            </div>
+                                        </div>
+                                        <button type="button" data-catalog-plugin="${p.id}" class="p-2 rounded-full ${isConnected ? 'text-emerald-400 bg-emerald-500/15 hover:bg-emerald-500/25' : 'text-zinc-300 hover:text-white hover:bg-zinc-800'} transition-colors shrink-0" title="${isConnected ? 'Conectado (clic para quitar)' : 'Conectar complemento'}">
+                                            <i data-lucide="${isConnected ? 'check' : 'plus'}" class="w-5 h-5"></i>
+                                        </button>
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            lucide.createIcons({ nodes: [body] });
+            body.querySelectorAll('[data-catalog-plugin]').forEach(btn => {
+                btn.addEventListener('click', () => togglePluginConnection(btn.dataset.catalogPlugin));
+            });
+        }
+
+        // ==========================================
+        // EVENTOS E INICIALIZACIÓN
         // ==========================================
         function initEventListeners() {
             dom.openSidebarBtn.addEventListener('click', () => toggleSidebar(true));
@@ -1834,13 +1898,8 @@
             dom.plusBtn.addEventListener('click', (e) => {
                 e.stopPropagation();
                 const isHidden = dom.plusMenu.classList.contains('hidden');
-                if (isHidden) {
-                    dom.plusMenu.classList.remove('hidden');
-                    dom.plusIcon.style.transform = 'rotate(45deg)';
-                } else {
-                    dom.plusMenu.classList.add('hidden');
-                    dom.plusIcon.style.transform = 'rotate(0deg)';
-                }
+                dom.plusMenu.classList.toggle('hidden', !isHidden);
+                dom.plusIcon.style.transform = isHidden ? 'rotate(45deg)' : 'rotate(0deg)';
             });
 
             document.addEventListener('click', (e) => {
@@ -1856,9 +1915,7 @@
                 dom.nativeFileInput.click();
             });
 
-            dom.nativeFileInput.addEventListener('change', (e) => {
-                handleFilesSelected(e.target.files);
-            });
+            dom.nativeFileInput.addEventListener('change', (e) => handleFilesSelected(e.target.files));
 
             dom.chatInput.addEventListener('focus', (e) => requireAuthGuard(e));
             dom.chatInput.addEventListener('click', (e) => requireAuthGuard(e));
@@ -1869,40 +1926,34 @@
                 }
                 autoResizeTextarea();
             });
-
             dom.chatInput.addEventListener('keydown', (e) => {
                 if (e.key === 'Enter' && !e.shiftKey) {
                     e.preventDefault();
                     handleSendMessage();
                 }
             });
-
             dom.sendBtn.addEventListener('click', handleSendMessage);
 
             document.querySelectorAll('.suggestion-chip').forEach(chip => {
                 chip.addEventListener('click', () => {
-                    const promptText = chip.querySelector('p').textContent.trim();
                     if (!requireAuthGuard()) return;
-                    dom.chatInput.value = promptText;
+                    dom.chatInput.value = chip.querySelector('p').textContent.trim();
                     autoResizeTextarea();
                     dom.chatInput.focus();
                 });
             });
 
+            // Auth
             dom.closeAuthModal.addEventListener('click', closeAuthModal);
-            dom.authModal.addEventListener('click', (e) => {
-                if (e.target === dom.authModal) closeAuthModal();
-            });
+            dom.authModal.addEventListener('click', (e) => { if (e.target === dom.authModal) closeAuthModal(); });
             dom.tabLogin.addEventListener('click', () => setAuthTab('login'));
             dom.tabRegister.addEventListener('click', () => setAuthTab('register'));
             dom.googleAuthBtn.addEventListener('click', handleGoogleSignIn);
             dom.authForm.addEventListener('submit', handleEmailAuthSubmit);
 
-            // Eventos del modal selector de cuentas estilo Google
+            // Google Chooser
             dom.closeGoogleChooser.addEventListener('click', closeGoogleChooserModal);
-            dom.googleChooserModal.addEventListener('click', (e) => {
-                if (e.target === dom.googleChooserModal) closeGoogleChooserModal();
-            });
+            dom.googleChooserModal.addEventListener('click', (e) => { if (e.target === dom.googleChooserModal) closeGoogleChooserModal(); });
             dom.googleUseAnotherBtn.addEventListener('click', () => {
                 dom.googleUseAnotherBtn.classList.add('hidden');
                 dom.googleAddAccountForm.classList.remove('hidden');
@@ -1924,6 +1975,193 @@
                 showToast(`¡Bienvenido, ${displayName}!`, 'success');
                 dom.chatInput.focus();
             });
+
+            // Configuración
+            document.getElementById('close-settings-modal').addEventListener('click', closeSettingsModal);
+            document.getElementById('settings-modal').addEventListener('click', (e) => { if (e.target.id === 'settings-modal') closeSettingsModal(); });
+            document.getElementById('settings-tab-account').addEventListener('click', () => switchSettingsTab('account'));
+            document.getElementById('settings-tab-security').addEventListener('click', () => switchSettingsTab('security'));
+            document.getElementById('settings-tab-plugins').addEventListener('click', () => switchSettingsTab('plugins'));
+
+            document.getElementById('settings-edit-name-btn').addEventListener('click', () => {
+                const nameDisplay = document.getElementById('settings-name-display');
+                const nameInput = document.getElementById('settings-name-input');
+                nameInput.value = state.user.displayName || '';
+                nameDisplay.classList.add('hidden');
+                document.getElementById('settings-edit-name-btn').classList.add('hidden');
+                nameInput.classList.remove('hidden');
+                document.getElementById('settings-save-name-btn').classList.remove('hidden');
+                nameInput.focus();
+            });
+
+            document.getElementById('settings-save-name-btn').addEventListener('click', () => {
+                const newName = document.getElementById('settings-name-input').value.trim();
+                if (!newName) return;
+                state.user.displayName = newName;
+                localStorage.setItem(LOCAL_SESSION_KEY, JSON.stringify(state.user));
+                document.getElementById('settings-name-display').textContent = newName;
+                document.getElementById('settings-name-display').classList.remove('hidden');
+                document.getElementById('settings-edit-name-btn').classList.remove('hidden');
+                document.getElementById('settings-name-input').classList.add('hidden');
+                document.getElementById('settings-save-name-btn').classList.add('hidden');
+                renderUserHeader();
+                showToast('Nombre actualizado.', 'success');
+            });
+
+            document.getElementById('settings-edit-email-btn').addEventListener('click', () => {
+                const sec = getSecurityData(state.user.uid);
+                if (!sec.hasPassword) {
+                    const modal = document.getElementById('need-password-modal');
+                    modal.classList.remove('hidden');
+                    modal.classList.add('flex');
+                    lucide.createIcons({ nodes: [modal] });
+                } else {
+                    showToast('Ya tienes contraseña configurada.', 'info');
+                }
+            });
+
+            document.getElementById('need-pw-cancel-btn').addEventListener('click', () => {
+                const modal = document.getElementById('need-password-modal');
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            });
+
+            document.getElementById('need-pw-go-security-btn').addEventListener('click', () => {
+                const modal = document.getElementById('need-password-modal');
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                switchSettingsTab('security');
+            });
+
+            document.getElementById('security-password-action-btn').addEventListener('click', () => {
+                document.getElementById('verify-code-email').textContent = state.user.email || '';
+                document.getElementById('verify-code-input').value = '';
+                const modal = document.getElementById('verify-code-modal');
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                sendVerificationCode();
+            });
+
+            document.getElementById('close-verify-code-modal').addEventListener('click', () => {
+                const modal = document.getElementById('verify-code-modal');
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            });
+
+            document.getElementById('verify-code-resend-btn').addEventListener('click', () => sendVerificationCode());
+
+            document.getElementById('verify-code-continue-btn').addEventListener('click', () => {
+                if (pwState.lockedUntil > Date.now()) return;
+                const entered = document.getElementById('verify-code-input').value.trim();
+                const errBox = document.getElementById('verify-code-error');
+
+                if (entered !== pwState.code) {
+                    pwState.attemptsLeft = Math.max(0, pwState.attemptsLeft - 1);
+                    if (pwState.attemptsLeft === 0) {
+                        pwState.lockedUntil = Date.now() + 5 * 60 * 1000;
+                        startLockoutCountdown();
+                    } else {
+                        errBox.textContent = `Codigo incorrecto. Intentos restantes: ${pwState.attemptsLeft}`;
+                        errBox.classList.remove('hidden');
+                    }
+                    return;
+                }
+
+                const vModal = document.getElementById('verify-code-modal');
+                vModal.classList.add('hidden');
+                vModal.classList.remove('flex');
+
+                document.getElementById('new-pw-input').value = '';
+                document.getElementById('confirm-pw-input').value = '';
+                document.getElementById('set-pw-error').classList.add('hidden');
+                const pwModal = document.getElementById('set-password-modal');
+                pwModal.classList.remove('hidden');
+                pwModal.classList.add('flex');
+                lucide.createIcons({ nodes: [pwModal] });
+            });
+
+            document.querySelectorAll('[data-toggle-pw]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const input = document.getElementById(btn.dataset.togglePw);
+                    const icon = btn.querySelector('i');
+                    if (input.type === 'password') {
+                        input.type = 'text';
+                        icon.setAttribute('data-lucide', 'eye-off');
+                    } else {
+                        input.type = 'password';
+                        icon.setAttribute('data-lucide', 'eye');
+                    }
+                    lucide.createIcons({ nodes: [btn] });
+                });
+            });
+
+            document.getElementById('close-set-password-modal').addEventListener('click', () => {
+                const modal = document.getElementById('set-password-modal');
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            });
+
+            document.getElementById('set-pw-continue-btn').addEventListener('click', () => {
+                const p1 = document.getElementById('new-pw-input').value;
+                const p2 = document.getElementById('confirm-pw-input').value;
+                const err = document.getElementById('set-pw-error');
+
+                if (p1.length < 6) {
+                    err.textContent = 'La contraseña debe tener al menos 6 caracteres.';
+                    err.classList.remove('hidden');
+                    return;
+                }
+                if (p1 !== p2) {
+                    err.textContent = 'Las contraseñas no coinciden.';
+                    err.classList.remove('hidden');
+                    return;
+                }
+
+                saveSecurityData(state.user.uid, { hasPassword: true, passwordHash: btoa(p1) });
+                const pwModal = document.getElementById('set-password-modal');
+                pwModal.classList.add('hidden');
+                pwModal.classList.remove('flex');
+
+                const okModal = document.getElementById('password-changed-modal');
+                okModal.classList.remove('hidden');
+                okModal.classList.add('flex');
+                lucide.createIcons({ nodes: [okModal] });
+            });
+
+            document.getElementById('pw-changed-continue-btn').addEventListener('click', () => {
+                const okModal = document.getElementById('password-changed-modal');
+                okModal.classList.add('hidden');
+                okModal.classList.remove('flex');
+                switchSettingsTab('security');
+            });
+
+            // Complementos
+            document.getElementById('open-plugins-catalog-btn').addEventListener('click', () => {
+                const modal = document.getElementById('plugins-catalog-modal');
+                const search = document.getElementById('plugins-search-input');
+                search.value = '';
+                renderPluginsCatalog('');
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                setTimeout(() => search.focus(), 50);
+            });
+
+            document.getElementById('close-plugins-catalog-modal').addEventListener('click', () => {
+                const modal = document.getElementById('plugins-catalog-modal');
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            });
+
+            document.getElementById('plugins-catalog-modal').addEventListener('click', (e) => {
+                if (e.target.id === 'plugins-catalog-modal') {
+                    e.currentTarget.classList.add('hidden');
+                    e.currentTarget.classList.remove('flex');
+                }
+            });
+
+            document.getElementById('plugins-search-input').addEventListener('input', (e) => {
+                renderPluginsCatalog(e.target.value);
+            });
         }
 
         window.addEventListener('DOMContentLoaded', () => {
@@ -1938,334 +2176,12 @@
                     subscribeToUserChats(state.user.uid);
                 } catch (_) {
                     localStorage.removeItem(LOCAL_SESSION_KEY);
+                    renderUserHeader();
                 }
-            }
-
-            if (firebaseReady && auth) {
-                onAuthStateChanged(auth, (user) => {
-                    if (user && !user.isAnonymous) {
-                        localStorage.removeItem(LOCAL_SESSION_KEY);
-                        state.user = user;
-                        renderUserHeader();
-                        subscribeToUserChats(user.uid);
-                    } else if (!localStorage.getItem(LOCAL_SESSION_KEY)) {
-                        state.user = null;
-                        renderUserHeader();
-                        renderChatHistorySidebar();
-                    }
-                });
             } else {
                 renderUserHeader();
             }
         });
-
-// ==========================================
-// 11. CONFIGURACIÓN, CUENTA Y SEGURIDAD
-// ==========================================
-const USER_SECURITY_PREFIX = 'marceloto_krl_security_';
-const pwState = {
-    code: null,
-    attemptsLeft: 5,
-    lockedUntil: 0,
-    cooldownTimer: null
-};
-
-function getSecurityData(uid) {
-    try {
-        return JSON.parse(localStorage.getItem(USER_SECURITY_PREFIX + uid) || '{}');
-    } catch (_) {
-        return {};
-    }
-}
-
-function saveSecurityData(uid, data) {
-    localStorage.setItem(USER_SECURITY_PREFIX + uid, JSON.stringify(data));
-}
-
-function openSettingsModal(defaultTab = 'account') {
-    if (!state.user) return;
-    const modal = document.getElementById('settings-modal');
-    const nameDisplay = document.getElementById('settings-name-display');
-    const emailDisplay = document.getElementById('settings-email-display');
-    const nameInput = document.getElementById('settings-name-input');
-    const editNameBtn = document.getElementById('settings-edit-name-btn');
-    const saveNameBtn = document.getElementById('settings-save-name-btn');
-
-    nameDisplay.textContent = state.user.displayName || state.user.email?.split('@')[0] || 'Usuario';
-    emailDisplay.textContent = state.user.email || '';
-
-    nameDisplay.classList.remove('hidden');
-    editNameBtn.classList.remove('hidden');
-    nameInput.classList.add('hidden');
-    saveNameBtn.classList.add('hidden');
-
-    switchSettingsTab(defaultTab);
-    modal.classList.remove('hidden');
-    modal.classList.add('flex');
-    lucide.createIcons({ nodes: [modal] });
-}
-
-function closeSettingsModal() {
-    const modal = document.getElementById('settings-modal');
-    modal.classList.add('hidden');
-    modal.classList.remove('flex');
-}
-
-function switchSettingsTab(tab) {
-    const tabAcc = document.getElementById('settings-tab-account');
-    const tabSec = document.getElementById('settings-tab-security');
-    const panelAcc = document.getElementById('settings-panel-account');
-    const panelSec = document.getElementById('settings-panel-security');
-    const secActionBtn = document.getElementById('security-password-action-btn');
-
-    if (tab === 'account') {
-        tabAcc.className = 'flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-medium bg-zinc-800 text-white transition-all text-left';
-        tabSec.className = 'flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-medium text-zinc-400 hover:text-white hover:bg-zinc-800/50 transition-all text-left';
-        panelAcc.classList.remove('hidden');
-        panelSec.classList.add('hidden');
-    } else {
-        tabSec.className = 'flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-medium bg-zinc-800 text-white transition-all text-left';
-        tabAcc.className = 'flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-medium text-zinc-400 hover:text-white hover:bg-zinc-800/50 transition-all text-left';
-        panelSec.classList.remove('hidden');
-        panelAcc.classList.add('hidden');
-
-        const sec = getSecurityData(state.user.uid);
-        secActionBtn.textContent = sec.hasPassword ? 'Cambiar' : 'Agregar';
-    }
-    lucide.createIcons({ nodes: [tabAcc, tabSec] });
-}
-
-async function sendVerificationCode() {
-    const EMAILJS_PUBLIC_KEY = 'U8lHjAeWnhMCpnJ2F';
-    const EMAILJS_SERVICE_ID = 'service_zp247xr';
-    const EMAILJS_TEMPLATE_ID = 'template_vkfz7rf';
-
-    const newCode = String(Math.floor(100000 + Math.random() * 900000));
-    pwState.code = newCode;
-    pwState.attemptsLeft = 5;
-    pwState.lockedUntil = 0;
-
-    const errBox = document.getElementById('verify-code-error');
-    const continueBtn = document.getElementById('verify-code-continue-btn');
-    errBox.classList.add('hidden');
-    continueBtn.disabled = false;
-
-    if (pwState.cooldownTimer) {
-        clearInterval(pwState.cooldownTimer);
-        pwState.cooldownTimer = null;
-    }
-
-    const toEmail = state.user?.email || '';
-    if (!toEmail || !window.emailjs) {
-        showToast('No se pudo conectar con el servicio de correo.', 'error');
-        return;
-    }
-
-    try {
-        window.emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
-        await window.emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
-            to_email: toEmail,
-            user_name: state.user?.displayName || 'Usuario KRL',
-            code: newCode
-        });
-        showToast(`Código enviado a ${toEmail}. Revisa tu bandeja o spam.`, 'success');
-    } catch (err) {
-        console.error('Error EmailJS:', err?.text || err);
-        showToast('No se pudo enviar el correo. Intenta nuevamente.', 'error');
-    }
-}
-        
-function startLockoutCountdown() {
-    const errBox = document.getElementById('verify-code-error');
-    const continueBtn = document.getElementById('verify-code-continue-btn');
-    continueBtn.disabled = true;
-
-    const updateText = () => {
-        const remaining = Math.ceil((pwState.lockedUntil - Date.now()) / 1000);
-        if (remaining <= 0) {
-            clearInterval(pwState.cooldownTimer);
-            pwState.cooldownTimer = null;
-            pwState.attemptsLeft = 5;
-            continueBtn.disabled = false;
-            errBox.classList.add('hidden');
-            return;
-        }
-        const m = Math.floor(remaining / 60);
-        const s = remaining % 60;
-        errBox.textContent = `Codigo incorrecto. Te quedan 0 intentos. Espera ${m}:${s < 10 ? '0' : ''}${s} para volver a intentar.`;
-        errBox.classList.remove('hidden');
-    };
-
-    updateText();
-    pwState.cooldownTimer = setInterval(updateText, 1000);
-}
-
-// Eventos de Configuración
-document.getElementById('close-settings-modal').addEventListener('click', closeSettingsModal);
-document.getElementById('settings-tab-account').addEventListener('click', () => switchSettingsTab('account'));
-document.getElementById('settings-tab-security').addEventListener('click', () => switchSettingsTab('security'));
-
-// Editar nombre
-document.getElementById('settings-edit-name-btn').addEventListener('click', () => {
-    const nameDisplay = document.getElementById('settings-name-display');
-    const nameInput = document.getElementById('settings-name-input');
-    const editBtn = document.getElementById('settings-edit-name-btn');
-    const saveBtn = document.getElementById('settings-save-name-btn');
-
-    nameInput.value = state.user.displayName || '';
-    nameDisplay.classList.add('hidden');
-    editBtn.classList.add('hidden');
-    nameInput.classList.remove('hidden');
-    saveBtn.classList.remove('hidden');
-    nameInput.focus();
-});
-
-document.getElementById('settings-save-name-btn').addEventListener('click', () => {
-    const newName = document.getElementById('settings-name-input').value.trim();
-    if (!newName) return;
-    state.user.displayName = newName;
-    if (state.user.isFallbackSession) {
-        localStorage.setItem(LOCAL_SESSION_KEY, JSON.stringify(state.user));
-    }
-    document.getElementById('settings-name-display').textContent = newName;
-    document.getElementById('settings-name-display').classList.remove('hidden');
-    document.getElementById('settings-edit-name-btn').classList.remove('hidden');
-    document.getElementById('settings-name-input').classList.add('hidden');
-    document.getElementById('settings-save-name-btn').classList.add('hidden');
-    renderUserHeader();
-    showToast('Nombre actualizado.', 'success');
-});
-
-// Lápiz de correo -> "Primero agrega tu contraseña" si no tiene
-document.getElementById('settings-edit-email-btn').addEventListener('click', () => {
-    const sec = getSecurityData(state.user.uid);
-    if (!sec.hasPassword) {
-        const modal = document.getElementById('need-password-modal');
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
-        lucide.createIcons({ nodes: [modal] });
-    } else {
-        showToast('Ya tienes contraseña configurada.', 'info');
-    }
-});
-
-document.getElementById('need-pw-cancel-btn').addEventListener('click', () => {
-    const modal = document.getElementById('need-password-modal');
-    modal.classList.add('hidden');
-    modal.classList.remove('flex');
-});
-
-document.getElementById('need-pw-go-security-btn').addEventListener('click', () => {
-    const modal = document.getElementById('need-password-modal');
-    modal.classList.add('hidden');
-    modal.classList.remove('flex');
-    switchSettingsTab('security');
-});
-
-// Botón "Agregar" en Seguridad -> modal de código
-document.getElementById('security-password-action-btn').addEventListener('click', () => {
-    document.getElementById('verify-code-email').textContent = state.user.email || '';
-    document.getElementById('verify-code-input').value = '';
-    const modal = document.getElementById('verify-code-modal');
-    modal.classList.remove('hidden');
-    modal.classList.add('flex');
-    sendVerificationCode();
-});
-
-document.getElementById('close-verify-code-modal').addEventListener('click', () => {
-    const modal = document.getElementById('verify-code-modal');
-    modal.classList.add('hidden');
-    modal.classList.remove('flex');
-});
-
-document.getElementById('verify-code-resend-btn').addEventListener('click', () => {
-    sendVerificationCode();
-});
-
-document.getElementById('verify-code-continue-btn').addEventListener('click', () => {
-    if (pwState.lockedUntil > Date.now()) return;
-    const entered = document.getElementById('verify-code-input').value.trim();
-    const errBox = document.getElementById('verify-code-error');
-
-    if (entered !== pwState.code) {
-        pwState.attemptsLeft = Math.max(0, pwState.attemptsLeft - 1);
-        if (pwState.attemptsLeft === 0) {
-            pwState.lockedUntil = Date.now() + 5 * 60 * 1000;
-            startLockoutCountdown();
-        } else {
-            errBox.textContent = `Codigo incorrecto. Intentos restantes: ${pwState.attemptsLeft}`;
-            errBox.classList.remove('hidden');
-        }
-        return;
-    }
-
-    document.getElementById('verify-code-modal').classList.add('hidden');
-    document.getElementById('verify-code-modal').classList.remove('flex');
-
-    document.getElementById('new-pw-input').value = '';
-    document.getElementById('confirm-pw-input').value = '';
-    document.getElementById('set-pw-error').classList.add('hidden');
-    const pwModal = document.getElementById('set-password-modal');
-    pwModal.classList.remove('hidden');
-    pwModal.classList.add('flex');
-    lucide.createIcons({ nodes: [pwModal] });
-});
-
-// Mostrar / ocultar contraseña (ojitos)
-document.querySelectorAll('[data-toggle-pw]').forEach(btn => {
-    btn.addEventListener('click', () => {
-        const input = document.getElementById(btn.dataset.togglePw);
-        const icon = btn.querySelector('i');
-        if (input.type === 'password') {
-            input.type = 'text';
-            icon.setAttribute('data-lucide', 'eye-off');
-        } else {
-            input.type = 'password';
-            icon.setAttribute('data-lucide', 'eye');
-        }
-        lucide.createIcons({ nodes: [btn] });
-    });
-});
-
-document.getElementById('close-set-password-modal').addEventListener('click', () => {
-    const modal = document.getElementById('set-password-modal');
-    modal.classList.add('hidden');
-    modal.classList.remove('flex');
-});
-
-document.getElementById('set-pw-continue-btn').addEventListener('click', () => {
-    const p1 = document.getElementById('new-pw-input').value;
-    const p2 = document.getElementById('confirm-pw-input').value;
-    const err = document.getElementById('set-pw-error');
-
-    if (p1.length < 6) {
-        err.textContent = 'La contraseña debe tener al menos 6 caracteres.';
-        err.classList.remove('hidden');
-        return;
-    }
-    if (p1 !== p2) {
-        err.textContent = 'Las contraseñas no coinciden.';
-        err.classList.remove('hidden');
-        return;
-    }
-
-    saveSecurityData(state.user.uid, { hasPassword: true, passwordHash: btoa(p1) });
-
-    document.getElementById('set-password-modal').classList.add('hidden');
-    document.getElementById('set-password-modal').classList.remove('flex');
-
-    const okModal = document.getElementById('password-changed-modal');
-    okModal.classList.remove('hidden');
-    okModal.classList.add('flex');
-    lucide.createIcons({ nodes: [okModal] });
-});
-
-document.getElementById('pw-changed-continue-btn').addEventListener('click', () => {
-    document.getElementById('password-changed-modal').classList.add('hidden');
-    document.getElementById('password-changed-modal').classList.remove('flex');
-    switchSettingsTab('security');
-});
-        
     </script>
 </body>
 </html>
