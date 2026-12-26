@@ -1220,35 +1220,50 @@
         // PUENTE EN VIVO CON ROBLOX STUDIO
         const STUDIO_BRIDGE_URL = 'https://marceloto-krl-bcix.vercel.app/api/studio-bridge';
 
-        async function dispatchStudioActionsFromReply(replyText) {
-            if (!state.user) return 0;
-            const connected = getConnectedPluginsMap(state.user.uid)['roblox-studio'];
-            if (!connected?.allowAi) return 0;
+       async function dispatchStudioActionsFromReply(replyText) {
+    if (!state.user) return 0;
+    const connected = getConnectedPluginsMap(state.user.uid)['roblox-studio'];
+    if (!connected?.allowAi) return 0;
 
-            const match = replyText.match(/```studio_actions\s*([\s\S]*?)```/i);
-            if (!match) return 0;
+    const match = replyText.match(/```studio_actions\s*([\s\S]*?)```/i);
+    if (!match) return 0;
 
-            let actions = [];
-            try {
-                const parsed = JSON.parse(match[1].trim());
-                actions = Array.isArray(parsed) ? parsed : (parsed.actions || []);
-            } catch (_) {
-                return 0;
-            }
+    let actions = [];
+    try {
+        const parsed = JSON.parse(match[1].trim());
+        actions = Array.isArray(parsed) ? parsed : (parsed.actions || []);
+    } catch (_) {
+        return 0;
+    }
 
-            let sent = 0;
-            for (const act of actions) {
-                if (!act?.type) continue;
-                const res = await fetch(STUDIO_BRIDGE_URL, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(act)
-                });
-                if (res.ok) sent++;
-            }
-            return sent;
-        }
+    const allowedTypes = new Set(['create_folder', 'create_part', 'create_script', 'create_ui']);
+    let sent = 0;
 
+    for (const act of actions) {
+        if (!act?.type || !allowedTypes.has(act.type)) continue;
+        const payload = {
+            type: act.type,
+            name: act.name || 'Objeto_KRL',
+            parent: act.parent || 'Workspace',
+            size: act.size,
+            position: act.position,
+            color: act.color,
+            material: act.material || 'SmoothPlastic',
+            anchored: act.anchored !== false,
+            scriptType: act.scriptType || 'Script',
+            code: act.code || '',
+            elements: Array.isArray(act.elements) ? act.elements : []
+        };
+
+        const res = await fetch(STUDIO_BRIDGE_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        });
+        if (res.ok) sent++;
+    }
+    return sent;
+}
         // GEMINI API (CON CONTEXTO DE COMPLEMENTOS)
         async function callMarcelotoKRL(userPrompt, attachments, historyMessages) {
             const apiKey = localStorage.getItem(GEMINI_KEY_STORAGE)?.trim() || "";
@@ -1276,8 +1291,19 @@
             contents.push({ role: "user", parts: currentParts });
 
             const studioInstruction = connectedMap['roblox-studio']?.allowAi
-                ? ' Cuando el usuario pida crear un mapa, piezas, obby o scripts para Roblox Studio, incluye AL FINAL un bloque exacto ```studio_actions con JSON válido {"actions":[{"type":"create_part","name":"Piso","size":[30,1,30],"position":[0,0,0],"color":[75,85,99]},{"type":"create_script","name":"KillScript","parent":"ServerScriptService","code":"-- luau"}]}. Usa solo tipos create_part y create_script.'
-                : '';
+    ? `Cuando el usuario pida construir algo en Roblox Studio, incluye AL FINAL un bloque \`\`\`studio_actions con JSON válido:
+{"actions":[
+  {"type":"create_folder","name":"Casa_KRL","parent":"Workspace"},
+  {"type":"create_part","name":"Piso","parent":"Casa_KRL","size":[36,1,36],"position":[0,0,0],"material":"WoodPlanks","color":[130,90,60],"anchored":true},
+  {"type":"create_script","name":"DoorHandler","parent":"ServerScriptService","scriptType":"Script","code":"-- Luau"},
+  {"type":"create_ui","name":"HUD_Casa","parent":"StarterGui","elements":[{"class":"Frame","name":"Panel","size":[0.25,0,0.12,0],"position":[0.02,0,0.82,0]},{"class":"TextButton","name":"BtnPuerta","text":"Abrir puerta"}]}
+]}
+Reglas:
+- Para casas o mapas, crea SIEMPRE una carpeta contenedora y al menos 12-25 partes (piso, 4 muros con vano de puerta/ventanas, marco, techo a dos aguas o losa con borde, escalones, iluminación/luces).
+- Usa materiales válidos de Roblox (SmoothPlastic, WoodPlanks, Brick, Concrete, Glass, Neon, Metal).
+- Incluye scripts Luau modernos (usa task.wait, Animator si hay animaciones, y valida referencias con WaitForChild/FindFirstChild).
+- Si pide UI, incluye create_ui con jerarquía clara.`
+    : '';
 
             const body = {
                 contents,
