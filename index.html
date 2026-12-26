@@ -980,7 +980,7 @@
         let pendingOAuthAccount = null;
 
         const PLUGINS_CATALOG = [
-            {id: 'roblox-studio', name: 'Roblox Studio', desc: 'Conectar cuenta, experiencia activa y scripts Luau', icon: 'gamepad-2', color: 'text-cyan-400 bg-cyan-500/15', category: 'Nuevos y destacados'},
+            { id: 'roblox-studio', name: 'Roblox Studio', desc: 'Conectar cuenta, experiencia activa y scripts Luau', icon: 'gamepad-2', color: 'text-cyan-400 bg-cyan-500/15', category: 'Nuevos y destacados' },
             { id: 'google-drive', name: 'Google Drive', desc: 'Drive, Docs, Sheets o Slides', icon: 'hard-drive', color: 'text-emerald-400 bg-emerald-500/15', category: 'Nuevos y destacados' },
             { id: 'google-calendar', name: 'Google Calendar', desc: 'Eventos y recordatorios', icon: 'calendar', color: 'text-blue-400 bg-blue-500/15', category: 'Nuevos y destacados' },
             { id: 'gmail', name: 'Gmail', desc: 'Lectura y borradores de correo', icon: 'mail', color: 'text-red-400 bg-red-500/15', category: 'Comunicación' },
@@ -991,7 +991,7 @@
             { id: 'youtube', name: 'YouTube', desc: 'Videos, canales y resúmenes', icon: 'play-square', color: 'text-red-400 bg-red-500/15', category: 'Entretenimiento' }
         ];
 
-        // CONFIGURACIÓN OAUTH REAL DE GITHUB (REEMPLAZA EL CLIENT ID CUANDO LO TENGAS)
+        // CONFIGURACIÓN OAUTH REAL DE GITHUB
         const GITHUB_OAUTH_CONFIG = {
             clientId: 'Ov23litMPYSxCMqGlXU4',
             redirectUri: 'https://marceloto-krl-bcix.vercel.app/api/github-callback',
@@ -1034,41 +1034,40 @@
         }
 
         function openPluginConnectModal(pluginId) {
-
-            if (pluginId === 'roblox-studio') {
-    const currentAccount = existing?.account || state.user?.displayName || '';
-    const enteredAccount = window.prompt(
-        'Conectar Roblox Studio\n\nAsegúrate de tener Roblox Studio abierto con tu sesión iniciada.\nIngresa tu usuario de Roblox:',
-        currentAccount
-    );
-    if (!enteredAccount) return;
-
-    const placeName = window.prompt(
-        'Nombre o Place ID de tu experiencia abierta en Roblox Studio (opcional):',
-        existing?.studioPlace || 'Experiencia #1'
-    ) || 'Experiencia #1';
-
-    const map = getConnectedPluginsMap(state.user.uid);
-    map['roblox-studio'] = {
-        account: enteredAccount.trim(),
-        accountName: enteredAccount.trim(),
-        studioPlace: placeName.trim(),
-        photoURL: existing?.photoURL || state.user.photoURL || '',
-        allowAi: true,
-        updatedAt: Date.now()
-    };
-    saveConnectedPluginsMap(state.user.uid, map);
-    renderConnectedPlugins();
-    renderPluginsCatalog(document.getElementById('plugins-search-input').value);
-    showToast(`Roblox Studio conectado (${enteredAccount.trim()} • ${placeName.trim()}).`, 'success');
-    return;
-}
-            
             if (!state.user) return;
             const plugin = PLUGINS_CATALOG.find(p => p.id === pluginId);
             if (!plugin) return;
 
             const existing = getConnectedPluginsMap(state.user.uid)[pluginId];
+
+            if (pluginId === 'roblox-studio') {
+                const currentAccount = existing?.account || state.user?.displayName || '';
+                const enteredAccount = window.prompt(
+                    'Conectar Roblox Studio\n\nAsegúrate de tener Roblox Studio abierto con tu sesión iniciada.\nIngresa tu usuario de Roblox:',
+                    currentAccount
+                );
+                if (!enteredAccount) return;
+
+                const placeName = window.prompt(
+                    'Nombre o Place ID de tu experiencia abierta en Roblox Studio (opcional):',
+                    existing?.studioPlace || 'Experiencia #1'
+                ) || 'Experiencia #1';
+
+                const map = getConnectedPluginsMap(state.user.uid);
+                map['roblox-studio'] = {
+                    account: enteredAccount.trim(),
+                    accountName: enteredAccount.trim(),
+                    studioPlace: placeName.trim(),
+                    photoURL: existing?.photoURL || state.user.photoURL || '',
+                    allowAi: true,
+                    updatedAt: Date.now()
+                };
+                saveConnectedPluginsMap(state.user.uid, map);
+                renderConnectedPlugins();
+                renderPluginsCatalog(document.getElementById('plugins-search-input').value);
+                showToast(`Roblox Studio conectado (${enteredAccount.trim()} • ${placeName.trim()}).`, 'success');
+                return;
+            }
 
             if (pluginId === 'github' && !existing) {
                 startGitHubOAuth();
@@ -1136,17 +1135,23 @@
                 container.innerHTML = `<div class="col-span-full p-6 rounded-2xl border border-dashed border-zinc-800 bg-zinc-950/30 text-center text-xs text-zinc-500">Aún no tienes complementos conectados. Usa <span class="text-zinc-300 font-medium">Explorar catálogo</span> para vincular cuentas.</div>`;
                 return;
             }
-            container.innerHTML = items.map(p => `
+            container.innerHTML = items.map(p => {
+                const info = map[p.id];
+                const subText = p.id === 'roblox-studio' && info.studioPlace
+                    ? `${info.account || p.desc} • ${info.studioPlace}`
+                    : (info.account || p.desc);
+                return `
                 <div class="flex items-center justify-between gap-3 p-3.5 rounded-2xl border border-zinc-800 bg-zinc-950/40">
                     <div class="flex items-center gap-3 min-w-0">
                         <div class="w-10 h-10 rounded-xl ${p.color} flex items-center justify-center shrink-0"><i data-lucide="${p.icon}" class="w-5 h-5"></i></div>
                         <div class="min-w-0">
                             <div class="text-sm font-semibold text-white truncate">${escapeHtml(p.name)}</div>
-                            <div class="text-xs text-zinc-400 truncate">${escapeHtml(map[p.id].account || p.desc)}</div>
+                            <div class="text-xs text-zinc-400 truncate">${escapeHtml(subText)}</div>
                         </div>
                     </div>
                     <button type="button" data-edit-plugin="${p.id}" class="px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs font-medium text-zinc-200 shrink-0">Administrar</button>
-                </div>`).join('');
+                </div>`;
+            }).join('');
             lucide.createIcons({ nodes: [container] });
             container.querySelectorAll('[data-edit-plugin]').forEach(btn => btn.addEventListener('click', () => openPluginConnectModal(btn.dataset.editPlugin)));
         }
@@ -1244,7 +1249,14 @@
             if (!apiKey) throw new Error("Falta tu Gemini API Key. Agrégala en Configuración → Cuenta.");
 
             const connectedMap = state.user ? getConnectedPluginsMap(state.user.uid) : {};
-            const activeApps = PLUGINS_CATALOG.filter(p => connectedMap[p.id]?.allowAi).map(p => `${p.name} (${connectedMap[p.id].account || 'conectada'})`);
+            const activeApps = PLUGINS_CATALOG
+                .filter(p => connectedMap[p.id]?.allowAi)
+                .map(p => {
+                    const info = connectedMap[p.id];
+                    return p.id === 'roblox-studio' && info.studioPlace
+                        ? `${p.name} (${info.account || 'conectada'}, experiencia: ${info.studioPlace})`
+                        : `${p.name} (${info.account || 'conectada'})`;
+                });
 
             const contents = historyMessages.slice(-20).filter(m => m.text).map(m => ({ role: m.role === "user" ? "user" : "model", parts: [{ text: m.text }] }));
             const currentParts = [{ text: userPrompt || "Analiza los archivos adjuntos." }];
@@ -1255,11 +1267,15 @@
             }
             contents.push({ role: "user", parts: currentParts });
 
+            const studioInstruction = connectedMap['roblox-studio']?.allowAi
+                ? ' Cuando el usuario pida mecánicas o cambios para Roblox Studio, prioriza scripts en Luau listos para pegar, rutas exactas del Explorer (ServerScriptService, ReplicatedStorage, Workspace) y pasos claros.'
+                : '';
+
             const body = {
                 contents,
                 ...(activeApps.length ? {
                     systemInstruction: {
-                        parts: [{ text: `El usuario autorizó estos complementos conectados: ${activeApps.join(', ')}. Si pide acciones sobre ellos, explica claramente qué paso ejecutarías o qué dato necesitas; no inventes accesos reales si no hay backend conectado.` }]
+                        parts: [{ text: `El usuario autorizó estos complementos conectados: ${activeApps.join(', ')}. Si pide acciones sobre ellos, explica claramente qué paso ejecutarías o qué dato necesitas; no inventes accesos reales si no hay backend conectado.${studioInstruction}` }]
                     }
                 } : {})
             };
