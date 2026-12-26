@@ -1009,6 +1009,25 @@
             { id: 'youtube', name: 'YouTube', desc: 'Videos, canales y resúmenes', icon: 'play-square', color: 'text-red-400 bg-red-500/15', category: 'Entretenimiento' }
         ];
 
+        // CONFIGURACIÓN OAUTH REAL DE GITHUB (REEMPLAZA EL CLIENT ID CUANDO LO TENGAS)
+        const GITHUB_OAUTH_CONFIG = {
+            clientId: 'PEGA_AQUI_TU_CLIENT_ID',
+            redirectUri: 'https://marceloto-krl-bcix.vercel.app/api/github-callback',
+            scope: 'read:user user:email'
+        };
+
+        function startGitHubOAuth() {
+            if (!GITHUB_OAUTH_CONFIG.clientId || GITHUB_OAUTH_CONFIG.clientId.startsWith('PEGA_AQUI')) {
+                showToast('Falta poner tu GITHUB_CLIENT_ID en el script.', 'warning');
+                return;
+            }
+            const authUrl = new URL('https://github.com/login/oauth/authorize');
+            authUrl.searchParams.set('client_id', GITHUB_OAUTH_CONFIG.clientId);
+            authUrl.searchParams.set('redirect_uri', GITHUB_OAUTH_CONFIG.redirectUri);
+            authUrl.searchParams.set('scope', GITHUB_OAUTH_CONFIG.scope);
+            window.location.href = authUrl.toString();
+        }
+
         function getConnectedPluginsMap(uid) {
             try { return JSON.parse(localStorage.getItem(PLUGINS_STORAGE_PREFIX + uid) || '{}'); } catch (_) { return {}; }
         }
@@ -1036,6 +1055,11 @@
             if (!state.user) return;
             const plugin = PLUGINS_CATALOG.find(p => p.id === pluginId);
             if (!plugin) return;
+
+            if (pluginId === 'github') {
+                startGitHubOAuth();
+                return;
+            }
 
             pendingConnectPluginId = pluginId;
             const existing = getConnectedPluginsMap(state.user.uid)[pluginId];
