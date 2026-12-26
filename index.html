@@ -2013,7 +2013,11 @@ function switchSettingsTab(tab) {
     lucide.createIcons({ nodes: [tabAcc, tabSec] });
 }
 
-function sendVerificationCode() {
+async function sendVerificationCode() {
+    const EMAILJS_PUBLIC_KEY = 'TU_PUBLIC_KEY';
+    const EMAILJS_SERVICE_ID = 'TU_SERVICE_ID';
+    const EMAILJS_TEMPLATE_ID = 'TU_TEMPLATE_ID';
+
     const newCode = String(Math.floor(100000 + Math.random() * 900000));
     pwState.code = newCode;
     pwState.attemptsLeft = 5;
@@ -2029,10 +2033,26 @@ function sendVerificationCode() {
         pwState.cooldownTimer = null;
     }
 
-    // Sin backend propio en GitHub Pages mostramos el código en un aviso para que puedas probarlo
-    showToast(`Código enviado a ${state.user.email}: ${newCode}`, 'info');
-}
+    const toEmail = state.user?.email || '';
+    if (!toEmail || !window.emailjs) {
+        showToast(`Código de prueba para ${toEmail || 'tu correo'}: ${newCode}`, 'info');
+        return;
+    }
 
+    try {
+        window.emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+        await window.emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+            to_email: toEmail,
+            user_name: state.user?.displayName || 'Usuario KRL',
+            code: newCode
+        });
+        showToast(`Código enviado a ${toEmail}. Revisa tu bandeja o spam.`, 'success');
+    } catch (err) {
+        console.error('Error EmailJS:', err);
+        showToast(`No se pudo enviar por correo. Código respaldo: ${newCode}`, 'warning');
+    }
+}
+        
 function startLockoutCountdown() {
     const errBox = document.getElementById('verify-code-error');
     const continueBtn = document.getElementById('verify-code-continue-btn');
