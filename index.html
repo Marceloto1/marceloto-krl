@@ -370,14 +370,24 @@
                             </div>
                             <div class="py-4 flex items-center justify-between gap-4">
                                 <div class="min-w-0">
-                                    <div class="text-sm font-medium text-white">Correo electronico</div>
-                                    <div class="text-xs text-zinc-400 mt-0.5">La direccion de correo electronico vinculada a tu cuenta</div>
+                                    <div class="text-sm font-medium text-white">Correo electrónico</div>
+                                    <div class="text-xs text-zinc-400 mt-0.5">La dirección de correo electrónico vinculada a tu cuenta</div>
                                 </div>
                                 <div class="flex items-center gap-2 shrink-0">
                                     <span id="settings-email-display" class="text-sm text-zinc-200 max-w-[180px] truncate"></span>
                                     <button type="button" id="settings-edit-email-btn" class="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors" title="Cambiar correo">
                                         <i data-lucide="pencil" class="w-4 h-4"></i>
                                     </button>
+                                </div>
+                            </div>
+                            <div class="py-4 flex items-center justify-between gap-4">
+                                <div class="min-w-0">
+                                    <div class="text-sm font-medium text-white">Gemini API Key</div>
+                                    <div class="text-xs text-zinc-400 mt-0.5">Guardada en tu navegador para respuestas de IA</div>
+                                </div>
+                                <div class="flex items-center gap-2 shrink-0">
+                                    <input id="settings-gemini-key-input" type="password" placeholder="AIza..." class="w-44 px-2.5 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-xs text-white focus:outline-none focus:border-indigo-500">
+                                    <button type="button" id="settings-save-gemini-key-btn" class="px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs font-semibold text-white">Guardar</button>
                                 </div>
                             </div>
                         </div>
@@ -388,12 +398,12 @@
                 <div id="settings-panel-security" class="hidden space-y-6">
                     <div>
                         <h2 class="text-2xl font-bold text-white">Seguridad</h2>
-                        <p class="text-sm text-zinc-400 mt-1">Como inicias sesion</p>
+                        <p class="text-sm text-zinc-400 mt-1">Cómo inicias sesión</p>
                     </div>
                     <div class="border border-zinc-800/80 rounded-2xl bg-zinc-950/40 p-4 flex items-center justify-between gap-4">
                         <div>
                             <div class="text-sm font-medium text-white">Contraseña</div>
-                            <div class="text-xs text-zinc-400 mt-0.5">Administra la contraseña que usas para iniciar sesion</div>
+                            <div class="text-xs text-zinc-400 mt-0.5">Administra la contraseña que usas para iniciar sesión</div>
                         </div>
                         <button type="button" id="security-password-action-btn" class="px-4 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white transition-colors">
                             Agregar
@@ -409,7 +419,7 @@
                             <p class="text-sm text-zinc-400 mt-1">Administra tus complementos, cuentas conectadas y permisos</p>
                         </div>
                         <button type="button" id="open-plugins-catalog-btn" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white transition-colors shrink-0">
-                            Explorar catalogo
+                            Explorar catálogo
                         </button>
                     </div>
 
@@ -450,7 +460,7 @@
             <input id="verify-code-input" type="text" maxlength="6" placeholder="Código de 6 dígitos" class="w-full mt-5 px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-800 text-center text-lg tracking-[0.3em] font-mono text-white placeholder-zinc-600 focus:outline-none focus:border-indigo-500">
             <div id="verify-code-error" class="hidden mt-2.5 text-xs text-red-400 text-center font-medium"></div>
             <button type="button" id="verify-code-continue-btn" class="w-full mt-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:bg-zinc-800 disabled:text-zinc-500 text-white font-semibold text-sm transition-colors">Continuar</button>
-            <button type="button" id="verify-code-resend-btn" class="w-full mt-3 py-2 text-xs font-medium text-indigo-400 hover:text-indigo-300 transition-colors">Reenviar el correo electronico</button>
+            <button type="button" id="verify-code-resend-btn" class="w-full mt-3 py-2 text-xs font-medium text-indigo-400 hover:text-indigo-300 transition-colors">Reenviar el correo electrónico</button>
         </div>
     </div>
 
@@ -488,7 +498,7 @@
         </div>
     </div>
 
-    <!-- MODAL: CATÁLOGO DE COMPLEMENTOS (Estilo ChatGPT) -->
+    <!-- MODAL: CATÁLOGO DE COMPLEMENTOS -->
     <div id="plugins-catalog-modal" class="fixed inset-0 z-[92] hidden items-center justify-center p-4 bg-black/85 backdrop-blur-sm animate-fade-in">
         <div class="relative w-full max-w-4xl h-[620px] max-h-[90vh] rounded-3xl bg-[#0e0e10] border border-zinc-800 shadow-2xl flex flex-col overflow-hidden animate-slide-up">
             <div class="px-6 py-4 border-b border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shrink-0">
@@ -659,7 +669,7 @@
         };
 
         function escapeHtml(str) {
-            return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+            return String(str ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
         }
 
         function renderAvatarHtml(userObj, sizeCls = 'w-6 h-6 text-xs') {
@@ -962,8 +972,9 @@
             toggleSidebar(false);
         }
 
-        // COMPLEMENTOS Y CATÁLOGO EXPANDIDO (OAuth con foto real de Google)
+        // COMPLEMENTOS Y CATÁLOGO EXPANDIDO
         const PLUGINS_STORAGE_PREFIX = 'marceloto_krl_plugins_v2_';
+        const GEMINI_KEY_STORAGE = 'marceloto_krl_gemini_key';
         let activePluginCategory = 'Todos';
         let pendingConnectPluginId = null;
         let pendingOAuthAccount = null;
@@ -1085,7 +1096,7 @@
             const items = PLUGINS_CATALOG.filter(p => Boolean(map[p.id]));
 
             if (items.length === 0) {
-                container.innerHTML = `<div class="col-span-full p-6 rounded-2xl border border-dashed border-zinc-800 bg-zinc-950/30 text-center text-xs text-zinc-500">Aún no tienes complementos conectados. Usa <span class="text-zinc-300 font-medium">Explorar catalogo</span> para vincular cuentas.</div>`;
+                container.innerHTML = `<div class="col-span-full p-6 rounded-2xl border border-dashed border-zinc-800 bg-zinc-950/30 text-center text-xs text-zinc-500">Aún no tienes complementos conectados. Usa <span class="text-zinc-300 font-medium">Explorar catálogo</span> para vincular cuentas.</div>`;
                 return;
             }
             container.innerHTML = items.map(p => `
@@ -1163,12 +1174,37 @@
             body.querySelectorAll('[data-catalog-plugin]').forEach(btn => btn.addEventListener('click', () => openPluginConnectModal(btn.dataset.catalogPlugin)));
         }
 
+        // RECEPTOR OPCIONAL DE CALLBACK OAUTH DESDE VERCEL (SI SE USA)
+        function consumeOAuthCallbackFromUrl() {
+            const params = new URLSearchParams(window.location.search);
+            const provider = params.get('oauth_provider');
+            if (!provider) return;
+
+            const err = params.get('oauth_error');
+            if (err) {
+                showToast(`Error al conectar ${provider}: ${err}`, 'error');
+            } else if (params.get('oauth_connected') === '1' && state.user) {
+                const map = getConnectedPluginsMap(state.user.uid);
+                map[provider] = {
+                    account: params.get('oauth_email') || params.get('oauth_login') || provider,
+                    accountName: params.get('oauth_name') || params.get('oauth_login') || provider,
+                    photoURL: params.get('oauth_avatar') || '',
+                    allowAi: true,
+                    updatedAt: Date.now()
+                };
+                saveConnectedPluginsMap(state.user.uid, map);
+                renderConnectedPlugins();
+                showToast(`${provider} conectado correctamente.`, 'success');
+            }
+            window.history.replaceState({}, document.title, window.location.pathname);
+        }
+
         // GEMINI API (CON CONTEXTO DE COMPLEMENTOS)
         async function callMarcelotoKRL(userPrompt, attachments, historyMessages) {
-            const apiKey = localStorage.getItem("marceloto_krl_gemini_key")?.trim() || "";
-            const model = "gemini-3.5-flash-lite";
+            const apiKey = localStorage.getItem(GEMINI_KEY_STORAGE)?.trim() || "";
+            const model = "gemini-2.5-flash";
             const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
-            if (!apiKey) throw new Error("Falta una API Key de Google AI Studio en localStorage.");
+            if (!apiKey) throw new Error("Falta tu Gemini API Key. Agrégala en Configuración → Cuenta.");
 
             const connectedMap = state.user ? getConnectedPluginsMap(state.user.uid) : {};
             const activeApps = PLUGINS_CATALOG.filter(p => connectedMap[p.id]?.allowAi).map(p => `${p.name} (${connectedMap[p.id].account || 'conectada'})`);
@@ -1301,6 +1337,7 @@
             if (!state.user) return;
             document.getElementById('settings-name-display').textContent = state.user.displayName || state.user.email?.split('@')[0] || 'Usuario';
             document.getElementById('settings-email-display').textContent = state.user.email || '';
+            document.getElementById('settings-gemini-key-input').value = localStorage.getItem(GEMINI_KEY_STORAGE) || '';
             switchSettingsTab(defaultTab);
             const modal = document.getElementById('settings-modal');
             modal.classList.remove('hidden');
@@ -1359,7 +1396,7 @@
             const tick = () => {
                 const rem = Math.ceil((pwState.lockedUntil - Date.now()) / 1000);
                 if (rem <= 0) { clearInterval(pwState.cooldownTimer); pwState.cooldownTimer = null; pwState.attemptsLeft = 5; btn.disabled = false; errBox.classList.add('hidden'); return; }
-                errBox.textContent = `Codigo incorrecto. Espera ${Math.floor(rem / 60)}:${String(rem % 60).padStart(2, '0')} para volver a intentar.`;
+                errBox.textContent = `Código incorrecto. Espera ${Math.floor(rem / 60)}:${String(rem % 60).padStart(2, '0')} para volver a intentar.`;
                 errBox.classList.remove('hidden');
             };
             tick();
@@ -1411,6 +1448,13 @@
             document.getElementById('settings-tab-security').addEventListener('click', () => switchSettingsTab('security'));
             document.getElementById('settings-tab-plugins').addEventListener('click', () => switchSettingsTab('plugins'));
 
+            document.getElementById('settings-save-gemini-key-btn').addEventListener('click', () => {
+                const key = document.getElementById('settings-gemini-key-input').value.trim();
+                if (key) localStorage.setItem(GEMINI_KEY_STORAGE, key);
+                else localStorage.removeItem(GEMINI_KEY_STORAGE);
+                showToast('Gemini API Key guardada en este navegador.', 'success');
+            });
+
             document.getElementById('settings-edit-name-btn').addEventListener('click', () => {
                 document.getElementById('settings-name-input').value = state.user.displayName || '';
                 document.getElementById('settings-name-display').classList.add('hidden');
@@ -1457,7 +1501,7 @@
                 if (entered !== pwState.code) {
                     pwState.attemptsLeft = Math.max(0, pwState.attemptsLeft - 1);
                     if (pwState.attemptsLeft === 0) { pwState.lockedUntil = Date.now() + 5 * 60 * 1000; startLockoutCountdown(); }
-                    else { errBox.textContent = `Codigo incorrecto. Intentos restantes: ${pwState.attemptsLeft}`; errBox.classList.remove('hidden'); }
+                    else { errBox.textContent = `Código incorrecto. Intentos restantes: ${pwState.attemptsLeft}`; errBox.classList.remove('hidden'); }
                     return;
                 }
                 const v = document.getElementById('verify-code-modal'); v.classList.add('hidden'); v.classList.remove('flex');
@@ -1481,7 +1525,6 @@
             });
             document.getElementById('pw-changed-continue-btn').addEventListener('click', () => { const ok = document.getElementById('password-changed-modal'); ok.classList.add('hidden'); ok.classList.remove('flex'); switchSettingsTab('security'); });
 
-            // Catálogo y conexión de complementos
             document.getElementById('open-plugins-catalog-btn').addEventListener('click', () => {
                 activePluginCategory = 'Todos';
                 const search = document.getElementById('plugins-search-input');
@@ -1551,7 +1594,6 @@
             lucide.createIcons();
             initEventListeners();
 
-            // Restaurar sesión real de Firebase si existe
             onAuthStateChanged(fbAuth, (fbUser) => {
                 if (fbUser) {
                     const userObj = {
@@ -1564,12 +1606,20 @@
                     state.user = userObj;
                     renderUserHeader();
                     subscribeToUserChats(userObj.uid);
+                    consumeOAuthCallbackFromUrl();
                     return;
                 }
                 const saved = localStorage.getItem(LOCAL_SESSION_KEY);
                 if (saved) {
-                    try { state.user = JSON.parse(saved); renderUserHeader(); subscribeToUserChats(state.user.uid); }
-                    catch (_) { localStorage.removeItem(LOCAL_SESSION_KEY); renderUserHeader(); }
+                    try {
+                        state.user = JSON.parse(saved);
+                        renderUserHeader();
+                        subscribeToUserChats(state.user.uid);
+                        consumeOAuthCallbackFromUrl();
+                    } catch (_) {
+                        localStorage.removeItem(LOCAL_SESSION_KEY);
+                        renderUserHeader();
+                    }
                 } else {
                     renderUserHeader();
                 }
