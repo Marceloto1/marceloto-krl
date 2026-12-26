@@ -1935,6 +1935,294 @@
                 renderUserHeader();
             }
         });
+
+// ==========================================
+// 11. CONFIGURACIÓN, CUENTA Y SEGURIDAD
+// ==========================================
+const USER_SECURITY_PREFIX = 'marceloto_krl_security_';
+const pwState = {
+    code: null,
+    attemptsLeft: 5,
+    lockedUntil: 0,
+    cooldownTimer: null
+};
+
+function getSecurityData(uid) {
+    try {
+        return JSON.parse(localStorage.getItem(USER_SECURITY_PREFIX + uid) || '{}');
+    } catch (_) {
+        return {};
+    }
+}
+
+function saveSecurityData(uid, data) {
+    localStorage.setItem(USER_SECURITY_PREFIX + uid, JSON.stringify(data));
+}
+
+function openSettingsModal(defaultTab = 'account') {
+    if (!state.user) return;
+    const modal = document.getElementById('settings-modal');
+    const nameDisplay = document.getElementById('settings-name-display');
+    const emailDisplay = document.getElementById('settings-email-display');
+    const nameInput = document.getElementById('settings-name-input');
+    const editNameBtn = document.getElementById('settings-edit-name-btn');
+    const saveNameBtn = document.getElementById('settings-save-name-btn');
+
+    nameDisplay.textContent = state.user.displayName || state.user.email?.split('@')[0] || 'Usuario';
+    emailDisplay.textContent = state.user.email || '';
+
+    nameDisplay.classList.remove('hidden');
+    editNameBtn.classList.remove('hidden');
+    nameInput.classList.add('hidden');
+    saveNameBtn.classList.add('hidden');
+
+    switchSettingsTab(defaultTab);
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+    lucide.createIcons({ nodes: [modal] });
+}
+
+function closeSettingsModal() {
+    const modal = document.getElementById('settings-modal');
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+}
+
+function switchSettingsTab(tab) {
+    const tabAcc = document.getElementById('settings-tab-account');
+    const tabSec = document.getElementById('settings-tab-security');
+    const panelAcc = document.getElementById('settings-panel-account');
+    const panelSec = document.getElementById('settings-panel-security');
+    const secActionBtn = document.getElementById('security-password-action-btn');
+
+    if (tab === 'account') {
+        tabAcc.className = 'flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-medium bg-zinc-800 text-white transition-all text-left';
+        tabSec.className = 'flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-medium text-zinc-400 hover:text-white hover:bg-zinc-800/50 transition-all text-left';
+        panelAcc.classList.remove('hidden');
+        panelSec.classList.add('hidden');
+    } else {
+        tabSec.className = 'flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-medium bg-zinc-800 text-white transition-all text-left';
+        tabAcc.className = 'flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-medium text-zinc-400 hover:text-white hover:bg-zinc-800/50 transition-all text-left';
+        panelSec.classList.remove('hidden');
+        panelAcc.classList.add('hidden');
+
+        const sec = getSecurityData(state.user.uid);
+        secActionBtn.textContent = sec.hasPassword ? 'Cambiar' : 'Agregar';
+    }
+    lucide.createIcons({ nodes: [tabAcc, tabSec] });
+}
+
+function sendVerificationCode() {
+    const newCode = String(Math.floor(100000 + Math.random() * 900000));
+    pwState.code = newCode;
+    pwState.attemptsLeft = 5;
+    pwState.lockedUntil = 0;
+
+    const errBox = document.getElementById('verify-code-error');
+    const continueBtn = document.getElementById('verify-code-continue-btn');
+    errBox.classList.add('hidden');
+    continueBtn.disabled = false;
+
+    if (pwState.cooldownTimer) {
+        clearInterval(pwState.cooldownTimer);
+        pwState.cooldownTimer = null;
+    }
+
+    // Sin backend propio en GitHub Pages mostramos el código en un aviso para que puedas probarlo
+    showToast(`Código enviado a ${state.user.email}: ${newCode}`, 'info');
+}
+
+function startLockoutCountdown() {
+    const errBox = document.getElementById('verify-code-error');
+    const continueBtn = document.getElementById('verify-code-continue-btn');
+    continueBtn.disabled = true;
+
+    const updateText = () => {
+        const remaining = Math.ceil((pwState.lockedUntil - Date.now()) / 1000);
+        if (remaining <= 0) {
+            clearInterval(pwState.cooldownTimer);
+            pwState.cooldownTimer = null;
+            pwState.attemptsLeft = 5;
+            continueBtn.disabled = false;
+            errBox.classList.add('hidden');
+            return;
+        }
+        const m = Math.floor(remaining / 60);
+        const s = remaining % 60;
+        errBox.textContent = `Codigo incorrecto. Te quedan 0 intentos. Espera ${m}:${s < 10 ? '0' : ''}${s} para volver a intentar.`;
+        errBox.classList.remove('hidden');
+    };
+
+    updateText();
+    pwState.cooldownTimer = setInterval(updateText, 1000);
+}
+
+// Eventos de Configuración
+document.getElementById('close-settings-modal').addEventListener('click', closeSettingsModal);
+document.getElementById('settings-tab-account').addEventListener('click', () => switchSettingsTab('account'));
+document.getElementById('settings-tab-security').addEventListener('click', () => switchSettingsTab('security'));
+
+// Editar nombre
+document.getElementById('settings-edit-name-btn').addEventListener('click', () => {
+    const nameDisplay = document.getElementById('settings-name-display');
+    const nameInput = document.getElementById('settings-name-input');
+    const editBtn = document.getElementById('settings-edit-name-btn');
+    const saveBtn = document.getElementById('settings-save-name-btn');
+
+    nameInput.value = state.user.displayName || '';
+    nameDisplay.classList.add('hidden');
+    editBtn.classList.add('hidden');
+    nameInput.classList.remove('hidden');
+    saveBtn.classList.remove('hidden');
+    nameInput.focus();
+});
+
+document.getElementById('settings-save-name-btn').addEventListener('click', () => {
+    const newName = document.getElementById('settings-name-input').value.trim();
+    if (!newName) return;
+    state.user.displayName = newName;
+    if (state.user.isFallbackSession) {
+        localStorage.setItem(LOCAL_SESSION_KEY, JSON.stringify(state.user));
+    }
+    document.getElementById('settings-name-display').textContent = newName;
+    document.getElementById('settings-name-display').classList.remove('hidden');
+    document.getElementById('settings-edit-name-btn').classList.remove('hidden');
+    document.getElementById('settings-name-input').classList.add('hidden');
+    document.getElementById('settings-save-name-btn').classList.add('hidden');
+    renderUserHeader();
+    showToast('Nombre actualizado.', 'success');
+});
+
+// Lápiz de correo -> "Primero agrega tu contraseña" si no tiene
+document.getElementById('settings-edit-email-btn').addEventListener('click', () => {
+    const sec = getSecurityData(state.user.uid);
+    if (!sec.hasPassword) {
+        const modal = document.getElementById('need-password-modal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        lucide.createIcons({ nodes: [modal] });
+    } else {
+        showToast('Ya tienes contraseña configurada.', 'info');
+    }
+});
+
+document.getElementById('need-pw-cancel-btn').addEventListener('click', () => {
+    const modal = document.getElementById('need-password-modal');
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+});
+
+document.getElementById('need-pw-go-security-btn').addEventListener('click', () => {
+    const modal = document.getElementById('need-password-modal');
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+    switchSettingsTab('security');
+});
+
+// Botón "Agregar" en Seguridad -> modal de código
+document.getElementById('security-password-action-btn').addEventListener('click', () => {
+    document.getElementById('verify-code-email').textContent = state.user.email || '';
+    document.getElementById('verify-code-input').value = '';
+    const modal = document.getElementById('verify-code-modal');
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+    sendVerificationCode();
+});
+
+document.getElementById('close-verify-code-modal').addEventListener('click', () => {
+    const modal = document.getElementById('verify-code-modal');
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+});
+
+document.getElementById('verify-code-resend-btn').addEventListener('click', () => {
+    sendVerificationCode();
+});
+
+document.getElementById('verify-code-continue-btn').addEventListener('click', () => {
+    if (pwState.lockedUntil > Date.now()) return;
+    const entered = document.getElementById('verify-code-input').value.trim();
+    const errBox = document.getElementById('verify-code-error');
+
+    if (entered !== pwState.code) {
+        pwState.attemptsLeft = Math.max(0, pwState.attemptsLeft - 1);
+        if (pwState.attemptsLeft === 0) {
+            pwState.lockedUntil = Date.now() + 5 * 60 * 1000;
+            startLockoutCountdown();
+        } else {
+            errBox.textContent = `Codigo incorrecto. Intentos restantes: ${pwState.attemptsLeft}`;
+            errBox.classList.remove('hidden');
+        }
+        return;
+    }
+
+    document.getElementById('verify-code-modal').classList.add('hidden');
+    document.getElementById('verify-code-modal').classList.remove('flex');
+
+    document.getElementById('new-pw-input').value = '';
+    document.getElementById('confirm-pw-input').value = '';
+    document.getElementById('set-pw-error').classList.add('hidden');
+    const pwModal = document.getElementById('set-password-modal');
+    pwModal.classList.remove('hidden');
+    pwModal.classList.add('flex');
+    lucide.createIcons({ nodes: [pwModal] });
+});
+
+// Mostrar / ocultar contraseña (ojitos)
+document.querySelectorAll('[data-toggle-pw]').forEach(btn => {
+    btn.addEventListener('click', () => {
+        const input = document.getElementById(btn.dataset.togglePw);
+        const icon = btn.querySelector('i');
+        if (input.type === 'password') {
+            input.type = 'text';
+            icon.setAttribute('data-lucide', 'eye-off');
+        } else {
+            input.type = 'password';
+            icon.setAttribute('data-lucide', 'eye');
+        }
+        lucide.createIcons({ nodes: [btn] });
+    });
+});
+
+document.getElementById('close-set-password-modal').addEventListener('click', () => {
+    const modal = document.getElementById('set-password-modal');
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+});
+
+document.getElementById('set-pw-continue-btn').addEventListener('click', () => {
+    const p1 = document.getElementById('new-pw-input').value;
+    const p2 = document.getElementById('confirm-pw-input').value;
+    const err = document.getElementById('set-pw-error');
+
+    if (p1.length < 6) {
+        err.textContent = 'La contraseña debe tener al menos 6 caracteres.';
+        err.classList.remove('hidden');
+        return;
+    }
+    if (p1 !== p2) {
+        err.textContent = 'Las contraseñas no coinciden.';
+        err.classList.remove('hidden');
+        return;
+    }
+
+    saveSecurityData(state.user.uid, { hasPassword: true, passwordHash: btoa(p1) });
+
+    document.getElementById('set-password-modal').classList.add('hidden');
+    document.getElementById('set-password-modal').classList.remove('flex');
+
+    const okModal = document.getElementById('password-changed-modal');
+    okModal.classList.remove('hidden');
+    okModal.classList.add('flex');
+    lucide.createIcons({ nodes: [okModal] });
+});
+
+document.getElementById('pw-changed-continue-btn').addEventListener('click', () => {
+    document.getElementById('password-changed-modal').classList.add('hidden');
+    document.getElementById('password-changed-modal').classList.remove('flex');
+    switchSettingsTab('security');
+});
+        
     </script>
 </body>
 </html>
