@@ -617,97 +617,96 @@
     </div>
 
     <!-- MODAL: AUTORIZACIÓN ESTILO OAUTH ("Elige una cuenta → Permitir acceso") -->
-<div id="plugin-connect-modal" class="fixed inset-0 z-[95] hidden items-center justify-center p-4 bg-black/85 backdrop-blur-sm animate-fade-in">
-    <div class="relative w-full max-w-md rounded-[28px] bg-[#0e0e10] border border-zinc-800 shadow-2xl overflow-hidden animate-slide-up">
-        <!-- Barra superior -->
-        <div class="px-5 py-3.5 border-b border-zinc-800/80 flex items-center justify-between">
-            <div class="flex items-center gap-2.5">
-                <div id="plugin-oauth-icon" class="w-7 h-7 rounded-lg bg-indigo-500/20 text-indigo-400 flex items-center justify-center">
-                    <i data-lucide="plug" class="w-4 h-4"></i>
-                </div>
-                <span id="plugin-oauth-provider" class="text-xs font-medium text-zinc-300">Conectar cuenta</span>
-            </div>
-            <button type="button" id="close-plugin-connect-modal" class="p-1.5 rounded-full text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors">
-                <i data-lucide="x" class="w-4 h-4"></i>
-            </button>
-        </div>
-
-        <div class="p-6">
-            <!-- PASO 1: Elegir cuenta -->
-            <div id="plugin-oauth-step-pick" class="space-y-4">
-                <div>
-                    <h3 class="text-xl font-bold text-white leading-snug">Elige una cuenta</h3>
-                    <p class="text-xs text-zinc-400 mt-1">
-                        Para continuar en <span class="text-indigo-400 font-medium">Marceloto KRL</span> con <span id="plugin-oauth-app-name-1" class="text-zinc-200 font-medium"></span>
-                    </p>
-                </div>
-
-                <div id="plugin-oauth-accounts-list" class="divide-y divide-zinc-800/80 border border-zinc-800/80 rounded-2xl bg-zinc-950/40 overflow-hidden"></div>
-
-                <button type="button" id="plugin-oauth-use-other-btn" class="w-full flex items-center gap-3 px-3.5 py-3 rounded-xl hover:bg-zinc-900 border border-dashed border-zinc-800 text-left transition-colors">
-                    <div class="w-8 h-8 rounded-full bg-zinc-800 text-zinc-300 flex items-center justify-center shrink-0">
-                        <i data-lucide="user-plus" class="w-4 h-4"></i>
+    <div id="plugin-connect-modal" class="fixed inset-0 z-[95] hidden items-center justify-center p-4 bg-black/85 backdrop-blur-sm animate-fade-in">
+        <div class="relative w-full max-w-md rounded-[28px] bg-[#0e0e10] border border-zinc-800 shadow-2xl overflow-hidden animate-slide-up">
+            <div class="px-5 py-3.5 border-b border-zinc-800/80 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div id="plugin-oauth-icon" class="w-7 h-7 rounded-lg bg-indigo-500/20 text-indigo-400 flex items-center justify-center">
+                        <i data-lucide="plug" class="w-4 h-4"></i>
                     </div>
-                    <span class="text-sm font-medium text-zinc-200">Usar otra cuenta</span>
+                    <span id="plugin-oauth-provider" class="text-xs font-medium text-zinc-300">Conectar cuenta</span>
+                </div>
+                <button type="button" id="close-plugin-connect-modal" class="p-1.5 rounded-full text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors">
+                    <i data-lucide="x" class="w-4 h-4"></i>
                 </button>
-
-                <form id="plugin-oauth-other-form" class="hidden space-y-2.5 pt-2">
-                    <input id="plugin-oauth-other-name" type="text" required placeholder="Nombre o usuario" class="w-full px-3.5 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-indigo-500">
-                    <input id="plugin-oauth-other-email" type="email" required placeholder="correo@ejemplo.com" class="w-full px-3.5 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-indigo-500">
-                    <div class="flex justify-end gap-2">
-                        <button type="button" id="plugin-oauth-cancel-other-btn" class="px-3 py-1.5 rounded-lg text-xs text-zinc-400 hover:text-white hover:bg-zinc-800">Cancelar</button>
-                        <button type="submit" class="px-3.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white">Continuar</button>
-                    </div>
-                </form>
             </div>
 
-            <!-- PASO 2: Pantalla de consentimiento ("Permitir acceso") -->
-            <div id="plugin-oauth-step-consent" class="hidden space-y-5">
-                <div class="text-center">
-                    <div class="inline-flex items-center justify-center gap-3 mb-4">
-                        <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-indigo-600 to-fuchsia-500 flex items-center justify-center shadow-lg shadow-indigo-500/20">
-                            <i data-lucide="sparkles" class="w-5 h-5 text-white"></i>
-                        </div>
-                        <i data-lucide="arrow-left-right" class="w-4 h-4 text-zinc-500"></i>
-                        <div id="plugin-oauth-consent-icon" class="w-11 h-11 rounded-2xl bg-zinc-800 text-white flex items-center justify-center">
-                            <i data-lucide="plug" class="w-5 h-5"></i>
-                        </div>
+            <div class="p-6">
+                <!-- PASO 1: Elegir cuenta -->
+                <div id="plugin-oauth-step-pick" class="space-y-4">
+                    <div>
+                        <h3 class="text-xl font-bold text-white leading-snug">Elige una cuenta</h3>
+                        <p class="text-xs text-zinc-400 mt-1">
+                            Para continuar en <span class="text-indigo-400 font-medium">Marceloto KRL</span> con <span id="plugin-oauth-app-name-1" class="text-zinc-200 font-medium"></span>
+                        </p>
                     </div>
-                    <h3 class="text-lg font-bold text-white leading-snug">
-                        Marceloto KRL quiere acceder a tu cuenta de <span id="plugin-oauth-app-name-2"></span>
-                    </h3>
-                    <div class="inline-flex items-center gap-2 mt-2.5 px-3 py-1 rounded-full bg-zinc-900 border border-zinc-800 text-xs text-zinc-300">
-                        <i data-lucide="user-circle-2" class="w-3.5 h-3.5 text-indigo-400"></i>
-                        <span id="plugin-oauth-selected-email"></span>
-                    </div>
-                </div>
 
-                <div class="p-4 rounded-2xl bg-zinc-950/60 border border-zinc-800/80 space-y-2.5">
-                    <div class="text-xs font-semibold text-zinc-400 uppercase tracking-wider">Esto permitirá que Marceloto KRL:</div>
-                    <ul id="plugin-oauth-scopes-list" class="space-y-2 text-xs text-zinc-200"></ul>
-                </div>
+                    <div id="plugin-oauth-accounts-list" class="divide-y divide-zinc-800/80 border border-zinc-800/80 rounded-2xl bg-zinc-950/40 overflow-hidden"></div>
 
-                <p class="text-[11px] text-zinc-500 leading-relaxed text-center">
-                    Puedes revocar este acceso en cualquier momento desde <span class="text-zinc-300">Configuración → Complementos</span>.
-                </p>
-
-                <div class="flex items-center justify-between gap-2.5 pt-1">
-                    <button type="button" id="plugin-disconnect-btn" class="hidden px-3.5 py-2.5 rounded-xl bg-red-500/15 hover:bg-red-500/25 text-xs font-semibold text-red-300 transition-colors">
-                        Desconectar
+                    <button type="button" id="plugin-oauth-use-other-btn" class="w-full flex items-center gap-3 px-3.5 py-3 rounded-xl hover:bg-zinc-900 border border-dashed border-zinc-800 text-left transition-colors">
+                        <div class="w-8 h-8 rounded-full bg-zinc-800 text-zinc-300 flex items-center justify-center shrink-0">
+                            <i data-lucide="user-plus" class="w-4 h-4"></i>
+                        </div>
+                        <span class="text-sm font-medium text-zinc-200">Usar otra cuenta</span>
                     </button>
-                    <div class="flex items-center gap-2.5 ml-auto">
-                        <button type="button" id="plugin-oauth-back-btn" class="px-4 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-semibold text-zinc-200 transition-colors">
-                            Cancelar
+
+                    <form id="plugin-oauth-other-form" class="hidden space-y-2.5 pt-2">
+                        <input id="plugin-oauth-other-name" type="text" required placeholder="Nombre o usuario" class="w-full px-3.5 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-indigo-500">
+                        <input id="plugin-oauth-other-email" type="email" required placeholder="correo@ejemplo.com" class="w-full px-3.5 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-indigo-500">
+                        <div class="flex justify-end gap-2">
+                            <button type="button" id="plugin-oauth-cancel-other-btn" class="px-3 py-1.5 rounded-lg text-xs text-zinc-400 hover:text-white hover:bg-zinc-800">Cancelar</button>
+                            <button type="submit" class="px-3.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white">Continuar</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- PASO 2: Pantalla de consentimiento ("Permitir acceso") -->
+                <div id="plugin-oauth-step-consent" class="hidden space-y-5">
+                    <div class="text-center">
+                        <div class="inline-flex items-center justify-center gap-3 mb-4">
+                            <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-indigo-600 to-fuchsia-500 flex items-center justify-center shadow-lg shadow-indigo-500/20">
+                                <i data-lucide="sparkles" class="w-5 h-5 text-white"></i>
+                            </div>
+                            <i data-lucide="arrow-left-right" class="w-4 h-4 text-zinc-500"></i>
+                            <div id="plugin-oauth-consent-icon" class="w-11 h-11 rounded-2xl bg-zinc-800 text-white flex items-center justify-center">
+                                <i data-lucide="plug" class="w-5 h-5"></i>
+                            </div>
+                        </div>
+                        <h3 class="text-lg font-bold text-white leading-snug">
+                            Marceloto KRL quiere acceder a tu cuenta de <span id="plugin-oauth-app-name-2"></span>
+                        </h3>
+                        <div class="inline-flex items-center gap-2 mt-2.5 px-3 py-1 rounded-full bg-zinc-900 border border-zinc-800 text-xs text-zinc-300">
+                            <i data-lucide="user-circle-2" class="w-3.5 h-3.5 text-indigo-400"></i>
+                            <span id="plugin-oauth-selected-email"></span>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-zinc-950/60 border border-zinc-800/80 space-y-2.5">
+                        <div class="text-xs font-semibold text-zinc-400 uppercase tracking-wider">Esto permitirá que Marceloto KRL:</div>
+                        <ul id="plugin-oauth-scopes-list" class="space-y-2 text-xs text-zinc-200"></ul>
+                    </div>
+
+                    <p class="text-[11px] text-zinc-500 leading-relaxed text-center">
+                        Puedes revocar este acceso en cualquier momento desde <span class="text-zinc-300">Configuración → Complementos</span>.
+                    </p>
+
+                    <div class="flex items-center justify-between gap-2.5 pt-1">
+                        <button type="button" id="plugin-disconnect-btn" class="hidden px-3.5 py-2.5 rounded-xl bg-red-500/15 hover:bg-red-500/25 text-xs font-semibold text-red-300 transition-colors">
+                            Desconectar
                         </button>
-                        <button type="button" id="plugin-oauth-allow-btn" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white transition-colors">
-                            Permitir acceso
-                        </button>
+                        <div class="flex items-center gap-2.5 ml-auto">
+                            <button type="button" id="plugin-oauth-back-btn" class="px-4 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-semibold text-zinc-200 transition-colors">
+                                Cancelar
+                            </button>
+                            <button type="button" id="plugin-oauth-allow-btn" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white transition-colors">
+                                Permitir acceso
+                            </button>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-</div>
 
     <!-- LÓGICA DE APLICACIÓN, GEMINI API, CONFIGURACIÓN Y COMPLEMENTOS -->
     <script type="module">
@@ -1089,10 +1088,11 @@
             toggleSidebar(false);
         }
 
-        // COMPLEMENTOS Y CATÁLOGO EXPANDIDO
+        // COMPLEMENTOS Y CATÁLOGO EXPANDIDO (OAuth)
         const PLUGINS_STORAGE_PREFIX = 'marceloto_krl_plugins_v2_';
         let activePluginCategory = 'Todos';
         let pendingConnectPluginId = null;
+        let pendingOAuthAccount = null;
 
         const PLUGINS_CATALOG = [
             { id: 'google-drive', name: 'Google Drive', desc: 'Drive, Docs, Sheets o Slides', icon: 'hard-drive', color: 'text-emerald-400 bg-emerald-500/15', category: 'Nuevos y destacados' },
@@ -1132,19 +1132,87 @@
             localStorage.setItem(PLUGINS_STORAGE_PREFIX + uid, JSON.stringify(map));
         }
 
+        function getPluginScopes(plugin) {
+            const byCat = {
+                'Comunicación': ['Leer y resumir tus mensajes y correos', 'Crear borradores cuando lo solicites', 'Ver información básica de tu perfil'],
+                'Desarrolladores': ['Consultar tus repositorios, issues y despliegues', 'Leer registros de errores y estado de CI/CD', 'Ver información básica de tu cuenta'],
+                'Productividad': ['Leer tus notas, documentos y calendarios', 'Crear o actualizar tareas bajo tu instrucción', 'Ver información básica de tu cuenta'],
+                'Finanzas': ['Consultar saldos, facturas y movimientos', 'Generar resúmenes de gastos', 'Ver información básica de tu cuenta']
+            };
+            return byCat[plugin.category] || [
+                `Acceder a tus datos en ${plugin.name}`,
+                'Ejecutar consultas y resúmenes según lo que pidas en el chat',
+                'Ver información básica de tu perfil'
+            ];
+        }
+
+        function showOAuthStep(step) {
+            document.getElementById('plugin-oauth-step-pick').classList.toggle('hidden', step !== 'pick');
+            document.getElementById('plugin-oauth-step-consent').classList.toggle('hidden', step !== 'consent');
+        }
+
         function openPluginConnectModal(pluginId) {
             if (!state.user) return;
             const plugin = PLUGINS_CATALOG.find(p => p.id === pluginId);
             if (!plugin) return;
+
             pendingConnectPluginId = pluginId;
             const existing = getConnectedPluginsMap(state.user.uid)[pluginId];
 
-            document.getElementById('plugin-connect-title').textContent = plugin.name;
-            document.getElementById('plugin-connect-cat').textContent = plugin.category;
-            document.getElementById('plugin-account-input').value = existing?.account || state.user.email || '';
-            document.getElementById('plugin-token-input').value = existing?.token || '';
-            document.getElementById('plugin-allow-ai-input').checked = existing?.allowAi !== false;
+            document.getElementById('plugin-oauth-provider').textContent = `Acceder con ${plugin.name}`;
+            document.getElementById('plugin-oauth-app-name-1').textContent = plugin.name;
+            document.getElementById('plugin-oauth-app-name-2').textContent = plugin.name;
+
+            const iconBox = document.getElementById('plugin-oauth-icon');
+            iconBox.className = `w-7 h-7 rounded-lg ${plugin.color} flex items-center justify-center`;
+            iconBox.innerHTML = `<i data-lucide="${plugin.icon}" class="w-4 h-4"></i>`;
+
+            const consentIcon = document.getElementById('plugin-oauth-consent-icon');
+            consentIcon.className = `w-11 h-11 rounded-2xl ${plugin.color} flex items-center justify-center`;
+            consentIcon.innerHTML = `<i data-lucide="${plugin.icon}" class="w-5 h-5"></i>`;
+
+            document.getElementById('plugin-oauth-scopes-list').innerHTML = getPluginScopes(plugin)
+                .map(s => `<li class="flex items-start gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5"></i><span>${escapeHtml(s)}</span></li>`)
+                .join('');
+
             document.getElementById('plugin-disconnect-btn').classList.toggle('hidden', !existing);
+
+            const saved = getSavedGoogleAccounts();
+            const candidates = [
+                { displayName: state.user.displayName || 'Mi cuenta', email: state.user.email || 'usuario@marcelotokrl.ai', color: 'bg-indigo-600' },
+                ...saved.filter(a => a.email.toLowerCase() !== (state.user.email || '').toLowerCase())
+            ];
+
+            const listEl = document.getElementById('plugin-oauth-accounts-list');
+            listEl.innerHTML = candidates.map((acc, i) => `
+                <button type="button" data-oauth-pick="${i}" class="w-full flex items-center gap-3 px-3.5 py-3 text-left hover:bg-zinc-900 transition-colors">
+                    <div class="w-8 h-8 rounded-full ${acc.color || 'bg-indigo-600'} text-white text-xs font-bold flex items-center justify-center shrink-0">
+                        ${escapeHtml((acc.displayName || acc.email || 'U').charAt(0).toUpperCase())}
+                    </div>
+                    <div class="min-w-0">
+                        <div class="text-sm font-medium text-white truncate">${escapeHtml(acc.displayName)}</div>
+                        <div class="text-xs text-zinc-400 truncate">${escapeHtml(acc.email)}</div>
+                    </div>
+                </button>`).join('');
+
+            listEl.querySelectorAll('[data-oauth-pick]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    pendingOAuthAccount = candidates[Number(btn.dataset.oauthPick)];
+                    document.getElementById('plugin-oauth-selected-email').textContent = pendingOAuthAccount.email;
+                    showOAuthStep('consent');
+                });
+            });
+
+            document.getElementById('plugin-oauth-other-form').classList.add('hidden');
+            document.getElementById('plugin-oauth-use-other-btn').classList.remove('hidden');
+
+            if (existing) {
+                pendingOAuthAccount = { displayName: existing.accountName || existing.account, email: existing.account };
+                document.getElementById('plugin-oauth-selected-email').textContent = existing.account;
+                showOAuthStep('consent');
+            } else {
+                showOAuthStep('pick');
+            }
 
             const modal = document.getElementById('plugin-connect-modal');
             modal.classList.remove('hidden');
@@ -1402,9 +1470,9 @@
         }
 
         async function sendVerificationCode() {
-            const EMAILJS_PUBLIC_KEY = 'U8lHjAeWnhMCpnJ2F';
-            const EMAILJS_SERVICE_ID = 'service_zp247xr';
-            const EMAILJS_TEMPLATE_ID = 'template_vkfz7rf';
+            const EMAILJS_PUBLIC_KEY = 'TU_PUBLIC_KEY';
+            const EMAILJS_SERVICE_ID = 'TU_SERVICE_ID';
+            const EMAILJS_TEMPLATE_ID = 'TU_TEMPLATE_ID';
 
             const newCode = String(Math.floor(100000 + Math.random() * 900000));
             pwState.code = newCode;
@@ -1570,7 +1638,7 @@
             });
             document.getElementById('pw-changed-continue-btn').addEventListener('click', () => { const ok = document.getElementById('password-changed-modal'); ok.classList.add('hidden'); ok.classList.remove('flex'); switchSettingsTab('security'); });
 
-            // Catálogo y conexión de complementos
+            // Catálogo y conexión de complementos (OAuth)
             document.getElementById('open-plugins-catalog-btn').addEventListener('click', () => {
                 activePluginCategory = 'Todos';
                 const search = document.getElementById('plugins-search-input');
@@ -1583,21 +1651,51 @@
             document.getElementById('close-plugins-catalog-modal').addEventListener('click', () => { const m = document.getElementById('plugins-catalog-modal'); m.classList.add('hidden'); m.classList.remove('flex'); });
             document.getElementById('plugins-search-input').addEventListener('input', (e) => renderPluginsCatalog(e.target.value));
 
-            document.getElementById('plugin-connect-form').addEventListener('submit', (e) => {
+            document.getElementById('plugin-oauth-use-other-btn').addEventListener('click', () => {
+                document.getElementById('plugin-oauth-use-other-btn').classList.add('hidden');
+                document.getElementById('plugin-oauth-other-form').classList.remove('hidden');
+                document.getElementById('plugin-oauth-other-name').focus();
+            });
+
+            document.getElementById('plugin-oauth-cancel-other-btn').addEventListener('click', () => {
+                document.getElementById('plugin-oauth-other-form').classList.add('hidden');
+                document.getElementById('plugin-oauth-use-other-btn').classList.remove('hidden');
+            });
+
+            document.getElementById('plugin-oauth-other-form').addEventListener('submit', (e) => {
                 e.preventDefault();
-                if (!state.user || !pendingConnectPluginId) return;
+                const displayName = document.getElementById('plugin-oauth-other-name').value.trim();
+                const email = document.getElementById('plugin-oauth-other-email').value.trim();
+                if (!displayName || !email) return;
+                saveGoogleAccountToList(displayName, email);
+                pendingOAuthAccount = { displayName, email };
+                document.getElementById('plugin-oauth-selected-email').textContent = email;
+                document.getElementById('plugin-oauth-other-form').reset();
+                showOAuthStep('consent');
+            });
+
+            document.getElementById('plugin-oauth-back-btn').addEventListener('click', () => {
+                const m = document.getElementById('plugin-connect-modal');
+                m.classList.add('hidden');
+                m.classList.remove('flex');
+            });
+
+            document.getElementById('plugin-oauth-allow-btn').addEventListener('click', () => {
+                if (!state.user || !pendingConnectPluginId || !pendingOAuthAccount) return;
                 const map = getConnectedPluginsMap(state.user.uid);
                 map[pendingConnectPluginId] = {
-                    account: document.getElementById('plugin-account-input').value.trim(),
-                    token: document.getElementById('plugin-token-input').value.trim(),
-                    allowAi: document.getElementById('plugin-allow-ai-input').checked,
+                    account: pendingOAuthAccount.email,
+                    accountName: pendingOAuthAccount.displayName,
+                    allowAi: true,
                     updatedAt: Date.now()
                 };
                 saveConnectedPluginsMap(state.user.uid, map);
-                const m = document.getElementById('plugin-connect-modal'); m.classList.add('hidden'); m.classList.remove('flex');
+                const m = document.getElementById('plugin-connect-modal');
+                m.classList.add('hidden');
+                m.classList.remove('flex');
                 renderConnectedPlugins();
                 renderPluginsCatalog(document.getElementById('plugins-search-input').value);
-                showToast('Cuenta vinculada al complemento.', 'success');
+                showToast('Acceso concedido correctamente.', 'success');
             });
 
             document.getElementById('plugin-disconnect-btn').addEventListener('click', () => {
@@ -1605,14 +1703,18 @@
                 const map = getConnectedPluginsMap(state.user.uid);
                 delete map[pendingConnectPluginId];
                 saveConnectedPluginsMap(state.user.uid, map);
-                const m = document.getElementById('plugin-connect-modal'); m.classList.add('hidden'); m.classList.remove('flex');
+                const m = document.getElementById('plugin-connect-modal');
+                m.classList.add('hidden');
+                m.classList.remove('flex');
                 renderConnectedPlugins();
                 renderPluginsCatalog(document.getElementById('plugins-search-input').value);
                 showToast('Complemento desconectado.', 'info');
             });
 
             document.getElementById('close-plugin-connect-modal').addEventListener('click', () => {
-                const m = document.getElementById('plugin-connect-modal'); m.classList.add('hidden'); m.classList.remove('flex');
+                const m = document.getElementById('plugin-connect-modal');
+                m.classList.add('hidden');
+                m.classList.remove('flex');
             });
         }
 
