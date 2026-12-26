@@ -992,23 +992,24 @@
         ];
 
         // CONFIGURACIÓN OAUTH REAL DE GITHUB
-        const GITHUB_OAUTH_CONFIG = {
-            clientId: 'Ov23litMPYSxCMqGlXU4',
-            redirectUri: 'https://marceloto-krl-bcix.vercel.app/api/github-callback',
-            scope: 'read:user user:email'
-        };
+       const ROBLOX_OAUTH_CONFIG = {
+    clientId: '2322211280481645840',
+    redirectUri: 'https://marceloto-krl-bcix.vercel.app/api/roblox-callback',
+    scope: 'openid profile'
+};
 
-        function startGitHubOAuth() {
-            if (!GITHUB_OAUTH_CONFIG.clientId || GITHUB_OAUTH_CONFIG.clientId.startsWith('PEGA_AQUI')) {
-                showToast('Falta poner tu GITHUB_CLIENT_ID en el script.', 'warning');
-                return;
-            }
-            const authUrl = new URL('https://github.com/login/oauth/authorize');
-            authUrl.searchParams.set('client_id', GITHUB_OAUTH_CONFIG.clientId);
-            authUrl.searchParams.set('redirect_uri', GITHUB_OAUTH_CONFIG.redirectUri);
-            authUrl.searchParams.set('scope', GITHUB_OAUTH_CONFIG.scope);
-            window.location.href = authUrl.toString();
-        }
+function startRobloxOAuth() {
+    if (!ROBLOX_OAUTH_CONFIG.clientId || ROBLOX_OAUTH_CONFIG.clientId.startsWith('PEGA_AQUI')) {
+        showToast('Falta poner tu ROBLOX_CLIENT_ID en el script.', 'warning');
+        return;
+    }
+    const authUrl = new URL('https://apis.roblox.com/oauth/v1/authorize');
+    authUrl.searchParams.set('client_id', ROBLOX_OAUTH_CONFIG.clientId);
+    authUrl.searchParams.set('redirect_uri', ROBLOX_OAUTH_CONFIG.redirectUri);
+    authUrl.searchParams.set('response_type', 'code');
+    authUrl.searchParams.set('scope', ROBLOX_OAUTH_CONFIG.scope);
+    window.location.href = authUrl.toString();
+}
 
         function getConnectedPluginsMap(uid) {
             try { return JSON.parse(localStorage.getItem(PLUGINS_STORAGE_PREFIX + uid) || '{}'); } catch (_) { return {}; }
@@ -1040,12 +1041,10 @@
 
             const existing = getConnectedPluginsMap(state.user.uid)[pluginId];
 
-           if (pluginId === 'roblox-studio' && !existing) {
-    const currentAccount = state.user?.displayName || '';
-    const enteredAccount = window.prompt(
-        'Conectar Roblox Studio\n\nAsegúrate de tener Roblox Studio abierto con tu sesión iniciada.\nIngresa tu usuario de Roblox:',
-        currentAccount
-    );
+          if (pluginId === 'roblox-studio' && !existing) {
+    startRobloxOAuth();
+    return;
+}
     if (!enteredAccount) return;
 
     const placeName = window.prompt(
