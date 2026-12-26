@@ -70,87 +70,27 @@
             font-family: 'Inter', sans-serif;
             overflow-x: hidden;
         }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #27272a; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #3f3f46; }
 
-        ::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: transparent;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #27272a;
-            border-radius: 9999px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #3f3f46;
-        }
-
-        .prose-krl p {
-            margin-bottom: 0.75rem;
-            line-height: 1.65;
-        }
-        .prose-krl p:last-child {
-            margin-bottom: 0;
-        }
-        .prose-krl ul, .prose-krl ol {
-            margin-left: 1.25rem;
-            margin-bottom: 0.75rem;
-            list-style-type: disc;
-        }
-        .prose-krl ol {
-            list-style-type: decimal;
-        }
-        .prose-krl li {
-            margin-bottom: 0.35rem;
-        }
-        .prose-krl h1, .prose-krl h2, .prose-krl h3 {
-            font-weight: 700;
-            color: #ffffff;
-            margin-top: 1.1rem;
-            margin-bottom: 0.5rem;
-        }
+        .prose-krl p { margin-bottom: 0.75rem; line-height: 1.65; }
+        .prose-krl p:last-child { margin-bottom: 0; }
+        .prose-krl ul, .prose-krl ol { margin-left: 1.25rem; margin-bottom: 0.75rem; list-style-type: disc; }
+        .prose-krl ol { list-style-type: decimal; }
+        .prose-krl li { margin-bottom: 0.35rem; }
+        .prose-krl h1, .prose-krl h2, .prose-krl h3 { font-weight: 700; color: #ffffff; margin-top: 1.1rem; margin-bottom: 0.5rem; }
         .prose-krl h1 { font-size: 1.35rem; }
         .prose-krl h2 { font-size: 1.15rem; }
         .prose-krl h3 { font-size: 1.05rem; }
-        .prose-krl pre {
-            background-color: #121215;
-            border: 1px solid #27272a;
-            border-radius: 0.75rem;
-            padding: 0.85rem 1rem;
-            overflow-x: auto;
-            margin: 0.75rem 0;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.85rem;
-        }
-        .prose-krl code {
-            font-family: 'JetBrains Mono', monospace;
-            background-color: rgba(255,255,255,0.08);
-            padding: 0.15rem 0.35rem;
-            border-radius: 0.35rem;
-            font-size: 0.85em;
-            color: #c4b5fd;
-        }
-        .prose-krl pre code {
-            background-color: transparent;
-            padding: 0;
-            color: #e4e4e7;
-        }
-        .prose-krl blockquote {
-            border-left: 3px solid #6366f1;
-            padding-left: 0.85rem;
-            color: #a1a1aa;
-            font-style: italic;
-            margin: 0.75rem 0;
-        }
-        .prose-krl a {
-            color: #818cf8;
-            text-decoration: underline;
-        }
+        .prose-krl pre { background-color: #121215; border: 1px solid #27272a; border-radius: 0.75rem; padding: 0.85rem 1rem; overflow-x: auto; margin: 0.75rem 0; font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; }
+        .prose-krl code { font-family: 'JetBrains Mono', monospace; background-color: rgba(255,255,255,0.08); padding: 0.15rem 0.35rem; border-radius: 0.35rem; font-size: 0.85em; color: #c4b5fd; }
+        .prose-krl pre code { background-color: transparent; padding: 0; color: #e4e4e7; }
+        .prose-krl blockquote { border-left: 3px solid #6366f1; padding-left: 0.85rem; color: #a1a1aa; font-style: italic; margin: 0.75rem 0; }
+        .prose-krl a { color: #818cf8; text-decoration: underline; }
 
-        .typing-dot {
-            animation: typingBounce 1.4s infinite ease-in-out both;
-        }
+        .typing-dot { animation: typingBounce 1.4s infinite ease-in-out both; }
         .typing-dot:nth-child(1) { animation-delay: -0.32s; }
         .typing-dot:nth-child(2) { animation-delay: -0.16s; }
         @keyframes typingBounce {
@@ -331,7 +271,7 @@
                 </div>
                 <h2 class="text-xl sm:text-2xl font-bold text-white">Únete a Marceloto KRL</h2>
                 <p class="text-xs sm:text-sm text-zinc-400 mt-1">
-                    Crea tu cuenta gratis o inicia sesión para chatear sin límites.
+                    Crea tu cuenta gratis o inicia sesión con tu cuenta real de Google.
                 </p>
             </div>
 
@@ -378,55 +318,6 @@
                     <span>Entrar a Marceloto KRL</span>
                 </button>
             </form>
-        </div>
-    </div>
-
-    <!-- MODAL SELECTOR DE CUENTA ESTILO "ACCEDER CON GOOGLE" -->
-    <div id="google-chooser-modal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fade-in">
-        <div class="relative w-full max-w-[780px] rounded-[28px] bg-[#0e0e0e] border border-[#2d2e30] shadow-2xl overflow-hidden animate-slide-up">
-            <div class="px-6 py-4 flex items-center justify-between border-b border-[#2d2e30]">
-                <div class="flex items-center gap-3">
-                    <svg class="w-5 h-5" viewBox="0 0 24 24">
-                        <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
-                        <path fill="#34A853" d="M12 24c3.3 0 6.08-1.09 8.1-2.96l-3.88-3.05c-1.1.74-2.51 1.18-4.22 1.18-3.24 0-5.99-2.19-6.97-5.13H1.01v3.14C3.05 21.2 7.24 24 12 24Z"/>
-                        <path fill="#FBBC05" d="M5.03 14.04c-.25-.74-.39-1.54-.39-2.36 0-.82.14-1.62.39-2.36V6.18H1.01C.37 7.45 0 8.88 0 10.38s.37 2.93 1.01 4.2l4.02-3.14Z"/>
-                        <path fill="#EA4335" d="M12 4.75c1.79 0 3.41.62 4.68 1.82l3.51-3.51C18.07 1.19 15.3 0 12 0 7.24 0 3.05 2.8 1.01 6.82l4.02 3.14c.98-2.94 3.73-5.21 6.97-5.21Z"/>
-                    </svg>
-                    <span class="text-sm font-medium text-[#e3e3e3]">Acceder con Google</span>
-                </div>
-                <button type="button" id="close-google-chooser" class="p-1.5 rounded-full text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors">
-                    <i data-lucide="x" class="w-4 h-4"></i>
-                </button>
-            </div>
-
-            <div class="p-6 sm:p-10 grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
-                <div>
-                    <div class="w-12 h-12 rounded-xl bg-gradient-to-tr from-indigo-600 via-violet-600 to-fuchsia-500 flex items-center justify-center mb-5 shadow-lg shadow-indigo-500/20">
-                        <i data-lucide="sparkles" class="w-6 h-6 text-white"></i>
-                    </div>
-                    <h2 class="text-3xl sm:text-[34px] font-normal text-[#e3e3e3] tracking-tight leading-tight">Elige una cuenta</h2>
-                    <p class="text-sm text-[#c4c7c5] mt-3">Ir a <span class="text-[#a8c7fa] font-medium">Marceloto KRL</span></p>
-                </div>
-
-                <div>
-                    <div id="google-accounts-list" class="divide-y divide-[#2d2e30]"></div>
-                    <button type="button" id="google-use-another-btn" class="w-full flex items-center gap-3.5 py-3.5 px-2 text-left hover:bg-[#1f1f1f] transition-colors rounded-xl border-t border-[#2d2e30]">
-                        <div class="w-8 h-8 rounded-full bg-zinc-800 text-[#e3e3e3] flex items-center justify-center shrink-0">
-                            <i data-lucide="user-circle-2" class="w-5 h-5"></i>
-                        </div>
-                        <span class="text-sm font-medium text-[#e3e3e3]">Usar otra cuenta</span>
-                    </button>
-
-                    <form id="google-add-account-form" class="hidden mt-3 pt-3 border-t border-[#2d2e30] space-y-2.5">
-                        <input type="text" id="google-new-name" required placeholder="Tu nombre (ej: Marcelo)" class="w-full px-3.5 py-2 rounded-xl bg-[#1a1a1a] border border-[#3c4043] text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-[#a8c7fa]">
-                        <input type="email" id="google-new-email" required placeholder="tucorreo@gmail.com" class="w-full px-3.5 py-2 rounded-xl bg-[#1a1a1a] border border-[#3c4043] text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-[#a8c7fa]">
-                        <div class="flex justify-end gap-2 pt-1">
-                            <button type="button" id="google-cancel-add-btn" class="px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-400 hover:text-white hover:bg-zinc-800">Cancelar</button>
-                            <button type="submit" class="px-4 py-1.5 rounded-lg text-xs font-semibold bg-[#a8c7fa] hover:bg-[#8ab4f8] text-[#041e49]">Continuar</button>
-                        </div>
-                    </form>
-                </div>
-            </div>
         </div>
     </div>
 
@@ -616,7 +507,7 @@
         </div>
     </div>
 
-    <!-- MODAL: AUTORIZACIÓN ESTILO OAUTH ("Elige una cuenta → Permitir acceso") -->
+    <!-- MODAL: AUTORIZACIÓN ESTILO OAUTH CON FOTO REAL -->
     <div id="plugin-connect-modal" class="fixed inset-0 z-[95] hidden items-center justify-center p-4 bg-black/85 backdrop-blur-sm animate-fade-in">
         <div class="relative w-full max-w-md rounded-[28px] bg-[#0e0e10] border border-zinc-800 shadow-2xl overflow-hidden animate-slide-up">
             <div class="px-5 py-3.5 border-b border-zinc-800/80 flex items-center justify-between">
@@ -643,21 +534,15 @@
 
                     <div id="plugin-oauth-accounts-list" class="divide-y divide-zinc-800/80 border border-zinc-800/80 rounded-2xl bg-zinc-950/40 overflow-hidden"></div>
 
-                    <button type="button" id="plugin-oauth-use-other-btn" class="w-full flex items-center gap-3 px-3.5 py-3 rounded-xl hover:bg-zinc-900 border border-dashed border-zinc-800 text-left transition-colors">
-                        <div class="w-8 h-8 rounded-full bg-zinc-800 text-zinc-300 flex items-center justify-center shrink-0">
-                            <i data-lucide="user-plus" class="w-4 h-4"></i>
-                        </div>
-                        <span class="text-sm font-medium text-zinc-200">Usar otra cuenta</span>
+                    <button type="button" id="plugin-oauth-google-real-btn" class="w-full flex items-center justify-center gap-2.5 px-3.5 py-3 rounded-xl bg-white hover:bg-zinc-100 text-zinc-900 font-semibold text-xs transition-colors">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24">
+                            <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
+                            <path fill="#34A853" d="M12 24c3.3 0 6.08-1.09 8.1-2.96l-3.88-3.05c-1.1.74-2.51 1.18-4.22 1.18-3.24 0-5.99-2.19-6.97-5.13H1.01v3.14C3.05 21.2 7.24 24 12 24Z"/>
+                            <path fill="#FBBC05" d="M5.03 14.04c-.25-.74-.39-1.54-.39-2.36 0-.82.14-1.62.39-2.36V6.18H1.01C.37 7.45 0 8.88 0 10.38s.37 2.93 1.01 4.2l4.02-3.14Z"/>
+                            <path fill="#EA4335" d="M12 4.75c1.79 0 3.41.62 4.68 1.82l3.51-3.51C18.07 1.19 15.3 0 12 0 7.24 0 3.05 2.8 1.01 6.82l4.02 3.14c.98-2.94 3.73-5.21 6.97-5.21Z"/>
+                        </svg>
+                        <span>Usar otra cuenta de Google real</span>
                     </button>
-
-                    <form id="plugin-oauth-other-form" class="hidden space-y-2.5 pt-2">
-                        <input id="plugin-oauth-other-name" type="text" required placeholder="Nombre o usuario" class="w-full px-3.5 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-indigo-500">
-                        <input id="plugin-oauth-other-email" type="email" required placeholder="correo@ejemplo.com" class="w-full px-3.5 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-indigo-500">
-                        <div class="flex justify-end gap-2">
-                            <button type="button" id="plugin-oauth-cancel-other-btn" class="px-3 py-1.5 rounded-lg text-xs text-zinc-400 hover:text-white hover:bg-zinc-800">Cancelar</button>
-                            <button type="submit" class="px-3.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white">Continuar</button>
-                        </div>
-                    </form>
                 </div>
 
                 <!-- PASO 2: Pantalla de consentimiento ("Permitir acceso") -->
@@ -675,8 +560,8 @@
                         <h3 class="text-lg font-bold text-white leading-snug">
                             Marceloto KRL quiere acceder a tu cuenta de <span id="plugin-oauth-app-name-2"></span>
                         </h3>
-                        <div class="inline-flex items-center gap-2 mt-2.5 px-3 py-1 rounded-full bg-zinc-900 border border-zinc-800 text-xs text-zinc-300">
-                            <i data-lucide="user-circle-2" class="w-3.5 h-3.5 text-indigo-400"></i>
+                        <div class="inline-flex items-center gap-2 mt-2.5 px-3 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 text-xs text-zinc-200">
+                            <span id="plugin-oauth-selected-avatar"></span>
                             <span id="plugin-oauth-selected-email"></span>
                         </div>
                     </div>
@@ -685,10 +570,6 @@
                         <div class="text-xs font-semibold text-zinc-400 uppercase tracking-wider">Esto permitirá que Marceloto KRL:</div>
                         <ul id="plugin-oauth-scopes-list" class="space-y-2 text-xs text-zinc-200"></ul>
                     </div>
-
-                    <p class="text-[11px] text-zinc-500 leading-relaxed text-center">
-                        Puedes revocar este acceso en cualquier momento desde <span class="text-zinc-300">Configuración → Complementos</span>.
-                    </p>
 
                     <div class="flex items-center justify-between gap-2.5 pt-1">
                         <button type="button" id="plugin-disconnect-btn" class="hidden px-3.5 py-2.5 rounded-xl bg-red-500/15 hover:bg-red-500/25 text-xs font-semibold text-red-300 transition-colors">
@@ -708,8 +589,30 @@
         </div>
     </div>
 
-    <!-- LÓGICA DE APLICACIÓN, GEMINI API, CONFIGURACIÓN Y COMPLEMENTOS -->
+    <!-- LÓGICA DE APLICACIÓN, FIREBASE AUTH REAL, GEMINI API Y COMPLEMENTOS -->
     <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+        import {
+            getAuth,
+            GoogleAuthProvider,
+            signInWithPopup,
+            signOut,
+            onAuthStateChanged
+        } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBVVjDovHmHgIEV2hwGO9CkjBszVwwgbbI",
+            authDomain: "marceloto-krl.firebaseapp.com",
+            projectId: "marceloto-krl",
+            storageBucket: "marceloto-krl.firebasestorage.app",
+            messagingSenderId: "701140122262",
+            appId: "1:701140122262:web:d6f662dc63c620376060b7",
+            measurementId: "G-4WYPY42RJ5"
+        };
+
+        const fbApp = initializeApp(firebaseConfig);
+        const fbAuth = getAuth(fbApp);
+
         const state = {
             user: null,
             authMode: 'login',
@@ -752,23 +655,19 @@
             authPassword: document.getElementById('auth-password'),
             authErrorBox: document.getElementById('auth-error-box'),
             authSubmitBtn: document.getElementById('auth-submit-btn'),
-            googleChooserModal: document.getElementById('google-chooser-modal'),
-            closeGoogleChooser: document.getElementById('close-google-chooser'),
-            googleAccountsList: document.getElementById('google-accounts-list'),
-            googleUseAnotherBtn: document.getElementById('google-use-another-btn'),
-            googleAddAccountForm: document.getElementById('google-add-account-form'),
-            googleNewName: document.getElementById('google-new-name'),
-            googleNewEmail: document.getElementById('google-new-email'),
-            googleCancelAddBtn: document.getElementById('google-cancel-add-btn'),
             toastContainer: document.getElementById('toast-container')
         };
 
         function escapeHtml(str) {
-            return String(str)
-                .replace(/&/g, "&amp;")
-                .replace(/</g, "&lt;")
-                .replace(/>/g, "&gt;")
-                .replace(/"/g, "&quot;");
+            return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+        }
+
+        function renderAvatarHtml(userObj, sizeCls = 'w-6 h-6 text-xs') {
+            const name = userObj?.displayName || userObj?.email || 'U';
+            if (userObj?.photoURL) {
+                return `<img src="${escapeHtml(userObj.photoURL)}" alt="${escapeHtml(name)}" referrerpolicy="no-referrer" class="${sizeCls} rounded-full object-cover shrink-0">`;
+            }
+            return `<div class="${sizeCls} rounded-full bg-gradient-to-tr from-indigo-600 to-purple-500 text-white font-bold flex items-center justify-center shrink-0">${escapeHtml(name.charAt(0).toUpperCase())}</div>`;
         }
 
         function showToast(message, type = 'info') {
@@ -809,9 +708,8 @@
             dom.sendBtn.disabled = state.isGenerating || (!dom.chatInput.value.trim() && state.attachments.length === 0);
         }
 
-        // AUTENTICACIÓN
+        // AUTENTICACIÓN REAL CON GOOGLE (FIREBASE)
         const LOCAL_SESSION_KEY = 'marceloto_krl_user_session';
-        const SAVED_GOOGLE_ACCOUNTS_KEY = 'marceloto_krl_saved_google_accounts';
 
         function openAuthModal(defaultTab = 'login') {
             setAuthTab(defaultTab);
@@ -841,11 +739,10 @@
                 return;
             }
             const name = state.user.displayName || state.user.email?.split('@')[0] || 'Usuario KRL';
-            const initial = name.charAt(0).toUpperCase();
             dom.headerUserArea.innerHTML = `
                 <div class="flex items-center gap-2">
                     <div class="flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-full bg-zinc-900 border border-zinc-800">
-                        <div class="w-6 h-6 rounded-full bg-gradient-to-tr from-indigo-600 to-purple-500 text-white text-xs font-bold flex items-center justify-center">${escapeHtml(initial)}</div>
+                        ${renderAvatarHtml(state.user, 'w-6 h-6 text-xs')}
                         <span class="text-xs font-medium text-zinc-200 max-w-[100px] sm:max-w-[140px] truncate">${escapeHtml(name)}</span>
                     </div>
                     <button id="open-settings-btn" class="p-2 rounded-full text-zinc-400 hover:text-white hover:bg-zinc-800/80 transition-colors" title="Configuración">
@@ -860,63 +757,34 @@
             document.getElementById('logout-btn').addEventListener('click', handleLogout);
         }
 
-        function getSavedGoogleAccounts() {
-            try { return JSON.parse(localStorage.getItem(SAVED_GOOGLE_ACCOUNTS_KEY) || '[]'); } catch (_) { return []; }
-        }
-
-        function saveGoogleAccountToList(displayName, email) {
-            const list = getSavedGoogleAccounts().filter(a => a.email.toLowerCase() !== email.toLowerCase());
-            const colors = ['bg-orange-600', 'bg-purple-600', 'bg-emerald-600', 'bg-blue-600', 'bg-rose-600'];
-            list.unshift({ displayName, email, color: colors[list.length % colors.length] });
-            localStorage.setItem(SAVED_GOOGLE_ACCOUNTS_KEY, JSON.stringify(list.slice(0, 6)));
-        }
-
-        function openGoogleChooserModal() {
-            closeAuthModal();
-            dom.googleAddAccountForm.classList.add('hidden');
-            dom.googleUseAnotherBtn.classList.remove('hidden');
-            const accounts = getSavedGoogleAccounts();
-            if (accounts.length === 0) {
-                dom.googleAccountsList.innerHTML = '';
-                dom.googleAddAccountForm.classList.remove('hidden');
-                dom.googleUseAnotherBtn.classList.add('hidden');
-            } else {
-                dom.googleAccountsList.innerHTML = accounts.map((acc, i) => `
-                    <button type="button" data-pick-google="${i}" class="w-full flex items-center gap-3.5 py-3.5 px-2 text-left hover:bg-[#1f1f1f] transition-colors rounded-xl">
-                        <div class="w-8 h-8 rounded-full ${acc.color || 'bg-indigo-600'} text-white text-sm font-medium flex items-center justify-center shrink-0">${escapeHtml((acc.displayName || 'U').charAt(0).toUpperCase())}</div>
-                        <div class="min-w-0">
-                            <div class="text-sm font-medium text-[#e3e3e3] truncate">${escapeHtml(acc.displayName)}</div>
-                            <div class="text-xs text-[#c4c7c5] truncate">${escapeHtml(acc.email)}</div>
-                        </div>
-                    </button>`).join('');
-                dom.googleAccountsList.querySelectorAll('[data-pick-google]').forEach(btn => {
-                    btn.addEventListener('click', () => {
-                        const picked = accounts[Number(btn.dataset.pickGoogle)];
-                        if (!picked) return;
-                        activateFallbackAccount({ displayName: picked.displayName, email: picked.email });
-                        closeGoogleChooserModal();
-                        showToast(`¡Bienvenido, ${picked.displayName}!`, 'success');
-                        dom.chatInput.focus();
-                    });
-                });
-            }
-            dom.googleChooserModal.classList.remove('hidden');
-            dom.googleChooserModal.classList.add('flex');
-            lucide.createIcons({ nodes: [dom.googleChooserModal] });
-        }
-
-        function closeGoogleChooserModal() {
-            dom.googleChooserModal.classList.add('hidden');
-            dom.googleChooserModal.classList.remove('flex');
-        }
-
-        function activateFallbackAccount(profileData) {
-            const uid = 'krl_' + btoa(profileData.email || profileData.displayName || 'google_user').replace(/[^a-zA-Z0-9]/g, '').slice(0, 20);
-            const userObj = { uid, displayName: profileData.displayName || 'Usuario Google', email: profileData.email || 'usuario@marcelotokrl.ai' };
+        async function signInWithRealGoogle() {
+            const provider = new GoogleAuthProvider();
+            provider.setCustomParameters({ prompt: 'select_account' });
+            const result = await signInWithPopup(fbAuth, provider);
+            const u = result.user;
+            const userObj = {
+                uid: u.uid,
+                displayName: u.displayName || u.email?.split('@')[0] || 'Usuario Google',
+                email: u.email || '',
+                photoURL: u.photoURL || ''
+            };
             localStorage.setItem(LOCAL_SESSION_KEY, JSON.stringify(userObj));
             state.user = userObj;
             renderUserHeader();
             subscribeToUserChats(userObj.uid);
+            return userObj;
+        }
+
+        async function handleGoogleLoginClick() {
+            try {
+                const u = await signInWithRealGoogle();
+                closeAuthModal();
+                showToast(`¡Bienvenido, ${u.displayName}!`, 'success');
+                dom.chatInput.focus();
+            } catch (err) {
+                console.error('Error Google Sign-In:', err);
+                showToast(`No se pudo iniciar con Google (${err.code || err.message}).`, 'error');
+            }
         }
 
         function handleEmailAuthSubmit(e) {
@@ -924,14 +792,20 @@
             const email = dom.authEmail.value.trim();
             const name = dom.authName.value.trim();
             const displayName = name || email.split('@')[0];
-            activateFallbackAccount({ displayName, email });
+            const uid = 'krl_' + btoa(email).replace(/[^a-zA-Z0-9]/g, '').slice(0, 20);
+            const userObj = { uid, displayName, email, photoURL: '' };
+            localStorage.setItem(LOCAL_SESSION_KEY, JSON.stringify(userObj));
+            state.user = userObj;
+            renderUserHeader();
+            subscribeToUserChats(userObj.uid);
             closeAuthModal();
             dom.authForm.reset();
             showToast(`¡Sesión iniciada como ${displayName}!`, 'success');
             dom.chatInput.focus();
         }
 
-        function handleLogout() {
+        async function handleLogout() {
+            try { await signOut(fbAuth); } catch (_) {}
             localStorage.removeItem(LOCAL_SESSION_KEY);
             state.user = null;
             state.chats = [];
@@ -1088,7 +962,7 @@
             toggleSidebar(false);
         }
 
-        // COMPLEMENTOS Y CATÁLOGO EXPANDIDO (OAuth)
+        // COMPLEMENTOS Y CATÁLOGO EXPANDIDO (OAuth con foto real de Google)
         const PLUGINS_STORAGE_PREFIX = 'marceloto_krl_plugins_v2_';
         let activePluginCategory = 'Todos';
         let pendingConnectPluginId = null;
@@ -1139,11 +1013,7 @@
                 'Productividad': ['Leer tus notas, documentos y calendarios', 'Crear o actualizar tareas bajo tu instrucción', 'Ver información básica de tu cuenta'],
                 'Finanzas': ['Consultar saldos, facturas y movimientos', 'Generar resúmenes de gastos', 'Ver información básica de tu cuenta']
             };
-            return byCat[plugin.category] || [
-                `Acceder a tus datos en ${plugin.name}`,
-                'Ejecutar consultas y resúmenes según lo que pidas en el chat',
-                'Ver información básica de tu perfil'
-            ];
+            return byCat[plugin.category] || [`Acceder a tus datos en ${plugin.name}`, 'Ejecutar consultas y resúmenes según lo que pidas en el chat', 'Ver información básica de tu perfil'];
         }
 
         function showOAuthStep(step) {
@@ -1177,37 +1047,25 @@
 
             document.getElementById('plugin-disconnect-btn').classList.toggle('hidden', !existing);
 
-            const saved = getSavedGoogleAccounts();
-            const candidates = [
-                { displayName: state.user.displayName || 'Mi cuenta', email: state.user.email || 'usuario@marcelotokrl.ai', color: 'bg-indigo-600' },
-                ...saved.filter(a => a.email.toLowerCase() !== (state.user.email || '').toLowerCase())
-            ];
-
             const listEl = document.getElementById('plugin-oauth-accounts-list');
-            listEl.innerHTML = candidates.map((acc, i) => `
-                <button type="button" data-oauth-pick="${i}" class="w-full flex items-center gap-3 px-3.5 py-3 text-left hover:bg-zinc-900 transition-colors">
-                    <div class="w-8 h-8 rounded-full ${acc.color || 'bg-indigo-600'} text-white text-xs font-bold flex items-center justify-center shrink-0">
-                        ${escapeHtml((acc.displayName || acc.email || 'U').charAt(0).toUpperCase())}
-                    </div>
+            listEl.innerHTML = `
+                <button type="button" id="plugin-oauth-pick-current" class="w-full flex items-center gap-3 px-3.5 py-3 text-left hover:bg-zinc-900 transition-colors">
+                    ${renderAvatarHtml(state.user, 'w-9 h-9 text-xs')}
                     <div class="min-w-0">
-                        <div class="text-sm font-medium text-white truncate">${escapeHtml(acc.displayName)}</div>
-                        <div class="text-xs text-zinc-400 truncate">${escapeHtml(acc.email)}</div>
+                        <div class="text-sm font-medium text-white truncate">${escapeHtml(state.user.displayName || 'Mi cuenta')}</div>
+                        <div class="text-xs text-zinc-400 truncate">${escapeHtml(state.user.email || '')}</div>
                     </div>
-                </button>`).join('');
-
-            listEl.querySelectorAll('[data-oauth-pick]').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    pendingOAuthAccount = candidates[Number(btn.dataset.oauthPick)];
-                    document.getElementById('plugin-oauth-selected-email').textContent = pendingOAuthAccount.email;
-                    showOAuthStep('consent');
-                });
+                </button>`;
+            document.getElementById('plugin-oauth-pick-current').addEventListener('click', () => {
+                pendingOAuthAccount = { displayName: state.user.displayName, email: state.user.email, photoURL: state.user.photoURL || '' };
+                document.getElementById('plugin-oauth-selected-avatar').innerHTML = renderAvatarHtml(pendingOAuthAccount, 'w-5 h-5 text-[10px]');
+                document.getElementById('plugin-oauth-selected-email').textContent = pendingOAuthAccount.email;
+                showOAuthStep('consent');
             });
 
-            document.getElementById('plugin-oauth-other-form').classList.add('hidden');
-            document.getElementById('plugin-oauth-use-other-btn').classList.remove('hidden');
-
             if (existing) {
-                pendingOAuthAccount = { displayName: existing.accountName || existing.account, email: existing.account };
+                pendingOAuthAccount = { displayName: existing.accountName || existing.account, email: existing.account, photoURL: existing.photoURL || state.user.photoURL || '' };
+                document.getElementById('plugin-oauth-selected-avatar').innerHTML = renderAvatarHtml(pendingOAuthAccount, 'w-5 h-5 text-[10px]');
                 document.getElementById('plugin-oauth-selected-email').textContent = existing.account;
                 showOAuthStep('consent');
             } else {
@@ -1545,23 +1403,8 @@
             dom.closeAuthModal.addEventListener('click', closeAuthModal);
             dom.tabLogin.addEventListener('click', () => setAuthTab('login'));
             dom.tabRegister.addEventListener('click', () => setAuthTab('register'));
-            dom.googleAuthBtn.addEventListener('click', openGoogleChooserModal);
+            dom.googleAuthBtn.addEventListener('click', handleGoogleLoginClick);
             dom.authForm.addEventListener('submit', handleEmailAuthSubmit);
-
-            dom.closeGoogleChooser.addEventListener('click', closeGoogleChooserModal);
-            dom.googleUseAnotherBtn.addEventListener('click', () => { dom.googleUseAnotherBtn.classList.add('hidden'); dom.googleAddAccountForm.classList.remove('hidden'); dom.googleNewName.focus(); });
-            dom.googleCancelAddBtn.addEventListener('click', () => { dom.googleAddAccountForm.classList.add('hidden'); dom.googleUseAnotherBtn.classList.remove('hidden'); });
-            dom.googleAddAccountForm.addEventListener('submit', (e) => {
-                e.preventDefault();
-                const displayName = dom.googleNewName.value.trim();
-                const email = dom.googleNewEmail.value.trim();
-                if (!displayName || !email) return;
-                saveGoogleAccountToList(displayName, email);
-                activateFallbackAccount({ displayName, email });
-                dom.googleAddAccountForm.reset();
-                closeGoogleChooserModal();
-                showToast(`¡Bienvenido, ${displayName}!`, 'success');
-            });
 
             document.getElementById('close-settings-modal').addEventListener('click', closeSettingsModal);
             document.getElementById('settings-tab-account').addEventListener('click', () => switchSettingsTab('account'));
@@ -1638,7 +1481,7 @@
             });
             document.getElementById('pw-changed-continue-btn').addEventListener('click', () => { const ok = document.getElementById('password-changed-modal'); ok.classList.add('hidden'); ok.classList.remove('flex'); switchSettingsTab('security'); });
 
-            // Catálogo y conexión de complementos (OAuth)
+            // Catálogo y conexión de complementos
             document.getElementById('open-plugins-catalog-btn').addEventListener('click', () => {
                 activePluginCategory = 'Todos';
                 const search = document.getElementById('plugins-search-input');
@@ -1651,33 +1494,21 @@
             document.getElementById('close-plugins-catalog-modal').addEventListener('click', () => { const m = document.getElementById('plugins-catalog-modal'); m.classList.add('hidden'); m.classList.remove('flex'); });
             document.getElementById('plugins-search-input').addEventListener('input', (e) => renderPluginsCatalog(e.target.value));
 
-            document.getElementById('plugin-oauth-use-other-btn').addEventListener('click', () => {
-                document.getElementById('plugin-oauth-use-other-btn').classList.add('hidden');
-                document.getElementById('plugin-oauth-other-form').classList.remove('hidden');
-                document.getElementById('plugin-oauth-other-name').focus();
-            });
-
-            document.getElementById('plugin-oauth-cancel-other-btn').addEventListener('click', () => {
-                document.getElementById('plugin-oauth-other-form').classList.add('hidden');
-                document.getElementById('plugin-oauth-use-other-btn').classList.remove('hidden');
-            });
-
-            document.getElementById('plugin-oauth-other-form').addEventListener('submit', (e) => {
-                e.preventDefault();
-                const displayName = document.getElementById('plugin-oauth-other-name').value.trim();
-                const email = document.getElementById('plugin-oauth-other-email').value.trim();
-                if (!displayName || !email) return;
-                saveGoogleAccountToList(displayName, email);
-                pendingOAuthAccount = { displayName, email };
-                document.getElementById('plugin-oauth-selected-email').textContent = email;
-                document.getElementById('plugin-oauth-other-form').reset();
-                showOAuthStep('consent');
+            document.getElementById('plugin-oauth-google-real-btn').addEventListener('click', async () => {
+                try {
+                    const u = await signInWithRealGoogle();
+                    pendingOAuthAccount = { displayName: u.displayName, email: u.email, photoURL: u.photoURL };
+                    document.getElementById('plugin-oauth-selected-avatar').innerHTML = renderAvatarHtml(pendingOAuthAccount, 'w-5 h-5 text-[10px]');
+                    document.getElementById('plugin-oauth-selected-email').textContent = u.email;
+                    showOAuthStep('consent');
+                } catch (err) {
+                    showToast(`No se pudo elegir cuenta de Google (${err.code || err.message}).`, 'error');
+                }
             });
 
             document.getElementById('plugin-oauth-back-btn').addEventListener('click', () => {
                 const m = document.getElementById('plugin-connect-modal');
-                m.classList.add('hidden');
-                m.classList.remove('flex');
+                m.classList.add('hidden'); m.classList.remove('flex');
             });
 
             document.getElementById('plugin-oauth-allow-btn').addEventListener('click', () => {
@@ -1686,13 +1517,13 @@
                 map[pendingConnectPluginId] = {
                     account: pendingOAuthAccount.email,
                     accountName: pendingOAuthAccount.displayName,
+                    photoURL: pendingOAuthAccount.photoURL || '',
                     allowAi: true,
                     updatedAt: Date.now()
                 };
                 saveConnectedPluginsMap(state.user.uid, map);
                 const m = document.getElementById('plugin-connect-modal');
-                m.classList.add('hidden');
-                m.classList.remove('flex');
+                m.classList.add('hidden'); m.classList.remove('flex');
                 renderConnectedPlugins();
                 renderPluginsCatalog(document.getElementById('plugins-search-input').value);
                 showToast('Acceso concedido correctamente.', 'success');
@@ -1704,8 +1535,7 @@
                 delete map[pendingConnectPluginId];
                 saveConnectedPluginsMap(state.user.uid, map);
                 const m = document.getElementById('plugin-connect-modal');
-                m.classList.add('hidden');
-                m.classList.remove('flex');
+                m.classList.add('hidden'); m.classList.remove('flex');
                 renderConnectedPlugins();
                 renderPluginsCatalog(document.getElementById('plugins-search-input').value);
                 showToast('Complemento desconectado.', 'info');
@@ -1713,21 +1543,37 @@
 
             document.getElementById('close-plugin-connect-modal').addEventListener('click', () => {
                 const m = document.getElementById('plugin-connect-modal');
-                m.classList.add('hidden');
-                m.classList.remove('flex');
+                m.classList.add('hidden'); m.classList.remove('flex');
             });
         }
 
         window.addEventListener('DOMContentLoaded', () => {
             lucide.createIcons();
             initEventListeners();
-            const saved = localStorage.getItem(LOCAL_SESSION_KEY);
-            if (saved) {
-                try { state.user = JSON.parse(saved); renderUserHeader(); subscribeToUserChats(state.user.uid); }
-                catch (_) { localStorage.removeItem(LOCAL_SESSION_KEY); renderUserHeader(); }
-            } else {
-                renderUserHeader();
-            }
+
+            // Restaurar sesión real de Firebase si existe
+            onAuthStateChanged(fbAuth, (fbUser) => {
+                if (fbUser) {
+                    const userObj = {
+                        uid: fbUser.uid,
+                        displayName: fbUser.displayName || fbUser.email?.split('@')[0] || 'Usuario Google',
+                        email: fbUser.email || '',
+                        photoURL: fbUser.photoURL || ''
+                    };
+                    localStorage.setItem(LOCAL_SESSION_KEY, JSON.stringify(userObj));
+                    state.user = userObj;
+                    renderUserHeader();
+                    subscribeToUserChats(userObj.uid);
+                    return;
+                }
+                const saved = localStorage.getItem(LOCAL_SESSION_KEY);
+                if (saved) {
+                    try { state.user = JSON.parse(saved); renderUserHeader(); subscribeToUserChats(state.user.uid); }
+                    catch (_) { localStorage.removeItem(LOCAL_SESSION_KEY); renderUserHeader(); }
+                } else {
+                    renderUserHeader();
+                }
+            });
         });
     </script>
 </body>
