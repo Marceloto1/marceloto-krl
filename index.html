@@ -2035,7 +2035,7 @@ async function sendVerificationCode() {
 
     const toEmail = state.user?.email || '';
     if (!toEmail || !window.emailjs) {
-        showToast(`Código de prueba para ${toEmail || 'tu correo'}: ${newCode}`, 'info');
+        showToast('No se pudo conectar con el servicio de correo.', 'error');
         return;
     }
 
@@ -2048,8 +2048,8 @@ async function sendVerificationCode() {
         });
         showToast(`Código enviado a ${toEmail}. Revisa tu bandeja o spam.`, 'success');
     } catch (err) {
-        console.error('Error EmailJS:', err);
-        showToast(`No se pudo enviar por correo. Código respaldo: ${newCode}`, 'warning');
+        console.error('Error EmailJS:', err?.text || err);
+        showToast('No se pudo enviar el correo. Intenta nuevamente.', 'error');
     }
 }
         
