@@ -1236,7 +1236,7 @@
         return 0;
     }
 
-    const allowedTypes = new Set(['create_folder', 'create_part', 'create_script', 'create_ui']);
+    const allowedTypes = new Set(['create_folder', 'create_part', 'create_script', 'create_ui', 'delete_object']);
     let sent = 0;
 
     for (const act of actions) {
@@ -1290,19 +1290,17 @@
             }
             contents.push({ role: "user", parts: currentParts });
 
-            const studioInstruction = connectedMap['roblox-studio']?.allowAi
-    ? `Cuando el usuario pida construir algo en Roblox Studio, incluye AL FINAL un bloque \`\`\`studio_actions con JSON válido:
+          const studioInstruction = connectedMap['roblox-studio']?.allowAi
+    ? `Cuando el usuario pida construir, modificar o borrar cosas en Roblox Studio, incluye AL FINAL un bloque \`\`\`studio_actions con JSON válido:
 {"actions":[
+  {"type":"delete_object","name":"Juego_Juicio_TikTok","parent":"Workspace"},
   {"type":"create_folder","name":"Casa_KRL","parent":"Workspace"},
   {"type":"create_part","name":"Piso","parent":"Casa_KRL","size":[36,1,36],"position":[0,0,0],"material":"WoodPlanks","color":[130,90,60],"anchored":true},
-  {"type":"create_script","name":"DoorHandler","parent":"ServerScriptService","scriptType":"Script","code":"-- Luau"},
-  {"type":"create_ui","name":"HUD_Casa","parent":"StarterGui","elements":[{"class":"Frame","name":"Panel","size":[0.25,0,0.12,0],"position":[0.02,0,0.82,0]},{"class":"TextButton","name":"BtnPuerta","text":"Abrir puerta"}]}
+  {"type":"create_script","name":"DoorHandler","parent":"ServerScriptService","scriptType":"Script","code":"-- Luau"}
 ]}
 Reglas:
-- Para casas o mapas, crea SIEMPRE una carpeta contenedora y al menos 12-25 partes (piso, 4 muros con vano de puerta/ventanas, marco, techo a dos aguas o losa con borde, escalones, iluminación/luces).
-- Usa materiales válidos de Roblox (SmoothPlastic, WoodPlanks, Brick, Concrete, Glass, Neon, Metal).
-- Incluye scripts Luau modernos (usa task.wait, Animator si hay animaciones, y valida referencias con WaitForChild/FindFirstChild).
-- Si pide UI, incluye create_ui con jerarquía clara.`
+- Si el usuario pide "empezar de 0", "borrar lo anterior" o "quitar lo que pusiste", usa {"type":"delete_object","name":"NombreExacto","parent":"Workspace"} (o ServerScriptService / StarterGui) antes de crear lo nuevo.
+- NUNCA borres Workspace, ServerScriptService, ReplicatedStorage, StarterGui, StarterPlayer ni Terrain.`
     : '';
 
             const body = {
