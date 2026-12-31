@@ -1288,7 +1288,7 @@ import {
             const resBlob = await fetch(fileObj.dataUrl);
             const blob = await resBlob.blob();
 
-            const uploadUrl = `[https://generativelanguage.googleapis.com/upload/v1beta/files?key=$](https://generativelanguage.googleapis.com/upload/v1beta/files?key=$){encodeURIComponent(apiKey)}`;
+           const uploadUrl = `https://generativelanguage.googleapis.com/upload/v1beta/files?key=${encodeURIComponent(apiKey)}`;
             const startResponse = await fetch(uploadUrl, {
                 method: "POST",
                 headers: {
