@@ -4,24 +4,24 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Marceloto KRL • IA Pro Max Ilimitada</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✨</text></svg>">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✨</text></svg>">
 
     <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="[https://cdn.tailwindcss.com](https://cdn.tailwindcss.com)"></script>
 
     <!-- Google Fonts: Inter & JetBrains Mono -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="[https://fonts.googleapis.com](https://fonts.googleapis.com)">
+    <link rel="preconnect" href="[https://fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin>
+    <link href="[https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap](https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap)" rel="stylesheet">
 
     <!-- Marked.js para renderizado de Markdown -->
-    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="[https://cdn.jsdelivr.net/npm/marked/marked.min.js](https://cdn.jsdelivr.net/npm/marked/marked.min.js)"></script>
 
     <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="[https://unpkg.com/lucide@latest](https://unpkg.com/lucide@latest)"></script>
 
     <!-- EmailJS SDK -->
-    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script src="[https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js](https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js)"></script>
 
     <script>
         tailwind.config = {
@@ -601,14 +601,14 @@
 
     <!-- LÓGICA DE APLICACIÓN, FIREBASE AUTH REAL, GEMINI API Y COMPLEMENTOS -->
     <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+        import { initializeApp } from "[https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js](https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js)";
         import {
             getAuth,
             GoogleAuthProvider,
             signInWithPopup,
             signOut,
             onAuthStateChanged
-        } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+        } from "[https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js](https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js)";
 
         const firebaseConfig = {
             apiKey: "AIzaSyAY4YX1bGtoIf8bnsqlWe88iacBLB_7rW0",
@@ -873,8 +873,8 @@
                     if (durationSec > 600) { showToast(`"${file.name}" supera los 10 minutos.`, "error"); continue; }
                     const previewUrl = URL.createObjectURL(file);
                     const dataUrl = await readFileAsDataURL(file);
-const base64 = dataUrl.split(',')[1];
-state.attachments.push({ id: crypto.randomUUID(), name: file.name, mimeType: file.type, category: 'video', size: file.size, duration: Math.round(durationSec), previewUrl, dataUrl, base64, fileUri: null });
+                    const base64 = dataUrl.split(',')[1];
+                    state.attachments.push({ id: crypto.randomUUID(), name: file.name, mimeType: file.type, category: 'video', size: file.size, duration: Math.round(durationSec), previewUrl, dataUrl, base64, fileUri: null });
                     currentVideos++;
                 } else {
                     const dataUrl = await readFileAsDataURL(file);
@@ -921,7 +921,24 @@ state.attachments.push({ id: crypto.randomUUID(), name: file.name, mimeType: fil
             if (!state.user || !state.currentChatId) return;
             const firstUserMsg = state.messages.find(m => m.role === 'user');
             const title = firstUserMsg ? (firstUserMsg.text.slice(0, 42) || 'Archivos multimedia') : 'Nueva conversación';
-            const payload = { id: state.currentChatId, title, updatedAt: Date.now(), messages: state.messages.map(m => ({ id: m.id, role: m.role, text: m.text, timestamp: m.timestamp })) };
+            const payload = {
+                id: state.currentChatId,
+                title,
+                updatedAt: Date.now(),
+                messages: state.messages.map(m => ({
+                    id: m.id,
+                    role: m.role,
+                    text: m.text,
+                    timestamp: m.timestamp,
+                    attachments: (m.attachments || []).map(a => ({
+                        id: a.id,
+                        name: a.name,
+                        mimeType: a.mimeType,
+                        category: a.category,
+                        fileUri: a.fileUri || null
+                    }))
+                }))
+            };
             const updated = [payload, ...getLocalChats(state.user.uid).filter(c => c.id !== state.currentChatId)].sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
             saveLocalChats(state.user.uid, updated);
             state.chats = updated;
@@ -994,7 +1011,7 @@ state.attachments.push({ id: crypto.randomUUID(), name: file.name, mimeType: fil
         // CONFIGURACIÓN OAUTH REAL DE ROBLOX
         const ROBLOX_OAUTH_CONFIG = {
             clientId: '2322211280481645840',
-            redirectUri: 'https://marceloto-krl-bcix.vercel.app/api/roblox-callback',
+            redirectUri: '[https://marceloto-krl-bcix.vercel.app/api/roblox-callback](https://marceloto-krl-bcix.vercel.app/api/roblox-callback)',
             scope: 'openid profile'
         };
 
@@ -1003,7 +1020,7 @@ state.attachments.push({ id: crypto.randomUUID(), name: file.name, mimeType: fil
                 showToast('Falta poner tu ROBLOX_CLIENT_ID en el script.', 'warning');
                 return;
             }
-            const authUrl = new URL('https://apis.roblox.com/oauth/v1/authorize');
+            const authUrl = new URL('[https://apis.roblox.com/oauth/v1/authorize](https://apis.roblox.com/oauth/v1/authorize)');
             authUrl.searchParams.set('client_id', ROBLOX_OAUTH_CONFIG.clientId);
             authUrl.searchParams.set('redirect_uri', ROBLOX_OAUTH_CONFIG.redirectUri);
             authUrl.searchParams.set('response_type', 'code');
@@ -1218,196 +1235,198 @@ state.attachments.push({ id: crypto.randomUUID(), name: file.name, mimeType: fil
         }
 
         // PUENTE EN VIVO CON ROBLOX STUDIO
-        const STUDIO_BRIDGE_URL = 'https://marceloto-krl-bcix.vercel.app/api/studio-bridge';
+        const STUDIO_BRIDGE_URL = '[https://marceloto-krl-bcix.vercel.app/api/studio-bridge](https://marceloto-krl-bcix.vercel.app/api/studio-bridge)';
 
-       async function dispatchStudioActionsFromReply(replyText) {
-    if (!state.user) return 0;
-    const connected = getConnectedPluginsMap(state.user.uid)['roblox-studio'];
-    if (!connected?.allowAi) return 0;
+        async function dispatchStudioActionsFromReply(replyText) {
+            if (!state.user) return 0;
+            const connected = getConnectedPluginsMap(state.user.uid)['roblox-studio'];
+            if (!connected?.allowAi) return 0;
 
-    const match = replyText.match(/```studio_actions\s*([\s\S]*?)```/i);
-    if (!match) return 0;
+            const match = replyText.match(/```studio_actions\s*([\s\S]*?)```/i);
+            if (!match) return 0;
 
-    let actions = [];
-    try {
-        const parsed = JSON.parse(match[1].trim());
-        actions = Array.isArray(parsed) ? parsed : (parsed.actions || []);
-    } catch (_) {
-        return 0;
-    }
-
-    const allowedTypes = new Set(['create_folder', 'create_part', 'create_script', 'create_ui', 'delete_object']);
-    let sent = 0;
-
-    for (const act of actions) {
-        if (!act?.type || !allowedTypes.has(act.type)) continue;
-        const payload = {
-            type: act.type,
-            name: act.name || 'Objeto_KRL',
-            parent: act.parent || 'Workspace',
-            size: act.size,
-            position: act.position,
-            color: act.color,
-            material: act.material || 'SmoothPlastic',
-            anchored: act.anchored !== false,
-            scriptType: act.scriptType || 'Script',
-            code: act.code || '',
-            elements: Array.isArray(act.elements) ? act.elements : []
-        };
-
-        const res = await fetch(STUDIO_BRIDGE_URL, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-        });
-        if (res.ok) sent++;
-    }
-    return sent;
-}
-        // GEMINI API (CON CONTEXTO DE COMPLEMENTOS)
-        // Función para subir archivos pesados (videos y fotos) a la API de Google Files
-async function uploadToGeminiFiles(fileObj, apiKey) {
-    if (!fileObj.dataUrl) return null;
-    
-    // Convertir dataUrl/base64 a Blob real
-    const resBlob = await fetch(fileObj.dataUrl);
-    const blob = await resBlob.blob();
-
-    // 1. Iniciar subida resumible (Resumable Upload)
-    const uploadUrl = `https://generativelanguage.googleapis.com/upload/v1beta/files?key=${encodeURIComponent(apiKey)}`;
-    const startResponse = await fetch(uploadUrl, {
-        method: "POST",
-        headers: {
-            "X-Goog-Upload-Protocol": "resumable",
-            "X-Goog-Upload-Command": "start",
-            "X-Goog-Upload-Header-Content-Length": blob.size,
-            "X-Goog-Upload-Header-Content-Type": fileObj.mimeType,
-            "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-            file: { displayName: fileObj.name || "video_adjunto" }
-        })
-    });
-
-    if (!startResponse.ok) throw new Error("No se pudo iniciar la carga del video en Google");
-    
-    const targetUrl = startResponse.headers.get("X-Goog-Upload-URL");
-    if (!targetUrl) throw new Error("Google no devolvió URL de subida");
-
-    // 2. Subir el archivo completo
-    const uploadResponse = await fetch(targetUrl, {
-        method: "POST",
-        headers: {
-            "X-Goog-Upload-Offset": "0",
-            "X-Goog-Upload-Command": "upload, finalize",
-            "Content-Length": blob.size
-        },
-        body: blob
-    });
-
-    if (!uploadResponse.ok) throw new Error("Error al subir los datos del video");
-
-    const data = await uploadResponse.json();
-    return {
-        fileUri: data.file?.uri,
-        mimeType: data.file?.mimeType
-    };
-}
-
-async function callMarcelotoKRL(userPrompt, attachments, historyMessages) {
-    const apiKey = localStorage.getItem(GEMINI_KEY_STORAGE)?.trim() || "";
-    if (!apiKey) throw new Error("Falta tu Gemini API Key. Agrégala en Configuración → Cuenta.");
-
-    const connectedMap = state.user ? getConnectedPluginsMap(state.user.uid) : {};
-    const activeApps = PLUGINS_CATALOG
-        .filter(p => connectedMap[p.id]?.allowAi)
-        .map(p => {
-            const info = connectedMap[p.id];
-            return p.id === 'roblox-studio' && info.studioPlace
-                ? `${p.name} (${info.account || 'conectada'}, experiencia: ${info.studioPlace})`
-                : `${p.name} (${info.account || 'conectada'})`;
-        });
-
-    const contents = historyMessages.slice(-20).map(m => {
-        const parts = [];
-        if (m.text) parts.push({ text: m.text });
-        for (const att of (m.attachments || [])) {
-            if (att.fileUri) {
-                parts.push({ fileData: { fileUri: att.fileUri, mimeType: att.mimeType } });
-            } else if (att.base64 && (att.category === "image" || att.category === "video")) {
-                parts.push({ inlineData: { mimeType: att.mimeType, data: att.base64 } });
-            }
-        }
-        return parts.length ? { role: m.role === "user" ? "user" : "model", parts } : null;
-    }).filter(Boolean);
-
-    const currentParts = [{ text: userPrompt || "Analiza los archivos adjuntos." }];
-
-    // Subir cada archivo adjunto si es video o si es pesado
-    for (const att of (attachments || [])) {
-        if (att.category === "video" || att.size > 8 * 1024 * 1024) {
-            showToast(`Preparando y procesando video...`, "info");
+            let actions = [];
             try {
-                const fileRef = await uploadToGeminiFiles(att, apiKey);
-                if (fileRef) {
-                    att.fileUri = fileRef.fileUri; // Guardarlo en el adjunto
-                    currentParts.push({ fileData: { fileUri: fileRef.fileUri, mimeType: fileRef.mimeType } });
+                const parsed = JSON.parse(match[1].trim());
+                actions = Array.isArray(parsed) ? parsed : (parsed.actions || []);
+            } catch (_) {
+                return 0;
+            }
+
+            const allowedTypes = new Set(['create_folder', 'create_part', 'create_script', 'create_ui', 'delete_object']);
+            let sent = 0;
+
+            for (const act of actions) {
+                if (!act?.type || !allowedTypes.has(act.type)) continue;
+                const payload = {
+                    type: act.type,
+                    name: act.name || 'Objeto_KRL',
+                    parent: act.parent || 'Workspace',
+                    size: act.size,
+                    position: act.position,
+                    color: act.color,
+                    material: act.material || 'SmoothPlastic',
+                    anchored: act.anchored !== false,
+                    scriptType: act.scriptType || 'Script',
+                    code: act.code || '',
+                    elements: Array.isArray(act.elements) ? act.elements : []
+                };
+
+                const res = await fetch(STUDIO_BRIDGE_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                if (res.ok) sent++;
+            }
+            return sent;
+        }
+
+        // GEMINI API (CON CONTEXTO DE COMPLEMENTOS)
+        async function uploadToGeminiFiles(fileObj, apiKey) {
+            if (!fileObj.dataUrl) return null;
+
+            const resBlob = await fetch(fileObj.dataUrl);
+            const blob = await resBlob.blob();
+
+            const uploadUrl = `[https://generativelanguage.googleapis.com/upload/v1beta/files?key=$](https://generativelanguage.googleapis.com/upload/v1beta/files?key=$){encodeURIComponent(apiKey)}`;
+            const startResponse = await fetch(uploadUrl, {
+                method: "POST",
+                headers: {
+                    "X-Goog-Upload-Protocol": "resumable",
+                    "X-Goog-Upload-Command": "start",
+                    "X-Goog-Upload-Header-Content-Length": blob.size,
+                    "X-Goog-Upload-Header-Content-Type": fileObj.mimeType,
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    file: { displayName: fileObj.name || "video_adjunto" }
+                })
+            });
+
+            if (!startResponse.ok) throw new Error("No se pudo iniciar la carga del video en Google");
+
+            const targetUrl = startResponse.headers.get("X-Goog-Upload-URL");
+            if (!targetUrl) throw new Error("Google no devolvió URL de subida");
+
+            const uploadResponse = await fetch(targetUrl, {
+                method: "POST",
+                headers: {
+                    "X-Goog-Upload-Offset": "0",
+                    "X-Goog-Upload-Command": "upload, finalize",
+                    "Content-Length": blob.size
+                },
+                body: blob
+            });
+
+            if (!uploadResponse.ok) throw new Error("Error al subir los datos del video");
+
+            const data = await uploadResponse.json();
+            return {
+                fileUri: data.file?.uri,
+                mimeType: data.file?.mimeType
+            };
+        }
+
+        async function callMarcelotoKRL(userPrompt, attachments, historyMessages) {
+            const apiKey = localStorage.getItem(GEMINI_KEY_STORAGE)?.trim() || "";
+            if (!apiKey) throw new Error("Falta tu Gemini API Key. Agrégala en Configuración → Cuenta.");
+
+            const connectedMap = state.user ? getConnectedPluginsMap(state.user.uid) : {};
+            const activeApps = PLUGINS_CATALOG
+                .filter(p => connectedMap[p.id]?.allowAi)
+                .map(p => {
+                    const info = connectedMap[p.id];
+                    return p.id === 'roblox-studio' && info.studioPlace
+                        ? `${p.name} (${info.account || 'conectada'}, experiencia: ${info.studioPlace})`
+                        : `${p.name} (${info.account || 'conectada'})`;
+                });
+
+            const contents = historyMessages.slice(-20).map(m => {
+                const parts = [];
+                if (m.text) parts.push({ text: m.text });
+                for (const att of (m.attachments || [])) {
+                    if (att.fileUri) {
+                        parts.push({ fileData: { fileUri: att.fileUri, mimeType: att.mimeType } });
+                    } else if (att.base64 && (att.category === "image" || att.category === "video")) {
+                        parts.push({ inlineData: { mimeType: att.mimeType, data: att.base64 } });
+                    }
                 }
-            } catch (err) {
-                console.error("Error subiendo archivo:", err);
-                showToast(`Error subiendo video: ${err.message}. Intentando envío directo...`, "warning");
-                if (att.base64) {
+                return parts.length ? { role: m.role === "user" ? "user" : "model", parts } : null;
+            }).filter(Boolean);
+
+            const currentParts = [{ text: userPrompt || "Analiza los archivos adjuntos." }];
+
+            for (const att of (attachments || [])) {
+                if (att.fileUri) {
+                    currentParts.push({ fileData: { fileUri: att.fileUri, mimeType: att.mimeType } });
+                } else if (att.category === "video" || att.size > 8 * 1024 * 1024) {
+                    showToast(`Preparando y procesando video...`, "info");
+                    try {
+                        const fileRef = await uploadToGeminiFiles(att, apiKey);
+                        if (fileRef?.fileUri) {
+                            att.fileUri = fileRef.fileUri;
+                            currentParts.push({ fileData: { fileUri: fileRef.fileUri, mimeType: fileRef.mimeType || att.mimeType } });
+                        }
+                    } catch (err) {
+                        console.error("Error subiendo archivo:", err);
+                        showToast(`Error subiendo video: ${err.message}. Intentando envío directo...`, "warning");
+                        if (att.base64) {
+                            currentParts.push({ inlineData: { mimeType: att.mimeType, data: att.base64 } });
+                        }
+                    }
+                } else if (att.base64) {
                     currentParts.push({ inlineData: { mimeType: att.mimeType, data: att.base64 } });
                 }
             }
-        } else if (att.base64) {
-            currentParts.push({ inlineData: { mimeType: att.mimeType, data: att.base64 } });
+
+            contents.push({ role: "user", parts: currentParts });
+
+            const systemParts = [];
+            if (activeApps.length) {
+                systemParts.push(`El usuario autorizó estos complementos conectados: ${activeApps.join(', ')}. Si pide acciones sobre ellos, explica claramente qué paso ejecutarías o qué dato necesitas; no inventes accesos reales si no hay backend conectado.`);
+            }
+            if (connectedMap['roblox-studio']?.allowAi) {
+                systemParts.push('Cuando el usuario pida crear un mapa, piezas, obby o scripts para Roblox Studio, incluye AL FINAL un bloque exacto ```studio_actions con JSON válido {"actions":[{"type":"create_part","name":"Piso","size":[30,1,30],"position":[0,0,0],"color":[75,85,99]},{"type":"create_script","name":"KillScript","parent":"ServerScriptService","code":"-- luau"}]}. Usa solo tipos create_folder, create_part, create_script, create_ui y delete_object.');
+            }
+
+            const body = {
+                contents,
+                ...(systemParts.length ? {
+                    systemInstruction: {
+                        parts: [{ text: systemParts.join(' ') }]
+                    }
+                } : {})
+            };
+
+            const models = ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-3.5-flash-lite"];
+            let lastError = "No se pudo conectar con Gemini.";
+
+            for (const model of models) {
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(body)
+                    });
+                    const data = await response.json();
+                    if (response.ok) {
+                        return data.candidates?.[0]?.content?.parts?.map(p => p.text || "").join("") || "Gemini no devolvió texto.";
+                    }
+                    const msg = data?.error?.message || `HTTP ${response.status}`;
+                    lastError = msg;
+                    if (response.status === 503 || response.status === 429 || /high demand|overloaded|quota/i.test(msg)) {
+                        continue;
+                    }
+                    throw new Error(msg);
+                } catch (err) {
+                    lastError = err.message;
+                }
+            }
+
+            throw new Error(lastError);
         }
-    }
-
-    contents.push({ role: "user", parts: currentParts });
-
-    const studioInstruction = connectedMap['roblox-studio']?.allowAi
-        ? ' Cuando el usuario pida crear un mapa, piezas, obby o scripts para Roblox Studio, incluye AL FINAL un bloque exacto ```studio_actions con JSON válido {"actions":[{"type":"create_part","name":"Piso","size":[30,1,30],"position":[0,0,0],"color":[75,85,99]},{"type":"create_script","name":"KillScript","parent":"ServerScriptService","code":"-- luau"}]}. Usa solo tipos create_part y create_script.'
-        : '';
-
-    const body = {
-        contents,
-        ...(activeApps.length ? {
-            systemInstruction: {
-                parts: [{ text: `El usuario autorizó estos complementos conectados: ${activeApps.join(', ')}. Si pide acciones sobre ellos, explica claramente qué paso ejecutarías o qué dato necesitas; no inventes accesos reales si no hay backend conectado.${studioInstruction}` }]
-            }
-        } : {})
-    };
-
-    const models = ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-3.5-flash-lite"];
-    let lastError = "No se pudo conectar con Gemini.";
-
-    for (const model of models) {
-        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
-        try {
-            const response = await fetch(apiUrl, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify(body)
-            });
-            const data = await response.json();
-            if (response.ok) {
-                return data.candidates?.[0]?.content?.parts?.map(p => p.text || "").join("") || "Gemini no devolvió texto.";
-            }
-            const msg = data?.error?.message || `HTTP ${response.status}`;
-            lastError = msg;
-            if (response.status === 503 || response.status === 429 || /high demand|overloaded|quota/i.test(msg)) {
-                continue;
-            }
-            throw new Error(msg);
-        } catch (err) {
-            lastError = err.message;
-        }
-    }
-
-    throw new Error(lastError);
-}
 
         // MENSAJES
         function renderMessages() {
@@ -1425,19 +1444,22 @@ async function callMarcelotoKRL(userPrompt, attachments, historyMessages) {
 
             dom.messagesList.innerHTML = state.messages.map((msg, idx) => {
                 if (msg.role === 'user') {
-               const mediaHtml = (msg.attachments || []).map(a => {
+                    const mediaHtml = (msg.attachments || []).map(a => {
                         if (a.category === 'image' && a.dataUrl) {
                             return `<img src="${a.dataUrl}" class="max-h-48 rounded-2xl mb-1.5 border border-zinc-700 object-cover">`;
                         }
                         if (a.category === 'video' && a.previewUrl) {
                             return `<video src="${a.previewUrl}" controls class="max-h-48 rounded-2xl mb-1.5 border border-zinc-700"></video>`;
                         }
+                        if (a.name) {
+                            return `<div class="mb-1.5 px-3 py-1.5 rounded-xl bg-zinc-900 border border-zinc-700 text-xs text-zinc-300">${escapeHtml(a.name)}</div>`;
+                        }
                         return '';
                     }).join('');
                     if (state.editingMsgId === msg.id) {
                         return `<div class="flex flex-col items-end animate-fade-in w-full"><div class="w-full max-w-[90%] sm:max-w-[80%] p-3 rounded-3xl bg-zinc-900 border border-indigo-500/60 shadow-lg"><textarea id="edit-msg-textarea" rows="3" class="w-full bg-transparent text-zinc-100 text-sm sm:text-base resize-none focus:outline-none">${escapeHtml(msg.text || '')}</textarea><div class="flex justify-end gap-2 mt-2"><button type="button" id="cancel-edit-btn" class="px-3 py-1.5 rounded-xl text-xs text-zinc-300 hover:bg-zinc-800">Cancelar</button><button type="button" id="save-edit-btn" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white">Guardar y enviar</button></div></div></div>`;
                     }
-                   return `<div class="flex flex-col items-end animate-fade-in">${mediaHtml}<div class="max-w-[85%] sm:max-w-[75%] px-4 py-3 rounded-3xl rounded-tr-md bg-zinc-800 text-zinc-100 text-sm sm:text-base whitespace-pre-wrap">${escapeHtml(msg.text)}</div>${idx === lastUserIdx && !state.isGenerating ? `<button type="button" data-edit-msg="${msg.id}" class="mt-1.5 inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] text-zinc-400 hover:text-white hover:bg-zinc-800/80"><i data-lucide="pencil" class="w-3 h-3"></i><span>Editar</span></button>` : ''}</div>`;
+                    return `<div class="flex flex-col items-end animate-fade-in">${mediaHtml}<div class="max-w-[85%] sm:max-w-[75%] px-4 py-3 rounded-3xl rounded-tr-md bg-zinc-800 text-zinc-100 text-sm sm:text-base whitespace-pre-wrap">${escapeHtml(msg.text)}</div>${idx === lastUserIdx && !state.isGenerating ? `<button type="button" data-edit-msg="${msg.id}" class="mt-1.5 inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] text-zinc-400 hover:text-white hover:bg-zinc-800/80"><i data-lucide="pencil" class="w-3 h-3"></i><span>Editar</span></button>` : ''}</div>`;
                 }
                 const renderedHtml = typeof marked !== 'undefined' ? marked.parse(msg.text || '') : escapeHtml(msg.text || '');
                 return `<div class="flex items-start gap-3 sm:gap-4 animate-fade-in"><div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-indigo-600 via-violet-600 to-fuchsia-500 flex items-center justify-center shrink-0 mt-0.5"><i data-lucide="sparkles" class="w-4 h-4 text-white"></i></div><div class="flex-1 min-w-0"><div class="prose-krl text-sm sm:text-base text-zinc-200 break-words">${renderedHtml}</div><button type="button" data-copy-msg="${msg.id}" class="mt-2 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs text-zinc-400 hover:text-white hover:bg-zinc-800/80"><i data-lucide="copy" class="w-3.5 h-3.5"></i><span>Copiar</span></button></div></div>`;
