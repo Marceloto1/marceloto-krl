@@ -1384,7 +1384,7 @@ async function callMarcelotoKRL(userPrompt, attachments, historyMessages) {
     let lastError = "No se pudo conectar con Gemini.";
 
     for (const model of models) {
-        const apiUrl = `[https://generativelanguage.googleapis.com/v1beta/models/$](https://generativelanguage.googleapis.com/v1beta/models/$){model}:generateContent?key=${encodeURIComponent(apiKey)}`;
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
         try {
             const response = await fetch(apiUrl, {
                 method: "POST",
@@ -1425,23 +1425,19 @@ async function callMarcelotoKRL(userPrompt, attachments, historyMessages) {
 
             dom.messagesList.innerHTML = state.messages.map((msg, idx) => {
                 if (msg.role === 'user') {
-                    const mediaHtml = (msg.attachments || []).map(a => {
-    if (a.category === 'image' && a.dataUrl) {
-        return `<img src="${a.dataUrl}" class="max-h-48 rounded-2xl mb-1.5 border border-zinc-700 object-cover">`;
-    }
-    if (a.category === 'video' && a.previewUrl) {
-        return `<video src="${a.previewUrl}" controls class="max-h-48 rounded-2xl mb-1.5 border border-zinc-700"></video>`;
-    }
-    return '';
-}).join('');
+               const mediaHtml = (msg.attachments || []).map(a => {
+                        if (a.category === 'image' && a.dataUrl) {
+                            return `<img src="${a.dataUrl}" class="max-h-48 rounded-2xl mb-1.5 border border-zinc-700 object-cover">`;
+                        }
+                        if (a.category === 'video' && a.previewUrl) {
+                            return `<video src="${a.previewUrl}" controls class="max-h-48 rounded-2xl mb-1.5 border border-zinc-700"></video>`;
+                        }
+                        return '';
+                    }).join('');
                     if (state.editingMsgId === msg.id) {
                         return `<div class="flex flex-col items-end animate-fade-in w-full"><div class="w-full max-w-[90%] sm:max-w-[80%] p-3 rounded-3xl bg-zinc-900 border border-indigo-500/60 shadow-lg"><textarea id="edit-msg-textarea" rows="3" class="w-full bg-transparent text-zinc-100 text-sm sm:text-base resize-none focus:outline-none">${escapeHtml(msg.text || '')}</textarea><div class="flex justify-end gap-2 mt-2"><button type="button" id="cancel-edit-btn" class="px-3 py-1.5 rounded-xl text-xs text-zinc-300 hover:bg-zinc-800">Cancelar</button><button type="button" id="save-edit-btn" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white">Guardar y enviar</button></div></div></div>`;
                     }
-const thumbsHtml = (msg.attachments || []).filter(a => a.category === 'image' && a.dataUrl)
-    .map(a => `<img src="${a.dataUrl}" class="max-h-48 rounded-2xl mb-1.5 border border-zinc-700 object-cover">`).join('');
-                    
-                   return `<div class="flex flex-col items-end animate-fade-in">${thumbsHtml}<div class="max-w-[85%] sm:max-w-[75%] px-4 py-3 rounded-3xl rounded-tr-md bg-zinc-800 text-zinc-100 text-sm sm:text-base whitespace-pre-wrap">${escapeHtml(msg.text)}</div>${idx === lastUserIdx && !state.isGenerating ? `<button type="button" data-edit-msg="${msg.id}" class="mt-1.5 inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] text-zinc-400 hover:text-white hover:bg-zinc-800/80"><i data-lucide="pencil" class="w-3 h-3"></i><span>Editar</span></button>` : ''}</div>`;
-                }
+                    return `<div class="flex flex-col items-end animate-fade-in">${mediaHtml}<div class="max-w-[85%] sm:max-w-[75%] px-4 py-3 rounded-3xl rounded-tr-md bg-zinc-800 text-zinc-100 text-sm sm:text-base whitespace-pre-wrap">${escapeHtml(msg.text)}</div>${idx === lastUserIdx && !state.isGenerating ? `<button type="button" data-edit-msg="${msg.id}" class="mt-1.5 inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] text-zinc-400 hover:text-white hover:bg-zinc-800/80"><i data-lucide="pencil" class="w-3 h-3"></i><span>Editar</span></button>` : ''}</div>`;
                 const renderedHtml = typeof marked !== 'undefined' ? marked.parse(msg.text || '') : escapeHtml(msg.text || '');
                 return `<div class="flex items-start gap-3 sm:gap-4 animate-fade-in"><div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-indigo-600 via-violet-600 to-fuchsia-500 flex items-center justify-center shrink-0 mt-0.5"><i data-lucide="sparkles" class="w-4 h-4 text-white"></i></div><div class="flex-1 min-w-0"><div class="prose-krl text-sm sm:text-base text-zinc-200 break-words">${renderedHtml}</div><button type="button" data-copy-msg="${msg.id}" class="mt-2 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs text-zinc-400 hover:text-white hover:bg-zinc-800/80"><i data-lucide="copy" class="w-3.5 h-3.5"></i><span>Copiar</span></button></div></div>`;
             }).join('');
