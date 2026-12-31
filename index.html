@@ -1265,67 +1265,149 @@
     return sent;
 }
         // GEMINI API (CON CONTEXTO DE COMPLEMENTOS)
-        async function callMarcelotoKRL(userPrompt, attachments, historyMessages) {
-            const apiKey = localStorage.getItem(GEMINI_KEY_STORAGE)?.trim() || "";
-            const model = "gemini-3.5-flash-lite";
-            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
-            if (!apiKey) throw new Error("Falta tu Gemini API Key. Agrégala en Configuración → Cuenta.");
+        // Función para subir archivos pesados (videos y fotos) a la API de Google Files
+async function uploadToGeminiFiles(fileObj, apiKey) {
+    if (!fileObj.dataUrl) return null;
+    
+    // Convertir dataUrl/base64 a Blob real
+    const resBlob = await fetch(fileObj.dataUrl);
+    const blob = await resBlob.blob();
 
-            const connectedMap = state.user ? getConnectedPluginsMap(state.user.uid) : {};
-            const activeApps = PLUGINS_CATALOG
-                .filter(p => connectedMap[p.id]?.allowAi)
-                .map(p => {
-                    const info = connectedMap[p.id];
-                    return p.id === 'roblox-studio' && info.studioPlace
-                        ? `${p.name} (${info.account || 'conectada'}, experiencia: ${info.studioPlace})`
-                        : `${p.name} (${info.account || 'conectada'})`;
-                });
+    // 1. Iniciar subida resumible (Resumable Upload)
+    const uploadUrl = `https://generativelanguage.googleapis.com/upload/v1beta/files?key=${encodeURIComponent(apiKey)}`;
+    const startResponse = await fetch(uploadUrl, {
+        method: "POST",
+        headers: {
+            "X-Goog-Upload-Protocol": "resumable",
+            "X-Goog-Upload-Command": "start",
+            "X-Goog-Upload-Header-Content-Length": blob.size,
+            "X-Goog-Upload-Header-Content-Type": fileObj.mimeType,
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            file: { displayName: fileObj.name || "video_adjunto" }
+        })
+    });
 
-            const contents = historyMessages.slice(-20).map(m => {
-    const parts = [];
-    if (m.text) parts.push({ text: m.text });
-    for (const att of (m.attachments || [])) {
-        if (att.base64 && (att.category === "image" || att.category === "video")) {
-            parts.push({ inlineData: { mimeType: att.mimeType, data: att.base64 } });
+    if (!startResponse.ok) throw new Error("No se pudo iniciar la carga del video en Google");
+    
+    const targetUrl = startResponse.headers.get("X-Goog-Upload-URL");
+    if (!targetUrl) throw new Error("Google no devolvió URL de subida");
+
+    // 2. Subir el archivo completo
+    const uploadResponse = await fetch(targetUrl, {
+        method: "POST",
+        headers: {
+            "X-Goog-Upload-Offset": "0",
+            "X-Goog-Upload-Command": "upload, finalize",
+            "Content-Length": blob.size
+        },
+        body: blob
+    });
+
+    if (!uploadResponse.ok) throw new Error("Error al subir los datos del video");
+
+    const data = await uploadResponse.json();
+    return {
+        fileUri: data.file?.uri,
+        mimeType: data.file?.mimeType
+    };
+}
+
+async function callMarcelotoKRL(userPrompt, attachments, historyMessages) {
+    const apiKey = localStorage.getItem(GEMINI_KEY_STORAGE)?.trim() || "";
+    if (!apiKey) throw new Error("Falta tu Gemini API Key. Agrégala en Configuración → Cuenta.");
+
+    const connectedMap = state.user ? getConnectedPluginsMap(state.user.uid) : {};
+    const activeApps = PLUGINS_CATALOG
+        .filter(p => connectedMap[p.id]?.allowAi)
+        .map(p => {
+            const info = connectedMap[p.id];
+            return p.id === 'roblox-studio' && info.studioPlace
+                ? `${p.name} (${info.account || 'conectada'}, experiencia: ${info.studioPlace})`
+                : `${p.name} (${info.account || 'conectada'})`;
+        });
+
+    const contents = historyMessages.slice(-20).map(m => {
+        const parts = [];
+        if (m.text) parts.push({ text: m.text });
+        for (const att of (m.attachments || [])) {
+            if (att.fileUri) {
+                parts.push({ fileData: { fileUri: att.fileUri, mimeType: att.mimeType } });
+            } else if (att.base64 && (att.category === "image" || att.category === "video")) {
+                parts.push({ inlineData: { mimeType: att.mimeType, data: att.base64 } });
+            }
         }
-    }
-    return parts.length ? { role: m.role === "user" ? "user" : "model", parts } : null;
-}).filter(Boolean);
-            const currentParts = [{ text: userPrompt || "Analiza los archivos adjuntos." }];
-            for (const att of (attachments || [])) {
-                if (att.base64 && (att.category === "image" || att.category === "video")) {
+        return parts.length ? { role: m.role === "user" ? "user" : "model", parts } : null;
+    }).filter(Boolean);
+
+    const currentParts = [{ text: userPrompt || "Analiza los archivos adjuntos." }];
+
+    // Subir cada archivo adjunto si es video o si es pesado
+    for (const att of (attachments || [])) {
+        if (att.category === "video" || att.size > 8 * 1024 * 1024) {
+            showToast(`Preparando y procesando video...`, "info");
+            try {
+                const fileRef = await uploadToGeminiFiles(att, apiKey);
+                if (fileRef) {
+                    att.fileUri = fileRef.fileUri; // Guardarlo en el adjunto
+                    currentParts.push({ fileData: { fileUri: fileRef.fileUri, mimeType: fileRef.mimeType } });
+                }
+            } catch (err) {
+                console.error("Error subiendo archivo:", err);
+                showToast(`Error subiendo video: ${err.message}. Intentando envío directo...`, "warning");
+                if (att.base64) {
                     currentParts.push({ inlineData: { mimeType: att.mimeType, data: att.base64 } });
                 }
             }
-            contents.push({ role: "user", parts: currentParts });
-
-          const studioInstruction = connectedMap['roblox-studio']?.allowAi
-    ? `Cuando el usuario pida construir, modificar o borrar cosas en Roblox Studio, incluye AL FINAL un bloque \`\`\`studio_actions con JSON válido:
-{"actions":[
-  {"type":"delete_object","name":"Juego_Juicio_TikTok","parent":"Workspace"},
-  {"type":"create_folder","name":"Casa_KRL","parent":"Workspace"},
-  {"type":"create_part","name":"Piso","parent":"Casa_KRL","size":[36,1,36],"position":[0,0,0],"material":"WoodPlanks","color":[130,90,60],"anchored":true},
-  {"type":"create_script","name":"DoorHandler","parent":"ServerScriptService","scriptType":"Script","code":"-- Luau"}
-]}
-Reglas:
-- Si el usuario pide "empezar de 0", "borrar lo anterior" o "quitar lo que pusiste", usa {"type":"delete_object","name":"NombreExacto","parent":"Workspace"} (o ServerScriptService / StarterGui) antes de crear lo nuevo.
-- NUNCA borres Workspace, ServerScriptService, ReplicatedStorage, StarterGui, StarterPlayer ni Terrain.`
-    : '';
-
-            const body = {
-                contents,
-                ...(activeApps.length ? {
-                    systemInstruction: {
-                        parts: [{ text: `El usuario autorizó estos complementos conectados: ${activeApps.join(', ')}. Si pide acciones sobre ellos, explica claramente qué paso ejecutarías o qué dato necesitas; no inventes accesos reales si no hay backend conectado.${studioInstruction}` }]
-                    }
-                } : {})
-            };
-
-            const response = await fetch(apiUrl, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
-            const data = await response.json();
-            if (!response.ok) throw new Error(data?.error?.message || `HTTP ${response.status}`);
-            return data.candidates?.[0]?.content?.parts?.map(p => p.text || "").join("") || "Gemini no devolvió texto.";
+        } else if (att.base64) {
+            currentParts.push({ inlineData: { mimeType: att.mimeType, data: att.base64 } });
         }
+    }
+
+    contents.push({ role: "user", parts: currentParts });
+
+    const studioInstruction = connectedMap['roblox-studio']?.allowAi
+        ? ' Cuando el usuario pida crear un mapa, piezas, obby o scripts para Roblox Studio, incluye AL FINAL un bloque exacto ```studio_actions con JSON válido {"actions":[{"type":"create_part","name":"Piso","size":[30,1,30],"position":[0,0,0],"color":[75,85,99]},{"type":"create_script","name":"KillScript","parent":"ServerScriptService","code":"-- luau"}]}. Usa solo tipos create_part y create_script.'
+        : '';
+
+    const body = {
+        contents,
+        ...(activeApps.length ? {
+            systemInstruction: {
+                parts: [{ text: `El usuario autorizó estos complementos conectados: ${activeApps.join(', ')}. Si pide acciones sobre ellos, explica claramente qué paso ejecutarías o qué dato necesitas; no inventes accesos reales si no hay backend conectado.${studioInstruction}` }]
+            }
+        } : {})
+    };
+
+    const models = ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-3.5-flash-lite"];
+    let lastError = "No se pudo conectar con Gemini.";
+
+    for (const model of models) {
+        const apiUrl = `[https://generativelanguage.googleapis.com/v1beta/models/$](https://generativelanguage.googleapis.com/v1beta/models/$){model}:generateContent?key=${encodeURIComponent(apiKey)}`;
+        try {
+            const response = await fetch(apiUrl, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(body)
+            });
+            const data = await response.json();
+            if (response.ok) {
+                return data.candidates?.[0]?.content?.parts?.map(p => p.text || "").join("") || "Gemini no devolvió texto.";
+            }
+            const msg = data?.error?.message || `HTTP ${response.status}`;
+            lastError = msg;
+            if (response.status === 503 || response.status === 429 || /high demand|overloaded|quota/i.test(msg)) {
+                continue;
+            }
+            throw new Error(msg);
+        } catch (err) {
+            lastError = err.message;
+        }
+    }
+
+    throw new Error(lastError);
+}
 
         // MENSAJES
         function renderMessages() {
