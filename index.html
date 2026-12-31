@@ -872,9 +872,9 @@
                     const durationSec = await getVideoDuration(file).catch(() => 0);
                     if (durationSec > 600) { showToast(`"${file.name}" supera los 10 minutos.`, "error"); continue; }
                     const previewUrl = URL.createObjectURL(file);
-                    let base64 = null;
-                    if (file.size <= 18 * 1024 * 1024) base64 = (await readFileAsDataURL(file)).split(',')[1];
-                    state.attachments.push({ id: crypto.randomUUID(), name: file.name, mimeType: file.type, category: 'video', size: file.size, duration: Math.round(durationSec), previewUrl, base64 });
+                    const dataUrl = await readFileAsDataURL(file);
+const base64 = dataUrl.split(',')[1];
+state.attachments.push({ id: crypto.randomUUID(), name: file.name, mimeType: file.type, category: 'video', size: file.size, duration: Math.round(durationSec), previewUrl, dataUrl, base64, fileUri: null });
                     currentVideos++;
                 } else {
                     const dataUrl = await readFileAsDataURL(file);
@@ -1425,6 +1425,15 @@ async function callMarcelotoKRL(userPrompt, attachments, historyMessages) {
 
             dom.messagesList.innerHTML = state.messages.map((msg, idx) => {
                 if (msg.role === 'user') {
+                    const mediaHtml = (msg.attachments || []).map(a => {
+    if (a.category === 'image' && a.dataUrl) {
+        return `<img src="${a.dataUrl}" class="max-h-48 rounded-2xl mb-1.5 border border-zinc-700 object-cover">`;
+    }
+    if (a.category === 'video' && a.previewUrl) {
+        return `<video src="${a.previewUrl}" controls class="max-h-48 rounded-2xl mb-1.5 border border-zinc-700"></video>`;
+    }
+    return '';
+}).join('');
                     if (state.editingMsgId === msg.id) {
                         return `<div class="flex flex-col items-end animate-fade-in w-full"><div class="w-full max-w-[90%] sm:max-w-[80%] p-3 rounded-3xl bg-zinc-900 border border-indigo-500/60 shadow-lg"><textarea id="edit-msg-textarea" rows="3" class="w-full bg-transparent text-zinc-100 text-sm sm:text-base resize-none focus:outline-none">${escapeHtml(msg.text || '')}</textarea><div class="flex justify-end gap-2 mt-2"><button type="button" id="cancel-edit-btn" class="px-3 py-1.5 rounded-xl text-xs text-zinc-300 hover:bg-zinc-800">Cancelar</button><button type="button" id="save-edit-btn" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white">Guardar y enviar</button></div></div></div>`;
                     }
